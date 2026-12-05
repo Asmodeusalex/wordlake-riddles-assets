@@ -221,8 +221,8 @@
     },
     {
       "id": "R538",
-      "group": 3,
-      "type": "trick",
+      "group": 4,
+      "type": "quiz",
       "difficulty": "medium",
       "ru": {
         "title": "Математика времени",
