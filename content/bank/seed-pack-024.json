@@ -239,8 +239,8 @@
     },
     {
       "id": "R784",
-      "group": 3,
-      "type": "trick",
+      "group": 4,
+      "type": "quiz",
       "difficulty": "easy",
       "ru": {
         "title": "Математика времени",
@@ -509,8 +509,8 @@
     },
     {
       "id": "R799",
-      "group": 6,
-      "type": "language",
+      "group": 4,
+      "type": "quiz",
       "difficulty": "medium",
       "ru": {
         "title": "Математические обозначения",
