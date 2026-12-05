@@ -303,3 +303,14 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - The source packs, answer indexes, manifest, images and Worker were not modified. No Cloudflare or Telegram operations were performed.
 
 **Production gate remains closed.** Next steps: consolidate the duplicate/near-duplicate matrix across all 160 records; prepare a single correction proposal with RU/UA replacement text; obtain approval before editing source packs; rebuild and validate indexes/manifest only after approval; then prepare the isolated Worker migration test plan. No production deployment or publication without explicit authorization.
+
+
+## Consolidated duplicate matrix — 2026-12-06
+
+- Matrix: `content/CHANNEL_TRANSFERRED_DUPLICATE_MATRIX_2026-12-06.md`
+- Commit: `7a1b639b042a4b8ea84ab27e5b2543065d6da693`
+- Consolidated 14 duplicate/near-duplicate groups across the 160 transferred records.
+- Also documented three similar-but-not-duplicate cases: R781 vs R003/R492; R549 vs R410; R248 vs R495.
+- The matrix preserves original group/category/image semantics; it does not authorize deleting, replacing or editing any source records.
+
+**Next work item:** prepare one correction proposal with exact RU/UA replacement text for content defects/localization issues and explicit keep/replace recommendations for each duplicate group. Do not update source seed packs until the user approves that proposal. After approved edits, rebuild answer indexes and manifest, then rerun all integrity checks. Production activation remains blocked and no Worker or Telegram configuration has been changed.
