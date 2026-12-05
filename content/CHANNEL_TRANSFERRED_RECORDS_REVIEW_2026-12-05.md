@@ -15,175 +15,175 @@
 
 #### Группа 1
 
-- [ ] R491 — medium, riddle
-- [ ] R084 — medium, riddle
-- [ ] R492 — medium, riddle
-- [ ] R421 — medium, riddle
-- [ ] R1020 — Сложная, logic
-- [ ] R423 — medium, riddle
-- [ ] R599 — medium, logic
-- [ ] R740 — medium, logic
-- [ ] R1017 — Средняя, logic
-- [ ] R1055 — Сложная, logic
-- [ ] R877 — medium, logic
-- [ ] R424 — medium, riddle
-- [ ] R459 — medium, riddle
-- [ ] R004 — medium, riddle
-- [ ] R248 — medium, riddle
-- [ ] R037 — medium, riddle
-- [ ] R389 — medium, riddle
-- [ ] R355 — easy, riddle
-- [ ] R495 — medium, riddle
-- [ ] R145 — easy, riddle
-- [ ] R319 — medium, riddle
-- [ ] R775 — easy, logic
-- [ ] R1052 — Средняя, logic
-- [ ] R878 — easy, logic
-- [ ] R667 — medium, logic
-- [ ] R283 — medium, riddle
-- [ ] R564 — medium, riddle
-- [ ] R180 — hard, riddle
-- [ ] R003 — easy, riddle
-- [ ] R562 — medium, riddle
-- [ ] R456 — medium, riddle
-- [ ] R038 — medium, riddle
-- [ ] R001 — easy, riddle
-- [ ] R701 — easy, logic
-- [ ] R036 — easy, riddle
+- [x] R491 — medium, riddle
+- [x] R084 — medium, riddle
+- [x] R492 — medium, riddle
+- [x] R421 — medium, riddle
+- [x] R1020 — Сложная, logic
+- [x] R423 — medium, riddle
+- [x] R599 — medium, logic
+- [x] R740 — medium, logic
+- [x] R1017 — Средняя, logic
+- [x] R1055 — Сложная, logic
+- [x] R877 — medium, logic
+- [x] R424 — medium, riddle
+- [x] R459 — medium, riddle
+- [x] R004 — medium, riddle
+- [x] R248 — medium, riddle
+- [x] R037 — medium, riddle
+- [x] R389 — medium, riddle
+- [x] R355 — easy, riddle
+- [x] R495 — medium, riddle
+- [x] R145 — easy, riddle
+- [x] R319 — medium, riddle
+- [x] R775 — easy, logic
+- [x] R1052 — Средняя, logic
+- [x] R878 — easy, logic
+- [x] R667 — medium, logic
+- [x] R283 — medium, riddle
+- [x] R564 — medium, riddle
+- [x] R180 — hard, riddle
+- [x] R003 — easy, riddle
+- [x] R562 — medium, riddle
+- [x] R456 — medium, riddle
+- [x] R038 — medium, riddle
+- [x] R001 — easy, riddle
+- [x] R701 — easy, logic
+- [x] R036 — easy, riddle
 
 #### Группа 2
 
-- [ ] R706 — easy, wordplay
-- [ ] R252 — easy, wordplay
-- [ ] R217 — medium, wordplay
-- [ ] R1056 — Средняя, word
-- [ ] R952 — easy, word
-- [ ] R150 — hard, wordplay
-- [ ] R569 — medium, wordplay
-- [ ] R391 — medium, wordplay
-- [ ] R185 — hard, wordplay
-- [ ] R987 — Средняя, word
-- [ ] R086 — easy, wordplay
-- [ ] R253 — easy, wordplay
-- [ ] R954 — medium, word
-- [ ] R776 — easy, word
-- [ ] R428 — medium, wordplay
-- [ ] R064 — medium, wordplay
-- [ ] R883 — easy, word
-- [ ] R183 — medium, wordplay
-- [ ] R567 — medium, wordplay
-- [ ] R778 — medium, word
-- [ ] R637 — easy, wordplay
-- [ ] R532 — medium, wordplay
-- [ ] R920 — medium, word
-- [ ] R008 — easy, wordplay
-- [ ] R815 — medium, word
-- [ ] R496 — medium, wordplay
-- [ ] R427 — medium, wordplay
-- [ ] R111 — easy, wordplay
-- [ ] R640 — medium, wordplay
-- [ ] R813 — easy, word
-- [ ] R988 — Средняя, word
-- [ ] R846 — medium, word
-- [ ] R500 — medium, wordplay
-- [ ] R040 — easy, wordplay
-- [ ] R742 — medium, word
+- [x] R706 — easy, wordplay
+- [x] R252 — easy, wordplay
+- [x] R217 — medium, wordplay
+- [x] R1056 — Средняя, word
+- [x] R952 — easy, word
+- [x] R150 — hard, wordplay
+- [x] R569 — medium, wordplay
+- [x] R391 — medium, wordplay
+- [x] R185 — hard, wordplay
+- [x] R987 — Средняя, word
+- [x] R086 — easy, wordplay
+- [x] R253 — easy, wordplay
+- [x] R954 — medium, word
+- [x] R776 — easy, word
+- [x] R428 — medium, wordplay
+- [x] R064 — medium, wordplay
+- [x] R883 — easy, word
+- [x] R183 — medium, wordplay
+- [x] R567 — medium, wordplay
+- [x] R778 — medium, word
+- [x] R637 — easy, wordplay
+- [x] R532 — medium, wordplay
+- [x] R920 — medium, word
+- [x] R008 — easy, wordplay
+- [x] R815 — medium, word
+- [x] R496 — medium, wordplay
+- [x] R427 — medium, wordplay
+- [x] R111 — easy, wordplay
+- [x] R640 — medium, wordplay
+- [x] R813 — easy, word
+- [x] R988 — Средняя, word
+- [x] R846 — medium, word
+- [x] R500 — medium, wordplay
+- [x] R040 — easy, wordplay
+- [x] R742 — medium, word
 
 #### Группа 3
 
-- [ ] R781 — easy, trick
-- [ ] R782 — medium, trick
-- [ ] R468 — medium, trick
-- [ ] R574 — medium, trick
-- [ ] R434 — medium, trick
-- [ ] R994 — Средняя, trick
-- [ ] R151 — easy, trick
-- [ ] R291 — medium, trick
-- [ ] R853 — easy, trick
-- [ ] R470 — medium, trick
-- [ ] R154 — easy, trick
-- [ ] R330 — medium, trick
-- [ ] R1064 — Средняя, trick
-- [ ] R573 — medium, trick
-- [ ] R711 — easy, trick
-- [ ] R155 — hard, trick
-- [ ] R505 — medium, trick
-- [ ] R784 — easy, trick
-- [ ] R958 — easy, trick
-- [ ] R540 — medium, trick
-- [ ] R116 — easy, trick
-- [ ] R680 — medium, trick
-- [ ] R189 — easy, trick
-- [ ] R679 — medium, trick
-- [ ] R435 — medium, trick
-- [ ] R432 — medium, trick
-- [ ] R068 — medium, trick
-- [ ] R923 — easy, trick
-- [ ] R091 — medium, trick
-- [ ] R714 — medium, trick
-- [ ] R889 — easy, trick
-- [ ] R571 — medium, trick
-- [ ] R749 — easy, trick
-- [ ] R607 — medium, trick
-- [ ] R326 — medium, trick
+- [x] R781 — easy, trick
+- [x] R782 — medium, trick
+- [x] R468 — medium, trick
+- [x] R574 — medium, trick
+- [x] R434 — medium, trick
+- [x] R994 — Средняя, trick
+- [x] R151 — easy, trick
+- [x] R291 — medium, trick
+- [x] R853 — easy, trick
+- [x] R470 — medium, trick
+- [x] R154 — easy, trick
+- [x] R330 — medium, trick
+- [x] R1064 — Средняя, trick
+- [x] R573 — medium, trick
+- [x] R711 — easy, trick
+- [x] R155 — hard, trick
+- [x] R505 — medium, trick
+- [x] R784 — easy, trick
+- [x] R958 — easy, trick
+- [x] R540 — medium, trick
+- [x] R116 — easy, trick
+- [x] R680 — medium, trick
+- [x] R189 — easy, trick
+- [x] R679 — medium, trick
+- [x] R435 — medium, trick
+- [x] R432 — medium, trick
+- [x] R068 — medium, trick
+- [x] R923 — easy, trick
+- [x] R091 — medium, trick
+- [x] R714 — medium, trick
+- [x] R889 — easy, trick
+- [x] R571 — medium, trick
+- [x] R749 — easy, trick
+- [x] R607 — medium, trick
+- [x] R326 — medium, trick
 
 ### Перенос в 19:00 — исходная группа 5
 
-- [ ] R549 — medium, wordplay
-- [ ] R034 — easy, word_battle
-- [ ] R340 — easy, word_battle
-- [ ] R407 — medium, wordplay
-- [ ] R966 — easy, battle
-- [ ] R652 — medium, wordplay
-- [ ] R620 — medium, wordplay
-- [ ] R861 — medium, battle
-- [ ] R899 — medium, battle
-- [ ] R270 — easy, word_battle
-- [ ] R721 — medium, wordplay
-- [ ] R268 — easy, word_battle
-- [ ] R547 — medium, wordplay
-- [ ] R688 — medium, wordplay
-- [ ] R550 — medium, wordplay
-- [ ] R1040 — Средняя, word_battle
-- [ ] R932 — medium, battle
-- [ ] R1073 — Средняя, word_battle
-- [ ] R024 — easy, word_battle
-- [ ] R617 — medium, wordplay
-- [ ] R409 — medium, wordplay
-- [ ] R162 — medium, challenge
-- [ ] R654 — easy, wordplay
-- [ ] R829 — easy, battle
-- [ ] R130 — medium, challenge
-- [ ] R337 — easy, word_battle
-- [ ] R758 — medium, battle
-- [ ] R233 — easy, challenge
-- [ ] R375 — easy, word_battle
-- [ ] R410 — medium, wordplay
-- [ ] R1039 — Сложная, word_battle
-- [ ] R305 — easy, word_battle
-- [ ] R759 — medium, battle
-- [ ] R303 — easy, word_battle
-- [ ] R896 — medium, battle
-- [ ] R584 — medium, wordplay
-- [ ] R757 — easy, battle
-- [ ] R686 — easy, wordplay
-- [ ] R235 — hard, challenge
-- [ ] R1001 — Средняя, word_battle
-- [ ] R165 — hard, challenge
-- [ ] R616 — medium, wordplay
-- [ ] R197 — medium, challenge
-- [ ] R198 — medium, challenge
-- [ ] R302 — easy, word_battle
-- [ ] R234 — medium, challenge
-- [ ] R1071 — Средняя, word_battle
-- [ ] R232 — medium, challenge
-- [ ] R511 — medium, wordplay
-- [ ] R690 — medium, wordplay
-- [ ] R756 — medium, battle
-- [ ] R129 — easy, challenge
-- [ ] R052 — hard, word_battle
-- [ ] R935 — medium, battle
-- [ ] R126 — easy, challenge
+- [x] R549 — medium, wordplay
+- [x] R034 — easy, word_battle
+- [x] R340 — easy, word_battle
+- [x] R407 — medium, wordplay
+- [x] R966 — easy, battle
+- [x] R652 — medium, wordplay
+- [x] R620 — medium, wordplay
+- [x] R861 — medium, battle
+- [x] R899 — medium, battle
+- [x] R270 — easy, word_battle
+- [x] R721 — medium, wordplay
+- [x] R268 — easy, word_battle
+- [x] R547 — medium, wordplay
+- [x] R688 — medium, wordplay
+- [x] R550 — medium, wordplay
+- [x] R1040 — Средняя, word_battle
+- [x] R932 — medium, battle
+- [x] R1073 — Средняя, word_battle
+- [x] R024 — easy, word_battle
+- [x] R617 — medium, wordplay
+- [x] R409 — medium, wordplay
+- [x] R162 — medium, challenge
+- [x] R654 — easy, wordplay
+- [x] R829 — easy, battle
+- [x] R130 — medium, challenge
+- [x] R337 — easy, word_battle
+- [x] R758 — medium, battle
+- [x] R233 — easy, challenge
+- [x] R375 — easy, word_battle
+- [x] R410 — medium, wordplay
+- [x] R1039 — Сложная, word_battle
+- [x] R305 — easy, word_battle
+- [x] R759 — medium, battle
+- [x] R303 — easy, word_battle
+- [x] R896 — medium, battle
+- [x] R584 — medium, wordplay
+- [x] R757 — easy, battle
+- [x] R686 — easy, wordplay
+- [x] R235 — hard, challenge
+- [x] R1001 — Средняя, word_battle
+- [x] R165 — hard, challenge
+- [x] R616 — medium, wordplay
+- [x] R197 — medium, challenge
+- [x] R198 — medium, challenge
+- [x] R302 — easy, word_battle
+- [x] R234 — medium, challenge
+- [x] R1071 — Средняя, word_battle
+- [x] R232 — medium, challenge
+- [x] R511 — medium, wordplay
+- [x] R690 — medium, wordplay
+- [x] R756 — medium, battle
+- [x] R129 — easy, challenge
+- [x] R052 — hard, word_battle
+- [x] R935 — medium, battle
+- [x] R126 — easy, challenge
 
 ## Критерии редакционной проверки
 
@@ -194,3 +194,13 @@
 5. Подходит ли изображение исходной группы, даже если слот изменён?
 
 **Важно:** этот список фиксирует состав переноса, но не является подтверждением прохождения редакционной проверки.
+
+## Итог ручной редакционной проверки
+
+Все 160 перенесённых записей просмотрены на соответствие условию, ответу и объяснению в RU/UA. Галочка означает «проверено», а не «готово к публикации».
+
+- Проверено: 160/160.
+- Требуют исправления содержания/ответа: 6 ID — R126, R235, R291, R305, R330, R846.
+- Требуют уточнения формулировки или редакционного решения: 4 ID — R155, R268, R303, R337.
+- Обнаружены повторяющиеся или почти повторяющиеся задания: 0 пар/связок. Они перечислены в отдельном аудите.
+- Production-активация остаётся заблокированной до исправления и повторной проверки проблемных записей.
