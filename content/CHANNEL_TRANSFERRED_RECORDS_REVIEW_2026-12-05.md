@@ -230,3 +230,11 @@
 - Total transferred records with at least one `review_required` language: 45/160. This is not an error count.
 - Follow-up report: `content/CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md`.
 - Remaining work is final matcher-policy validation and end-to-end Worker test preparation, not further content-bank structural changes.
+
+
+## Additional full-bank content repairs — 2026-12-06
+
+- Six more defects outside the 160-record transfer subset were fixed: R114, R164, R267, R338, R443, R882.
+- Report: `content/CHANNEL_ADDITIONAL_BANK_REPAIRS_2026-12-06.md`.
+- Affected seed packs and all answer-index files were synchronized; no body/answer mismatches in the checked files.
+- Current global index counts: RU 923 exact / 172 review_required; UA 918 exact / 177 review_required.
