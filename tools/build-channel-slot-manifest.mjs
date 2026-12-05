@@ -91,6 +91,35 @@ for (const file of files) {
 if (records.length !== EXPECTED_TOTAL) throw new Error(`Expected ${EXPECTED_TOTAL} records, found ${records.length}`);
 if (new Set(records.map(x => x.id)).size !== EXPECTED_TOTAL) throw new Error("Duplicate IDs in seed bank");
 
+const answerIndexFiles = ["answers-index-001.json", "answers-index-002.json", "answers-index-003.json"];
+const answerIndex = new Map();
+for (const file of answerIndexFiles) {
+  const parsed = JSON.parse(fs.readFileSync(path.join(BANK_DIR, file), "utf8"));
+  if (!Array.isArray(parsed.records)) throw new Error(`${file}: missing records array`);
+  if (parsed.record_count !== parsed.records.length) throw new Error(`${file}: record_count mismatch`);
+  for (const row of parsed.records) {
+    if (answerIndex.has(row.id)) throw new Error(`Duplicate answer-index ID: ${row.id}`);
+    answerIndex.set(row.id, row);
+  }
+}
+if (answerIndex.size !== EXPECTED_TOTAL) throw new Error(`Expected ${EXPECTED_TOTAL} answer-index rows, found ${answerIndex.size}`);
+const seedById = new Map();
+for (const file of files) {
+  const parsed = JSON.parse(fs.readFileSync(path.join(BANK_DIR, file), "utf8"));
+  for (const row of parsed) seedById.set(row.id, row);
+}
+for (const [id, seed] of seedById) {
+  const indexed = answerIndex.get(id);
+  if (!indexed) throw new Error(`Missing answer-index row for ${id}`);
+  if (Number(indexed.group) !== Number(seed.group) || String(indexed.type) !== String(seed.type)) {
+    throw new Error(`group/type mismatch between seed and answer-index for ${id}`);
+  }
+  for (const lang of ["ru", "uk"]) {
+    if (indexed[lang]?.body !== seed[lang]?.body || indexed[lang]?.answer !== seed[lang]?.answer) {
+      throw new Error(`body/answer mismatch for ${id} (${lang})`);
+    }
+  }
+}
 const byGroup = new Map(Array.from({length: 7}, (_, i) => [i + 1, records.filter(x => x.group === i + 1)]));
 const expectedGroupCounts = { 1: 159, 2: 155, 3: 156, 4: 159, 5: 156, 6: 154, 7: 156 };
 for (const [groupText, expected] of Object.entries(expectedGroupCounts)) {
