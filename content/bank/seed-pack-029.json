@@ -383,8 +383,8 @@
     },
     {
       "id": "R967",
-      "group": 5,
-      "type": "battle",
+      "group": 4,
+      "type": "quiz",
       "difficulty": "medium",
       "ru": {
         "title": "Физика",
