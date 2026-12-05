@@ -43,3 +43,10 @@
 ## Граница изменений
 
 Изменён только этот документ. Seed packs, answer-index, manifest, изображения, код Worker, Cloudflare и Telegram не менялись. Публикации не отправлялись. Production остаётся заблокированным.
+
+
+## Resolution checkpoint — 2026-12-06
+
+The following duplicate/near-duplicate records have now been replaced while preserving IDs, groups, difficulty and type: R574, R434, R355, R492, R540, R500, R424, R428, R742, R491, R532, R505, R749, R784, R1040. Keep/replace decisions are documented in `content/CHANNEL_DUPLICATE_REPLACEMENTS_APPLIED_2026-12-06.md`.
+
+The three impossible-anagram records R268, R303 and R337 were also replaced with solvable tasks. This resolves the earlier open policy question for those three items; no unsolvable-anagram traps remain among the transferred records.
