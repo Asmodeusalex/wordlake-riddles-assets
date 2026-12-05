@@ -69,8 +69,8 @@ if (files.length !== 33) throw new Error(`Expected 33 seed packs, found ${files.
 const records = [];
 for (const file of files) {
   const parsed = JSON.parse(fs.readFileSync(path.join(BANK_DIR, file), "utf8"));
-  if (!Array.isArray(parsed)) throw new Error(`${file}: expected a JSON array`);
-  for (const item of parsed) {
+  if (!Array.isArray(parsed.items)) throw new Error(`${file}: expected items array`);
+  for (const item of parsed.items) {
     if (!item.id || !Number.isInteger(Number(item.group)) || Number(item.group) < 1 || Number(item.group) > 7) {
       throw new Error(`${file}: invalid id/group`);
     }
@@ -106,7 +106,7 @@ if (answerIndex.size !== EXPECTED_TOTAL) throw new Error(`Expected ${EXPECTED_TO
 const seedById = new Map();
 for (const file of files) {
   const parsed = JSON.parse(fs.readFileSync(path.join(BANK_DIR, file), "utf8"));
-  for (const row of parsed) seedById.set(row.id, row);
+  for (const row of parsed.items) seedById.set(row.id, row);
 }
 for (const [id, seed] of seedById) {
   const indexed = answerIndex.get(id);
