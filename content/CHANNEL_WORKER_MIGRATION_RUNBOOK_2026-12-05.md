@@ -183,3 +183,20 @@ GitHub Actions is unavailable in the current repository/account environment, so 
 - Editorial review queue: `content/CHANNEL_TRANSFERRED_RECORDS_REVIEW_2026-12-05.md`, containing 160 transferred IDs (105 to 14:00, 55 to 19:00).
 
 **Production gate remains closed:** editorial review of all 160 transferred records is still pending. No Cloudflare Worker source, deployment, cron, secrets, bindings, Telegram webhook, or Telegram messages were changed during this build.
+
+
+## Editorial re-audit checkpoint — 2026-12-06
+
+A corrected re-audit document was added:
+- `content/CHANNEL_TRANSFERRED_RECORDS_AUDIT_CORRECTION_2026-12-06.md`
+- Commit: `d09b9ddd0254fe9bbed95e318dbd80302fc6aa02`
+
+Verified cross-check:
+- 160/160 transferred queue IDs match the manifest.
+- 160/160 transferred IDs have answer-index rows.
+- 26 records have at least one `review_required` answer-index status (RU 25, UA 24; 134 are exact in both languages).
+- Confirmed defects: R126, R291, R235, R330, R305.
+- Editorial risks/decisions: R155, R268, R303, R337; localization policy decisions for R086, R637, R932, R1039; duplicate check for R434 remains pending.
+- Correction: preliminary claim that R547's answer 7 is wrong was withdrawn; the source count is 2 + 2 + 3 = 7.
+
+This is a documentation checkpoint, not completion of the editorial audit. No source content, manifest, indexes, Cloudflare Worker, Telegram configuration, or production deployment was changed. Production remains blocked pending the full audit, source corrections, rebuild, and explicit owner authorization.
