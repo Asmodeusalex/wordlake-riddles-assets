@@ -216,3 +216,23 @@ Findings:
 - This is a completed pass over the 26 flagged records only. It does not complete the full 160-record audit.
 - No seed-pack content, answer index, manifest, Cloudflare Worker, Telegram configuration, or production deployment was changed.
 - Production remains blocked.
+
+
+## Editorial checkpoint — transferred records from seed packs 001–008 — 2026-12-06
+
+Batch report:
+- `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_001_008_AUDIT_2026-12-06.md`
+- Commit: `8f55943f7b10c1787f2d35f410f6efe2e1e82220`
+
+Coverage: 39 transfer-queue records found in seed packs 001–008 were inspected at source level (RU/UA title, body, answer, explanation, allocation group/slot).
+
+New/confirmed findings:
+- R235: answer fields conflict with explanations; correct counts are RU 3 and UA 2.
+- R291: prompt/answer mismatch; month question paired with unrelated walking riddle answer.
+- R126: UA impossible anagram; RU is valid.
+- R004/R574 duplicate electric-train smoke trick.
+- R091/R434 duplicate February/sleep ambiguity.
+- R116/R355 near-duplicate 6-to-9 rotation trick.
+- R111 and R183 need wording review.
+
+No seed-pack content, answer indexes, manifest, Cloudflare Worker, Telegram configuration, or production deployment changed. This batch does not complete the 160-record audit; production remains blocked.
