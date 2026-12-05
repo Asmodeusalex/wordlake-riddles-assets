@@ -53,3 +53,8 @@ The answer-index `review_required` flag and the manual review queue are separate
 3. Reconcile every defect with a proposed corrected RU/UA pair before editing source content.
 4. Only after approval, update seed packs and rebuild/validate manifest and answer indexes.
 5. Production remains blocked until the full audit is complete and the owner explicitly authorizes activation.
+
+
+## Coverage-count clarification — 2026-12-06
+
+The 39 queue records in this pack range were all fetched and inspected/rechecked. Cross-referencing the answer-index flagged set shows that 8 of those 39 had already been included in the dedicated 26-record manual audit. Therefore this batch contributes **31 first-time reviews**, not 39, to the 134-record unflagged workload. The other 8 are rechecks and must not be double-counted.
