@@ -41,15 +41,25 @@ R1094 duplicated R1093 verbatim in both languages. Replaced R1094 with a distinc
 - answer: СОМ
 - explanation identifies the freshwater fish.
 
-For all four corrected records, the corresponding answer-index bodies and answers were synchronized.
+### R610 and R810 — repeated family riddle cluster reduced
+R152, R610 and R810 were the same two-fathers/two-sons puzzle with minor wording changes. Replaced:
+- R610 with the towel riddle («Что становится мокрее, пока сушит?» / «Що стає мокрішим, поки сушить?»).
+- R810 with the farmer-and-sheep counting riddle (17 sheep; all but nine die).
+
+R152 remains the retained version of the family riddle.
+
+### R1011 — duplicate pronoun task replaced
+R1011 duplicated R1006's bilingual pronoun-norm question. Replaced it with a distinct RU/UA orthography task about «в течение дня» and «протягом дня».
+
+For all seven corrected records (R1007, R1010, R1011, R1012, R1094, R610, R810), the corresponding answer-index bodies and answers were synchronized.
 
 ## 3. Post-edit verification
 
-The changed records were re-read from GitHub after commit.
+The changed records were re-read from GitHub after commit. All seven modified IDs were compared against their answer-index rows.
 
 | Check | Result |
 |---|---:|
-| Changed records checked | 4 |
+| Changed records checked | 7 |
 | Changed seed/index body or answer mismatches | 0 |
 | Answer-index 003 rows | 364 |
 | Total answer-index rows | 1,095 |
@@ -59,8 +69,8 @@ Current answer matching modes from all three committed indexes:
 
 | Language | exact | review_required |
 |---|---:|---:|
-| RU | 922 | 173 |
-| UA | 917 | 178 |
+| RU | 923 | 172 |
+| UA | 918 | 177 |
 
 Do not convert context-dependent answers to `exact` merely to reduce review counts.
 
@@ -90,8 +100,11 @@ The automated repeated-body scan also found 54 repeated prompt-body string match
 ## 6. Safety boundary
 
 This pass changed only:
+- `content/bank/seed-pack-019.json`
+- `content/bank/seed-pack-025.json`
 - `content/bank/seed-pack-030.json`
 - `content/bank/seed-pack-033.json`
+- `content/bank/answers-index-002.json`
 - `content/bank/answers-index-003.json`
 
 No manifest, image, Worker, Cloudflare setting, Telegram bot, webhook, cron, secret, Mini App or production publication was changed. No GitHub Actions workflow was run.
