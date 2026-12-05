@@ -236,3 +236,30 @@ New/confirmed findings:
 - R111 and R183 need wording review.
 
 No seed-pack content, answer indexes, manifest, Cloudflare Worker, Telegram configuration, or production deployment changed. This batch does not complete the 160-record audit; production remains blocked.
+
+
+## Editorial checkpoint — seed packs 009–016 — 2026-12-06
+
+Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_009_016_AUDIT_2026-12-06.md`
+Commit: `4a078996ea1c38137706fdf6b45c89e6ac17595d`
+
+41 queue records from seed packs 009–016 were re-fetched and checked. 29 were first-time editorial reviews; 12 were rechecks of records already covered by the separate 26-record answer-index manual audit.
+
+Confirmed content defects:
+- R291: month question paired with unrelated return-to-start answer/explanation.
+- R305: Russian one-letter replacement task cannot produce «КРОТ» from «КОТ»; Ukrainian variant has no supported answer.
+- R330: Russian answer 20 km contradicts the literal condition; Ukrainian version correctly flags no solution.
+- R268: no-solution anagram needs explicit approval as an intentional attention-trap rubric item.
+
+New duplicate signals:
+- R424 duplicates R036 (four cats in four corners).
+- R428 duplicates R217 (antonym for «щедрый/щедрий»).
+
+Other previously known duplicates rechecked: R421/R491, R492/R003, R500/R375, R434/R091, R355/R116.
+
+Progress, counted without double-counting answer-index flagged records:
+- Packs 001–008: 31 first-time records.
+- Packs 009–016: 29 first-time records.
+- Total first-time editorial review: 60/134; 74 remain.
+- The 26 answer-index flagged records remain a separate review set.
+No source content, manifest, Cloudflare Worker, Telegram configuration, or production deployment changed. Production remains blocked.
