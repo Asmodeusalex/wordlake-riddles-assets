@@ -200,3 +200,19 @@ Verified cross-check:
 - Correction: preliminary claim that R547's answer 7 is wrong was withdrawn; the source count is 2 + 2 + 3 = 7.
 
 This is a documentation checkpoint, not completion of the editorial audit. No source content, manifest, indexes, Cloudflare Worker, Telegram configuration, or production deployment was changed. Production remains blocked pending the full audit, source corrections, rebuild, and explicit owner authorization.
+
+
+## Manual review of all 26 answer-index flagged transferred records — 2026-12-06
+
+Detailed record-by-record review saved:
+- `content/CHANNEL_TRANSFERRED_REVIEW_REQUIRED_26_MANUAL_AUDIT_2026-12-06.md`
+- Commit: `2e8fa1f068c1f12aa45820790bb91505c62c3262`
+
+Findings:
+- All 26 flagged records were opened in their source seed packs and RU/UA title, prompt, answer, explanation were compared.
+- Confirmed correction/decision items: R155, R270, R303, R330, R355, R421, R434, R491, R550.
+- Confirmed near-duplicate pairs: R003/R492, R037/R540, R375/R500.
+- R421 and R491 also share the same heat-based switch puzzle structure and need a distinctness decision.
+- This is a completed pass over the 26 flagged records only. It does not complete the full 160-record audit.
+- No seed-pack content, answer index, manifest, Cloudflare Worker, Telegram configuration, or production deployment was changed.
+- Production remains blocked.
