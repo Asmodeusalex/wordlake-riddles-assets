@@ -290,3 +290,16 @@ Progress among 134 records outside the answer-index flagged set, without double-
 - Packs 017–024: 40.
 - Total 100/134; 34 remain.
 The 26 flagged records remain a separate review set. No source content, manifest, Worker, Telegram configuration, or production deployment changed. Production remains blocked.
+
+
+## Editorial checkpoint — seed packs 025–033 — 2026-12-06
+
+Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.md`
+
+- All 34 transferred queue records sourced from packs 025–033 were inspected in RU/UA.
+- Main editorial pool progress is now 134/134; the separate answer-index flagged set is 26/26. All 160 transferred records have received editorial review.
+- Findings requiring correction/decision include R846 (Ukrainian stress-pair does not work), R1020 (five books mentioned but only four named), R853 (incomplete wording), R889 (overbroad absolute wording), and R987 (unnecessary English gloss). Existing known corrections remain open.
+- New near-duplicate pattern: R935/R1040, both “continue every other item” sequences (months vs weekdays).
+- The source packs, answer indexes, manifest, images and Worker were not modified. No Cloudflare or Telegram operations were performed.
+
+**Production gate remains closed.** Next steps: consolidate the duplicate/near-duplicate matrix across all 160 records; prepare a single correction proposal with RU/UA replacement text; obtain approval before editing source packs; rebuild and validate indexes/manifest only after approval; then prepare the isolated Worker migration test plan. No production deployment or publication without explicit authorization.
