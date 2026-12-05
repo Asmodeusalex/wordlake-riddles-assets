@@ -17,6 +17,7 @@ The following current records contain the same prompt and answer in both RU and 
 - R473 / R719 / R753 / R893 — author of «The Little Prince» (RU+UK).
 - R766 / R802 — «будь ласка» spelling (UK only; RU differs).
 - R768 / R979 — apostrophe in «м’ята» (UK; R979 also uses the same task in RU).
+- R752 / R1032 — capital of Australia (RU+UK).
 - R790 / R1035 — author of «The Government Inspector» (RU+UK).
 - R1010 / R1015 — stress in Ukrainian «завдання» (UK; R1015 RU is also a Ukrainian-language prompt).
 - R1046 / R1048 — spelling «беззвучний» (UK only; RU differs).
@@ -32,7 +33,7 @@ Previously confirmed groups R105/R140 and R829/R900 are now distinct after the c
 - R506 / R683 — largest planet vs planet known for rings.
 - R610 / R712 — towel riddle vs silence riddle; R712 is no longer the towel duplicate.
 - R687 / R725 — cube as the odd figure vs 9 as the odd number.
-- R752 / R1032 — still a confirmed duplicate (capital of Australia), included above as a pending duplicate group.
+- R752 / R1032 — confirmed duplicate; listed above.
 - R753 and R893 are included in the four-record Little Prince duplicate group above.
 
 ## Important correction to earlier candidate classifications
