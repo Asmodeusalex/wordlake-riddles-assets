@@ -359,3 +359,15 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - R421 now explicitly states incandescent bulbs; R126 and R303 Ukrainian variants were corrected after linguistic review.
 - Current global index status: RU 926 exact / 169 review_required; UA 924 exact / 171 review_required. Do not automatically convert all review_required to exact; flexible-answer policy still needs to be respected.
 - Source group/difficulty/type/slot/image mappings remain unchanged. No Worker/Cloudflare/Telegram/Mini App actions.
+
+
+## Additional full-bank repairs outside the 160-record transfer subset — 2026-12-06
+
+- Report: `content/CHANNEL_ADDITIONAL_BANK_REPAIRS_2026-12-06.md`
+- Report commit: `e57d032cf4f9e29cc4f827d64f9169e46745fe1d`
+- Six additional defects repaired: R114, R164, R267, R338, R443, R882. These were outside the 160-record transferred subset but present in the 1095-record annual bank.
+- Three more unsolvable/no-answer word tasks (R267/R338/R443) and one invalid anagram (R164) replaced with valid tasks; R114 Ukrainian localization and R882 answer/explanation mismatch repaired.
+- Source packs and all three answer-index files are synced; affected pack/index parity check returned zero mismatches.
+- Global answer-index counts now: RU 923 exact / 172 review_required; UA 918 exact / 177 review_required. All indexes remain 346/385/364 = 1095 unique IDs.
+- Search across all index answers found no remaining explicit no-solution anagram responses under the checked patterns. This is a targeted scan, not a full semantic audit of every non-transferred record.
+- No structural manifest fields changed; no Worker/Cloudflare/Telegram/Mini App operations or publications.
