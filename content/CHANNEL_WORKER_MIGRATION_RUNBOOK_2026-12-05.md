@@ -263,3 +263,30 @@ Progress, counted without double-counting answer-index flagged records:
 - Total first-time editorial review: 60/134; 74 remain.
 - The 26 answer-index flagged records remain a separate review set.
 No source content, manifest, Cloudflare Worker, Telegram configuration, or production deployment changed. Production remains blocked.
+
+
+## Editorial checkpoint — seed packs 017–024 — 2026-12-06
+
+Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_017_024_AUDIT_2026-12-06.md`
+Commit: `286d5bb2c8f237c92a7c4ef07b475efc9d769332`
+
+46 queue records in packs 017–024 were source-checked. 40 are first-time reviews; 6 were rechecks of records already in the separate 26-record answer-index manual audit.
+
+New content/localization findings:
+- R550: Ukrainian «снігопад/водоспад» does not support the same meaningful shared-morpheme explanation as Russian «снегопад/водопад».
+- R637: Ukrainian answer «тіло» means body, not a body part as the prompt asks.
+- R654: Ukrainian «тік» is uncommon; decide whether rare vocabulary is acceptable.
+
+New duplicate signals:
+- R532/R496: same reverse-reading word construction in both languages.
+- R599/R505: same overtaking-second-place riddle.
+- R607/R749: identical 28-days-in-months question.
+- R742/R428/R217: same antonym pair.
+- R784/R435: same six-eggs/last-person-takes-basket trick.
+
+Progress among 134 records outside the answer-index flagged set, without double-counting:
+- Packs 001–008: 31 first-time reviews.
+- Packs 009–016: 29.
+- Packs 017–024: 40.
+- Total 100/134; 34 remain.
+The 26 flagged records remain a separate review set. No source content, manifest, Worker, Telegram configuration, or production deployment changed. Production remains blocked.
