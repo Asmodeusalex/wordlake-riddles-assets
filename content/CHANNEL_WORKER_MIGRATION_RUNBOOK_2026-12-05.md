@@ -337,3 +337,14 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - No ID/group/difficulty/type changes; manifest and slot/image allocation intentionally remain unchanged.
 - Duplicate replacement work and the policy for impossible-anagram items R268/R303/R337 remain open.
 - No Worker/Cloudflare/Telegram/Mini App changes or publication actions.
+
+
+## Duplicate replacement batch and full-bank validation — 2026-12-06
+
+- Report: `content/CHANNEL_DUPLICATE_REPLACEMENTS_APPLIED_2026-12-06.md`
+- Report commit: `57c166f43f4a5931666281d4a2653eed9dd99845`
+- Replaced 15 duplicate/near-duplicate records across 14 groups, preserving IDs/group/difficulty/type/source pack; replaced R268/R303/R337 with solvable bilingual word tasks.
+- All three answer-index files synced. Current match-mode counts: RU 926 exact / 169 review_required; UA 924 exact / 171 review_required.
+- Full bank rechecked across all 33 seed packs: 1095 records, bilingual fields complete, no missing answer-index rows, no body/answer mismatches.
+- Manifest left unchanged because allocation-driving fields (ID/group/difficulty/type/source_pack) were preserved; the deterministic output should remain identical. A final script rebuild remains a pre-migration checkpoint.
+- Production activation remains blocked pending answer-level review_required audit and final rebuild. No Cloudflare/Worker/Telegram/Mini App changes or publications.
