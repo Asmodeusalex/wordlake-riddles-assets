@@ -314,3 +314,14 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - The matrix preserves original group/category/image semantics; it does not authorize deleting, replacing or editing any source records.
 
 **Next work item:** prepare one correction proposal with exact RU/UA replacement text for content defects/localization issues and explicit keep/replace recommendations for each duplicate group. Do not update source seed packs until the user approves that proposal. After approved edits, rebuild answer indexes and manifest, then rerun all integrity checks. Production activation remains blocked and no Worker or Telegram configuration has been changed.
+
+
+## Draft correction proposal — 2026-12-06
+
+- Proposal: `content/CHANNEL_TRANSFERRED_CORRECTION_PROPOSAL_2026-12-06.md`
+- Commit: `7e97eeb3f703d116015f32834effb5971ca126e7`
+- Includes proposed RU/UA corrections for factual/content defects and wording issues, plus a proposed keep/replace decision for each duplicate group.
+- Newly clarified issue: R111 says «part of a tree» / «частина дерева» but the intended shared word is «ножка/ніжка»; the prompt should refer to a mushroom, not a tree.
+- Proposed policy question: whether impossible-anagram attention traps (R268, R303, R337) are an allowed subcategory or should be replaced with solvable tasks.
+
+**No source records were changed.** The proposal is awaiting owner approval. Do not edit seed packs, rebuild answer indexes/manifest, or activate production until the user approves the correction and duplicate decisions. No Cloudflare Worker, Telegram bot/channel, Mini App, webhook, cron, secrets, or publication was touched.
