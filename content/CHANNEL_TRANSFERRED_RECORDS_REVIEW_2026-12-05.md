@@ -206,3 +206,11 @@
 - Обнаружены повторяющиеся или почти повторяющиеся задания: 21 пар/связок; дополнительно отмечено сходство шаблона R935/R1040. Сводная матрица ещё требуется.
 - Подробный отчёт последнего этапа: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.md`.
 - Production-активация остаётся заблокированной до согласования и внесения исправлений, повторной проверки, сверки дублей и отдельного разрешения владельца.
+
+
+## Applied corrections checkpoint — 2026-12-06
+
+- First correction batch: 17 records updated in source packs and synced to answer-index.
+- Report: `content/CHANNEL_CORRECTIONS_APPLIED_2026-12-06.md`.
+- Answer-index parity check across touched packs: no body/answer mismatches found.
+- Remaining: answer-level re-review for 13 edited-answer records; duplicate/near-duplicate replacements; decision on R268/R303/R337; final 1095-record validation.
