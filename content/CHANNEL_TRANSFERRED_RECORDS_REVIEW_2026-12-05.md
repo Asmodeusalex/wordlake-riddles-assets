@@ -222,3 +222,11 @@
 - Report: `content/CHANNEL_DUPLICATE_REPLACEMENTS_APPLIED_2026-12-06.md`.
 - Full-bank validation: 1095 records across 33 packs; complete RU/UA fields; no missing answer-index rows; no body/answer mismatches.
 - Remaining review_required: RU 169; UA 171. These require answer-level manual confirmation before production.
+
+
+## Follow-up answer matching audit — 2026-12-06
+
+- 19 additional/changed flagged transferred records manually checked; previous 26-record flagged review revisited after corrections.
+- Total transferred records with at least one `review_required` language: 45/160. This is not an error count.
+- Follow-up report: `content/CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md`.
+- Remaining work is final matcher-policy validation and end-to-end Worker test preparation, not further content-bank structural changes.
