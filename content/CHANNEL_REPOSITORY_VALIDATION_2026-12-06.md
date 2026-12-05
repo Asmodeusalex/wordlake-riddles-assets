@@ -65,4 +65,4 @@ This validation only read repository files. It did not modify seed packs, indexe
 
 ## Subsequent editorial first-pass update — 2026-12-06
 
-After this structural validation, four records (R1007, R1010, R1012, R1094) were corrected in seed packs 030/033 and synchronized to answer-index 003. Changed-record parity was rechecked with zero mismatches. The current matching-mode totals above include these corrections. See `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md`.
+After this structural validation, seven records (R1007, R1010, R1011, R1012, R1094, R610, R810) were corrected in seed packs 019/025/030/033 and synchronized to answer-index 002/003. Changed-record parity was rechecked for all seven modified IDs with zero mismatches. The current matching-mode totals above include these corrections. See `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md`.
