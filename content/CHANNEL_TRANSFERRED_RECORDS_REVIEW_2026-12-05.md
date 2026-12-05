@@ -214,3 +214,11 @@
 - Report: `content/CHANNEL_CORRECTIONS_APPLIED_2026-12-06.md`.
 - Answer-index parity check across touched packs: no body/answer mismatches found.
 - Remaining: answer-level re-review for 13 edited-answer records; duplicate/near-duplicate replacements; decision on R268/R303/R337; final 1095-record validation.
+
+
+## Duplicate replacement and full-bank validation checkpoint — 2026-12-06
+
+- 15 duplicate/near-duplicate records replaced; R268, R303 and R337 changed from impossible/no-solution prompts to valid solvable word tasks.
+- Report: `content/CHANNEL_DUPLICATE_REPLACEMENTS_APPLIED_2026-12-06.md`.
+- Full-bank validation: 1095 records across 33 packs; complete RU/UA fields; no missing answer-index rows; no body/answer mismatches.
+- Remaining review_required: RU 169; UA 171. These require answer-level manual confirmation before production.
