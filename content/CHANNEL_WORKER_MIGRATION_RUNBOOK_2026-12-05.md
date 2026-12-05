@@ -167,3 +167,19 @@ KV без дополнительной координации не следуе�
 ## 9. Границы выполненной работы
 
 При составлении этого runbook выполнены только read-only запросы к Cloudflare для Worker `wordlake-channel` и чтение контентного репозитория. Не выполнялись PUT/PATCH/DELETE, upload, deployment, изменение cron, bindings, секретов, Telegram API или тестовые отправки. Другие Workers не изменялись.
+
+ 
+## Offline manifest build result — 2026-12-05
+
+GitHub Actions is unavailable in the current repository/account environment, so the manifest was generated offline and committed through the GitHub Contents API. No paid Actions execution is required for the current build.
+
+- Manifest: `content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json`
+- 1,095 records; 1,095 unique IDs.
+- Slot counts: 09:00 = 365; 14:00 = 365; 19:00 = 365.
+- Group-slot quotas and sequence indices 1–365 validated.
+- Canonical image category and image filename validated against original group.
+- Manifest commit: `623fa2136146bb0d43373dabb354ad09ead85b5d`
+- Final cleanup commit removing temporary build chunks and the unavailable Actions workflow: `2cd602ad79ff904a5b20907c72cf6bc566d8fcbc`
+- Editorial review queue: `content/CHANNEL_TRANSFERRED_RECORDS_REVIEW_2026-12-05.md`, containing 160 transferred IDs (105 to 14:00, 55 to 19:00).
+
+**Production gate remains closed:** editorial review of all 160 transferred records is still pending. No Cloudflare Worker source, deployment, cron, secrets, bindings, Telegram webhook, or Telegram messages were changed during this build.
