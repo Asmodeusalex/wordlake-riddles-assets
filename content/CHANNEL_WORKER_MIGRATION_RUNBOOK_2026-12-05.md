@@ -348,3 +348,14 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - Full bank rechecked across all 33 seed packs: 1095 records, bilingual fields complete, no missing answer-index rows, no body/answer mismatches.
 - Manifest left unchanged because allocation-driving fields (ID/group/difficulty/type/source_pack) were preserved; the deterministic output should remain identical. A final script rebuild remains a pre-migration checkpoint.
 - Production activation remains blocked pending answer-level review_required audit and final rebuild. No Cloudflare/Worker/Telegram/Mini App changes or publications.
+
+
+## Follow-up answer-index review after corrections — 2026-12-06
+
+- Report: `content/CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md`
+- Report commit: `cc5e4641b4a42ed2f0a7ed6317cdbec6e0ffd728`
+- The 19 additional/changed flagged transferred records were manually reviewed; the earlier 26-record review was revisited against the corrected source texts.
+- The 160-record transferred set contains 45 records with at least one `review_required` language. This flag is a matching-policy status, not an error count.
+- R421 now explicitly states incandescent bulbs; R126 and R303 Ukrainian variants were corrected after linguistic review.
+- Current global index status: RU 926 exact / 169 review_required; UA 924 exact / 171 review_required. Do not automatically convert all review_required to exact; flexible-answer policy still needs to be respected.
+- Source group/difficulty/type/slot/image mappings remain unchanged. No Worker/Cloudflare/Telegram/Mini App actions.
