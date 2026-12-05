@@ -325,3 +325,15 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - Proposed policy question: whether impossible-anagram attention traps (R268, R303, R337) are an allowed subcategory or should be replaced with solvable tasks.
 
 **No source records were changed.** The proposal is awaiting owner approval. Do not edit seed packs, rebuild answer indexes/manifest, or activate production until the user approves the correction and duplicate decisions. No Cloudflare Worker, Telegram bot/channel, Mini App, webhook, cron, secrets, or publication was touched.
+
+
+## First content correction batch applied — 2026-12-06
+
+- Report: `content/CHANNEL_CORRECTIONS_APPLIED_2026-12-06.md`
+- Report commit: `f896f6ff9d9e1cac31594a5976754e73f878b74b`
+- 17 reviewed records corrected across 13 seed packs; all three answer-index files synced.
+- For 13 records with an answer change, both language match modes were conservatively reset to `review_required` pending answer-level manual confirmation.
+- All touched pack files were re-read and their RU/UA body/answer fields were compared with the answer indexes: no mismatches in the inspected records.
+- No ID/group/difficulty/type changes; manifest and slot/image allocation intentionally remain unchanged.
+- Duplicate replacement work and the policy for impossible-anagram items R268/R303/R337 remain open.
+- No Worker/Cloudflare/Telegram/Mini App changes or publication actions.
