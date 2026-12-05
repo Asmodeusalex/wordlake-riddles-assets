@@ -77,11 +77,11 @@ Do not convert context-dependent answers to `exact` merely to reduce review coun
 ## 4. Additional findings requiring continued review
 
 ### Confirmed duplicate / near-duplicate candidates
-- R1006 and R1011: same bilingual pronoun task (RU «ихний/их», UA «їхній/їх»). One should eventually be replaced or substantially rewritten.
-- R152, R610 and R810: same classic two-fathers/two-sons family riddle with minor wording changes. Keep one version in the annual cycle or substantially diversify the others.
+- R1006 and R1011 were the same bilingual pronoun task (RU «ихний/их», UA «їхній/їх»); R1011 has now been replaced with a distinct orthography task, leaving R1006 as the retained pronoun question.
+- R152, R610 and R810 were the same classic two-fathers/two-sons family riddle with minor wording changes; R610 and R810 have now been replaced, leaving R152 as the retained version.
 - R1093 and R1094 were exact duplicates; R1094 has now been replaced and index-synchronized.
 
-The automated repeated-body scan also found 54 repeated prompt-body string matches across the three pack-range scans. These are candidates for human review, not 54 automatically confirmed full-record duplicates; exact text matching does not detect semantic duplicates and may include legitimate common templates.
+The automated repeated-body scan initially found 54 repeated prompt-body string matches across the three pack-range scans. The confirmed R1006/R1011 and R1093/R1094 duplicate pairs have since been resolved by replacing R1011 and R1094. The remaining matches are candidates for human review, not automatically confirmed full-record duplicates; exact text matching does not detect semantic duplicates and may include legitimate common templates.
 
 ### Other review observations
 - R1019 uses a family-photo scenario but is a self-contained four-person counting question; confirm that the wording does not imply that the decorative attached image must be inspected.
