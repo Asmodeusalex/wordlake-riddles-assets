@@ -31,7 +31,7 @@ The three answer-index files contain 346, 385 and 364 rows respectively.
 | RU | 923 | 172 | 1,095 |
 | UK | 918 | 177 | 1,095 |
 
-The earlier `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md` reports 926/169 RU and 924/171 UK. Those counts are stale because six additional full-bank repairs were subsequently applied and the indexes were synchronized. Use the counts in this validation report for the current committed index state.
+The earlier `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md` reports 926/169 RU and 924/171 UK. Those counts are stale. The current committed index counts are RU 922/173 and UA 917/178; see `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md` for the latest corrections and verification.
 
 ## Transferred queue review
 
@@ -61,3 +61,8 @@ A fresh execution of `tools/build-channel-slot-manifest.mjs` has **not** been pe
 ## Safety boundary
 
 This validation only read repository files. It did not modify seed packs, indexes, manifest, images or Worker code. No Cloudflare Worker, Telegram bot/API, webhook, cron, secret, Mini App or publication was touched. No GitHub Actions workflow was run.
+
+
+## Subsequent editorial first-pass update — 2026-12-06
+
+After this structural validation, four records (R1007, R1010, R1012, R1094) were corrected in seed packs 030/033 and synchronized to answer-index 003. Changed-record parity was rechecked with zero mismatches. The current matching-mode totals above include these corrections. See `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md`.
