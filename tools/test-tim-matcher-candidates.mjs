@@ -12,6 +12,9 @@ import assert from "node:assert/strict";
 
 const input = new URL("../content/TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH01_2026-12-06.json", import.meta.url);
 const data = JSON.parse(fs.readFileSync(input, "utf8"));
+const batch2Input = new URL("../content/TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH02_2026-12-06.json", import.meta.url);
+const batch2 = JSON.parse(fs.readFileSync(batch2Input, "utf8"));
+const allRecords = [...data.records, ...batch2.records];
 
 function normalizeCandidate(value) {
   return String(value ?? "")
@@ -24,9 +27,12 @@ function normalizeCandidate(value) {
 assert.equal(data.status, "TEST_CANDIDATES_ONLY_NOT_RUNTIME_DATA");
 assert.equal(data.count, 15);
 assert.equal(data.records.length, 15);
+assert.equal(batch2.count, 13);
+assert.equal(batch2.records.length, 13);
+assert.equal(new Set(allRecords.map(x => x.id)).size, 28);
 
 let languageRows = 0;
-for (const record of data.records) {
+for (const record of allRecords) {
   for (const lang of ["ru", "uk"]) {
     const row = record[lang];
     assert.equal(row.runtime_eligible, false, `${record.id}/${lang} must remain disabled`);
@@ -39,11 +45,11 @@ for (const record of data.records) {
     languageRows++;
   }
 }
-assert.equal(languageRows, 30);
+assert.equal(languageRows, 56);
 
 // Known negative controls: no synonym inference, no language crossover,
 // no decimal-separator folding.
-const byId = new Map(data.records.map(x => [x.id, x]));
+const byId = new Map(allRecords.map(x => [x.id, x]));
 assert.ok(!byId.get("R029").ru.accepted_answers.map(normalizeCandidate).includes(normalizeCandidate("одеть пальто")));
 assert.ok(!byId.get("R114").ru.accepted_answers.map(normalizeCandidate).includes(normalizeCandidate("лес")));
 assert.ok(!byId.get("R164").ru.accepted_answers.map(normalizeCandidate).includes(normalizeCandidate("картофель")));
@@ -52,9 +58,9 @@ assert.ok(!byId.get("R267").uk.accepted_answers.map(normalizeCandidate).includes
 
 console.log(JSON.stringify({
   status: "PASS",
-  records: data.records.length,
+  records: allRecords.length,
   language_rows: languageRows,
-  accepted_answer_entries: data.records.reduce((n, r) => n + r.ru.accepted_answers.length + r.uk.accepted_answers.length, 0),
+  accepted_answer_entries: allRecords.reduce((n, r) => n + r.ru.accepted_answers.length + r.uk.accepted_answers.length, 0),
   negative_controls: 5,
   scope: "candidate-data smoke tests only; not deployed wlNorm parity"
 }, null, 2));
