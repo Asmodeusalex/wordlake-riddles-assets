@@ -314,3 +314,9 @@ Read-after-write confirms the `WinnerState` SQLite export, exact source-channel 
 
 ### Isolated SQL behavior check
 A local in-memory SQLite harness exercised additive migration, lease A expiry, lease B reacquisition, stale A completion, and current B completion. Results: migration column present; stale owner updated 0 rows; current owner updated 1 row; final row done under B token. This validates the SQL fencing behavior in SQLite, not the full Cloudflare Workers runtime. No production data was used.
+
+
+## Update 2026-12-06 17:25 UTC — current safe staging
+- TIM v40 remains staged only; winner occurrence audit found no demonstrated duplicate-winner defect in the current atomic claim/retry design. Moderation exception path remains explicitly fail-open (`moderation: skipped`) and requires an owner policy decision before changing behavior.
+- Channel v48 staged: authenticated read-only admin slot-status endpoint for `sent/rejected/unknown_outcome` reconciliation. No automatic retry and no send action exposed.
+- Channel production v42 100%; TIM production split v31 99% / v36 1%. Do not promote candidates until runtime proof and explicit approval. Mini App/game remain out of scope.
