@@ -1,4 +1,4 @@
-// WORDLAKE TIM v32 candidate
+// WORDLAKE TIM v35 cumulative candidate
 // Based byte-for-byte on active v31 source; only public GET /diagnostics is disabled.
 // NOT DEPLOYED. Existing bindings and all other behavior are preserved.
 
