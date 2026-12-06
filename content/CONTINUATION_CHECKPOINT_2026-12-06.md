@@ -336,3 +336,11 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Upload metadata retained `secret_text`, `kv_namespace`, and `durable_object_namespace` bindings. A subsequent GET of version 34 confirmed all five expected bindings by name/type/resource ID: TIM_BOT_TOKEN, TIM_SETUP_KEY, TIM_WEBHOOK_SECRET, TIM_STATE (same KV namespace), and WINNER_STATE (same DO namespace, class WinnerState).
 - Version 34 declares `WinnerState` as SQLite Durable Object and carries the corrected source SHA in its annotation. This closes the prior v33 source discrepancy at the staged-version level.
 - Verified the latest production deployment is still TIM v31 at 100%. No production deployment, webhook, cron, secret, KV data, or DO data was changed. Version 34 has no preview URL; runtime testing remains outstanding.
+
+
+## TIM webhook route and source-ID command audit — 2026-12-06
+- Reviewed the latest candidate's complete webhook routing around update dedupe. After acquiring an update lease, normal webhook response paths use the `finish(...)` wrapper, which records `done` for responses below 500 and `retryable` for 5xx. The duplicate-update response intentionally bypasses completion because the update is already done or has an active lease.
+- Forward-processing exceptions return 500 through `finish`, preserving retryability. Trophy reaction failure also returns 500; successful reaction is marked delivered only after Telegram accepts it.
+- Admin command is exactly `ID канала источника Тима`. It is included in the admin-only command allowlist, checks the sender is a group creator/administrator, then calls Telegram `getChat({chat_id:"@wordlake"})` and reports the numeric source chat ID. This is a read-only Telegram lookup; it does not post or change channel settings.
+- Source allowlist remains optional in current candidate: if `TIM_SOURCE_CHANNEL_ID` is absent, valid automatic forwards from any channel-origin can pass this guard. Therefore the numeric ID and strict binding remain a go-live prerequisite; do not treat the source check as strict until configured.
+- No Telegram command was sent from this audit and no production service was changed.
