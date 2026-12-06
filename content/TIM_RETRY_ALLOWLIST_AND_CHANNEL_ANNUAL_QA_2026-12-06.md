@@ -264,3 +264,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - v45 fixes delayed/out-of-order older source forwards reopening a same-slot challenge. 5/5 sequence regression cases pass. Source commit `a06a512694940d0b411349bbf42e682dc5a10480`; Preview deployment #2 `088b9394-0c1f-407b-bd24-81b5c47e7097`.
 - v46 pins answer indexes + annual manifest to immutable Git commit `a06a512694940d0b411349bbf42e682dc5a10480`, avoiding mutable `main` drift. All four file blob SHAs match pinned revision. Source commit `7829abea1e6346bcdbe5293f16a55cf1e31350e4`; Preview deployment #3 `7e72850c-bbad-415f-906f-5eab10a10e47`; `/health` 200.
 - Preview deliberately has no production KV, bot/webhook secrets, source channel binding, or production DO namespace. Thus live webhook and DO method invocation remain unverified. No Telegram side effects or production rollout.
+
+
+## Consolidated final verification after TIM v46 staging — 2026-12-06 18:16 UTC
+- Re-read Cloudflare production deployment and schedule records: TIM production deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e` remains v31 `99%` / v36 `1%`; Channel production deployment `4bde58ae-4db0-49e6-9cc6-fd6fa78a8e58` remains v42 `100%`; Channel cron remains `*/5 * * * *`. No production split, version, or schedule changed.
+- Re-audited immutable TIM v46 bank revision: 1095 bank records, 1095 manifest records; exactly 365 entries each for `09:00`, `14:00`, `19:00`; zero duplicate IDs, zero missing bank/manifest counterparts, zero unscheduled bank records, zero missing RU/UK bodies, zero exact-match records without an answer.
+- TIM v46 Preview `/health` is HTTP 200 and reports expected isolated flags (`bot_configured:false`, KV unavailable, WinnerState binding unavailable). This confirms code deploy/health only; it does not claim live Telegram/DO functionality.
