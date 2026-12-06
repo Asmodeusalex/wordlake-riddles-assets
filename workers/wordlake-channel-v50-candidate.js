@@ -133,7 +133,16 @@ export default {
    console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
   }catch(error){
    const detail=String(error&&error.message||error);
-   if(error?.telegramRejected)await state.markRejected(slotKey,detail,error.telegramErrorCode,error.telegramRetryAfter);
+   if(error?.telegramRejected){
+    const nextTick=Math.floor(now/300000)*300000+300000;
+    let retryWindowUntil=0;
+    for(let tick=nextTick;tick<=now+3600000;tick+=300000){
+     const tp=localParts(new Date(tick));
+     if(tp.year===p.year&&tp.month===p.month&&tp.day===p.day&&Number(tp.hour)===hour)retryWindowUntil=tick;
+     else break;
+    }
+    await state.markRejected(slotKey,detail,error.telegramErrorCode,error.telegramRetryAfter,retryWindowUntil);
+   }
    else if(sendAttempted)await state.markUnknown(slotKey,detail);
    else await state.release(slotKey,detail);
    console.error(error?.telegramRejected?"WORDLAKE_CHANNEL_TELEGRAM_REJECTED":sendAttempted?"WORDLAKE_CHANNEL_SEND_UNKNOWN":"WORDLAKE_CHANNEL_PRE_SEND_FAILED",date,slot,detail);
@@ -192,18 +201,18 @@ export class ChannelSendState extends DurableObject {
   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='unknown_outcome',detail=? WHERE slot_key=? AND status='sending'",String(detail).slice(0,1000),String(slotKey));
   return {ok:true};
  }
- async markRejected(slotKey,detail,errorCode,retryAfter){
-  const code=Number(errorCode)||0,delay=Number(retryAfter)||0,now=Date.now();
-  const canRetry=code===429&&delay>0&&delay<=3600;
+ async markRejected(slotKey,detail,errorCode,retryAfter,retryWindowUntil=0){
+  const code=Number(errorCode)||0,delay=Number(retryAfter)||0,now=Date.now(),retryAt=now+delay*1000,windowUntil=Number(retryWindowUntil)||0;
+  const canRetry=code===429&&delay>0&&delay<=3600&&windowUntil>=retryAt&&windowUntil>now;
   const audit="telegram_rejected code="+String(code||"unknown")+" retry_after="+String(delay)+"; "+String(detail||"");
   if(canRetry){
-   // Only retry a definite Telegram 429, after its explicit retry_after.
-   // The one-hour deadline prevents a missed slot from being sent the next day.
-   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='retry_wait',detail=?,retry_after_at=?,retry_window_until=? WHERE slot_key=? AND status='sending'",audit.slice(0,1000),now+delay*1000,now+3600000,String(slotKey));
-   return {ok:true,status:"retry_wait",retry_after_at:now+delay*1000};
+   // Retry only at a later five-minute cron tick still inside this exact Kyiv slot hour.
+   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='retry_wait',detail=?,retry_after_at=?,retry_window_until=? WHERE slot_key=? AND status='sending'",audit.slice(0,1000),retryAt,windowUntil,String(slotKey));
+   return {ok:true,status:"retry_wait",retry_after_at:retryAt,retry_window_until:windowUntil};
   }
-  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=?,retry_after_at=0,retry_window_until=0 WHERE slot_key=? AND status='sending'",audit.slice(0,1000),String(slotKey));
-  return {ok:true,status:"rejected"};
+  const reason=code===429?"telegram_429_no_safe_retry_tick":"telegram_rejected";
+  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=?,retry_after_at=0,retry_window_until=0 WHERE slot_key=? AND status='sending'",(reason+"; "+audit).slice(0,1000),String(slotKey));
+  return {ok:true,status:"rejected",reason};
  }
  async status(slotKey){
   return this.ctx.storage.sql.exec("SELECT slot_key,status,claimed_at,record_id,message_id,detail,retry_after_at,retry_window_until FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0]||null;
