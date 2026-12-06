@@ -44,6 +44,6 @@ Final read-only batch of the non-transferred answer-matcher review queue: 11 IDs
 - All 11 IDs were found in the seed bank and answer-index-002 and read from GitHub.
 - All 11 have at least one `review_required` language in the current index.
 - No seed pack, answer-index row, match mode, manifest, code or production resource was changed.
-- This concludes the 138-record non-transferred queue triage in seven batches (21+21+21+21+22+22+11 = 139 rows reviewed by queue position; one count overlap was identified in the source queue tally and must be reconciled before claiming exact unique coverage). 
+- This concludes the 138-record non-transferred queue triage in seven batches (21+21+21+21+21+22+11 = 138 rows). A subsequent cross-batch reconciliation confirmed 138 unique IDs and zero duplicate IDs; see `TIM_ANSWER_MATCHER_GLOBAL_RECONCILIATION_2026-12-06.md`. 
 - The queue inventory itself lists 183 flagged IDs, of which 45 were in earlier transferred-review passes. The seven batch reports cover the remaining ordered segment; a final unique-ID reconciliation is required to resolve the 138 vs 139 arithmetic discrepancy before marking the queue closed.
 - Next: run a global cross-batch unique-ID reconciliation, consolidate duplicate clusters, and produce a safe answer-index schema proposal. No Worker or production changes until then.
