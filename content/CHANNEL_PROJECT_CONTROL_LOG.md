@@ -241,3 +241,12 @@
 - **Runtime:** Worker, production deployment, cron, webhook, Telegram API, secrets, KV, Durable Objects и публикации не менялись.
 - **Отчёт:** content/CHANNEL_CLASSIFICATION_REPAIR_2026-12-06.md.
 - **Следующий шаг:** выполнить детерминированный builder и сравнить результат с manifest; затем готовить изолированную миграцию Channel Worker 44 → 1095.
+
+### LOG-0013 — Добавлен pre-deploy check банка; GitHub runner не предоставлен
+- **Дата:** 2026-12-06
+- **Изменения:** `tools/build-channel-slot-manifest.mjs` получил безопасный режим `--check`; добавлен workflow `.github/workflows/validate-wordlake-content.yml` для проверки банка, answer-index и детерминированного manifest.
+- **Запуск:** push создал workflow run 47650124146, но job завершился до первого шага: runner_id=0, runner_name пустой, steps=[]; GitHub не предоставил hosted runner. Поэтому успешного запуска Node builder пока нет; это не pass и не доказательство ошибки скрипта.
+- **Дополнительная read-only сверка:** Channel остаётся version 42 / 44 legacy records; нет slot idempotency, старый 19:00 не раскрывает предыдущее задание, нет caption length guard. TIM: diagnostics без auth, update_id не используется для дедупликации, auto-forward не сверяет source channel ID. Atomic winner claim присутствует.
+- **Runtime:** ни один Worker, webhook, cron, Telegram API, secret, KV, Durable Object или production deployment не изменялся.
+- **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
+- **Следующий шаг:** получить успешное выполнение Node builder; затем подготовить отдельные тестируемые патчи Channel и TIM, не переключая production traffic.
