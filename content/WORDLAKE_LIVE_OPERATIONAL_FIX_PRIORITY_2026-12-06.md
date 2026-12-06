@@ -211,3 +211,10 @@
 - Live script schedule is `*/5 * * * *`. Staged v43 converts scheduled UTC time to Europe/Kyiv and gates to minute 00 at 09:00, 14:00, 19:00 Kyiv, so it is compatible with the existing five-minute trigger and local DST.
 - Slot claim is persisted in SQLite DO before send; existing claims prevent duplicate sends; expired in-flight claims become `unknown_outcome` and are never automatically resent. This avoids blind duplicate publication but requires manual reconciliation for ambiguous Telegram outcomes.
 - v43 remains staged, v42 remains production 100%. No production schedule, code, DO data, or channel posts changed. Runtime validation still needed.
+
+
+## TIM telemetry evidence — real webhook reached v31, no v36 event — 2026-12-06 17:09Z
+- Queried persisted telemetry for the last 24 hours: a real Telegram POST to `/telegram/webhook` returned HTTP 200 on v31; Worker outcome `ok`, 379 ms wall time / 28 ms CPU.
+- The update produced `TIM_FORWARD_IN` (`origin_type=channel`) and `TIM_FORWARD_MATCH` (`match_count=0`). It is not evidence of a correct source-channel allowlist match or candidate matcher behavior.
+- Seven-day query filtered by exact v36 ID returned 0 events. No observed v36 invocation yet; the 1% canary has not passed runtime validation.
+- Maintain 99/1 deployment split. Investigate deployment traffic routing and event observability before any traffic increase. No bot message, webhook mutation, secret read, KV/DO mutation, or production rollout was performed.
