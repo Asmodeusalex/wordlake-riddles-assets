@@ -138,3 +138,10 @@
 - Fixed `WinnerState.status()` to select the newest claim across both legacy and occurrence tables by `claimed_at` (GitHub commit `965fb51579b409e8afa4ce9320996e7eb8e1cb44`).
 - Attempted to upload the corrected source as a new staged version while preserving production bindings. Cloudflare rejected the version upload because secret binding values (`TIM_BOT_TOKEN`, `TIM_SETUP_KEY`, `TIM_WEBHOOK_SECRET`) cannot be read back and the version API requires secret text when declaring those bindings. No secrets were read, changed, deleted, or overwritten; no production traffic changed. The correction is committed in GitHub but is not yet staged in Cloudflare. Next safe path: use Cloudflare-supported secret-preserving deployment/update workflow or upload source without replacing existing secrets through a verified supported mechanism.
 - Current Cloudflare version inventory: Channel v43 staged, production v42 at 100%; TIM v33 staged, production v31 at 100%. QA workers remain isolated with zero bindings and no cron.
+
+
+## Safe Cloudflare content-update route identified — 2026-12-06
+- Cloudflare OpenAPI confirms `PUT /accounts/{account_id}/workers/scripts/{script_name}/content` replaces script content **without touching config or metadata**. Unlike version upload, it does not require re-supplying secret text bindings.
+- Exercised this route only against isolated `wordlake-tim-qa`: uploaded the current GitHub TIM candidate including the winner-restore ordering fix. Cloudflare returned deployment `86654113095a4710ae0d2d62d66ef9c1`, version 2. Post-update settings still show `bindings: []`; QA has no bot token, KV, webhook secret, or production DO binding.
+- This endpoint creates a new deployment directly (confirmed on QA), so using it on production would immediately change production code. It is a viable secret-preserving rollout mechanism, but must remain unused on production until QA and rollout authorization are complete.
+- Source fix is in GitHub commit `965fb51579b409e8afa4ce9320996e7eb8e1cb44`. Production TIM remains v31 at 100%; staged TIM v33 remains unchanged. Channel production remains v42 at 100%, staged v43 unchanged.
