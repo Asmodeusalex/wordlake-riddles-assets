@@ -374,3 +374,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Read-after-write confirmed exact 99/1 split. This is a controlled canary, not full rollout.
 - Cloudflare Workers Observability issue summary for `wordlake-tim` returned 0 active issues / 0 active occurrences; 15-minute telemetry query returned 0 matching events. This is not proof of successful webhook processing because no canary invocation was observed in that window.
 - Rollback is available by restoring 100% to v31 if a regression appears. Do not claim runtime behavior is fully verified until a real Telegram update is processed and checked.
+
+
+## Canary verification limitation — actual webhook not yet observed — 2026-12-06
+- Rechecked Worker settings and deployment: v31 99% / v36 1% remains active; no routes are attached to this script.
+- Cloudflare settings response does not include an `observability` configuration block; telemetry queries for the last 24 hours returned no events. Issue summary is zero, but this cannot be interpreted as a successful canary because there are no request logs to inspect.
+- Read-only KV lookup of `diag/last_webhook` returned timestamp `2026-12-06T12:55:25.725Z`, update_id `186226875`; this predates the 16:36Z canary deployment and therefore does not validate v36.
+- Do not increase traffic share on the basis of zero issues/no events. Next safe step is to enable Worker Observability/log persistence through a version-aware settings operation or obtain a naturally occurring/controlled Telegram update and confirm the diagnostic timestamp advances after v36 deployment. Avoid modifying Telegram webhook or secrets.
