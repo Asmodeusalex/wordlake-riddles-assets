@@ -131,3 +131,10 @@
 - Enabled only the QA worker's workers.dev subdomain. Production `wordlake-tim` remains v31 at 100%; staged v32 remains unpromoted.
 - The attempted direct HTTP requests to QA `/health` and `/diagnostics` were blocked by the available web/network layer, not returned by the Worker. Therefore runtime endpoint behavior is **not yet confirmed**; deployment and zero-binding isolation are confirmed by Cloudflare API metadata.
 - No changes to Telegram webhook, production bindings/secrets, production Durable Object data, Channel production, Mini App or game.
+
+
+## TIM cup-restore ordering correction — 2026-12-06
+- Source review found that admin command `Восстановить кубок R001` could prefer an older legacy v31 winner row over a newer occurrence-based winner row for the same record.
+- Fixed `WinnerState.status()` to select the newest claim across both legacy and occurrence tables by `claimed_at` (GitHub commit `965fb51579b409e8afa4ce9320996e7eb8e1cb44`).
+- Attempted to upload the corrected source as a new staged version while preserving production bindings. Cloudflare rejected the version upload because secret binding values (`TIM_BOT_TOKEN`, `TIM_SETUP_KEY`, `TIM_WEBHOOK_SECRET`) cannot be read back and the version API requires secret text when declaring those bindings. No secrets were read, changed, deleted, or overwritten; no production traffic changed. The correction is committed in GitHub but is not yet staged in Cloudflare. Next safe path: use Cloudflare-supported secret-preserving deployment/update workflow or upload source without replacing existing secrets through a verified supported mechanism.
+- Current Cloudflare version inventory: Channel v43 staged, production v42 at 100%; TIM v33 staged, production v31 at 100%. QA workers remain isolated with zero bindings and no cron.
