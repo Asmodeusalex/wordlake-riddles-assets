@@ -427,3 +427,14 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - New audit: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md (commit 8f49fc4326c230c422e44e2a300014d959828eae).
 - Channel production remains v42 100%; v43 staged only. No live send or schedule mutation.
 - Runtime validation still required for v38 Telegram retry semantics and a real v38 invocation before traffic promotion.
+
+
+## Channel v44 staged — pre-send retry classification + HTML preflight — 2026-12-06 17:15Z
+- Found a second delivery-state defect in v43: scheduled handler marked all exceptions unknown_outcome, including failures before Telegram send (e.g. transient GitHub manifest/index fetch errors). That blocked safe retry despite no message having been sent.
+- v44 now tracks whether Telegram send was entered. Pre-send content/preparation failures release only the current sending claim so the next cron tick can retry. Errors after entering Telegram send remain unknown_outcome to prevent duplicate posts; markSent failure after successful Telegram response also remains ambiguous. Expired 120s sending leases remain conservative unknown_outcome.
+- GitHub source commit: 7a15a912201db6169ce4caa5aa8d4459b40254bc.
+- Cloudflare staged v44 ID: 0aafaef2-5425-46c0-a54e-dfe8ca7fcd87. Read-after-write confirms fetch+scheduled handlers, SQLite ChannelSendState export, inherited CHANNEL_ADMIN_SECRET and CHANNEL_BOT_TOKEN.
+- Read-after-write confirms channel production deployment unchanged: v42 100%; cron unchanged at */5 * * * *. v44 not deployed.
+- Additional HTML safety scan over all 2,190 localized body/answer branches: zero raw ampersands/angle brackets, malformed entities, or unsupported HTML tags under parse_mode=HTML.
+- Audit updated: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md commit 6870fbdd026f88b42b06dfa71b39d56519400f97.
+- No channel post sent and no production schedule or traffic changes.
