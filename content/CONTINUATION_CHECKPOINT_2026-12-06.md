@@ -116,3 +116,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Уточнён повторный side effect: winner фиксируется до реакции; если Telegram reaction API возвращает ошибку, webhook отвечает 500 и повторно обрабатывает update. Нужны update lease/dedup + reaction delivery state.
 - Подготовлен документ TIM_PRODUCTION_HARDENING_IMPLEMENTATION_BLUEPRINT_2026-12-06.md с SQL-полями, occurrence key, source-channel allow-list, закрытием публичной диагностики и acceptance tests.
 - Live audit обновлён с этими точными деталями. Никаких production изменений не было.
+
+## Current 183-row matcher queue fully reconciled — 2026-12-06
+- Фактический source-of-truth index содержит 1095 строк, 183 уникальных `review_required` IDs: RU 166, UK 171, both 154.
+- Старые семь review batches содержат 138 уникальных ID; все 138 есть в текущей очереди, но это не покрывало все 183.
+- Перенесённые audit docs: 26 + 19 = 45 IDs, с 35 пересечениями с batch docs; R784 больше не review_required; 9 transferred-only ID остаются в текущей очереди.
+- Выявлены 36 текущих flagged ID без прежнего disposition отчёта. Все 36 вручную сверены по текущим RU/UA seed-pack title/body/answer/explanation и answer-index rows.
+- Создан полный ID-by-ID ledger: `TIM_ANSWER_MATCHER_COMPLETE_DISPOSITION_LEDGER_2026-12-06.md` — 183/183, с RU/UK текущим статусом, group/type/slot, proposed policy и editorial finding.
+- Старый `TIM_ANSWER_MATCHER_GLOBAL_RECONCILIATION_2026-12-06.md` дополнен scope correction: его арифметика 138 корректна только для исторических batch IDs, но не подтверждала coverage всей текущей очереди.
+- Все `review_required` flags оставлены без изменений. Никаких production Worker/Cloudflare/Telegram/Mini App/game изменений нет.
