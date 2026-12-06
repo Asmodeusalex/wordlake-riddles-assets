@@ -238,3 +238,9 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - v35: `workers/wordlake-tim-v35-candidate.js` rejects auto-forwards missing valid channel-origin metadata; optionally enforces `TIM_SOURCE_CHANNEL_ID`; logs source IDs into diagnostics.
 - Deploy only cumulative v35, not v33/v34. Numeric source ID is not configured in active Worker; strict allow-list only engages after binding is set. Do not guess it.
 - All are candidate files in GitHub; production TIM v31, webhook, bindings and existing Durable Object data remain unchanged.
+
+## Cumulative hardening update — 2026-12-06 (continued)
+- TIM v35 candidate amended (commit ecdb9658d52e4fbc331501c59f4b37ff50e2d2c47): `listActiveOccurrences()` now lazily bridges still-active legacy v31 `active_challenge` rows into deterministic `legacy:<challenge_id>` occurrences and copies existing winner rows. This keeps a challenge active across migration and prevents an already-recorded legacy winner from claiming a second trophy. Admin restore lookup now also checks occurrence-scoped winners by record ID. Active/matching diagnostic IDs now use `record_id` rather than the removed `challenge_id` property.
+- Channel v43 candidate amended (commit eaf1360aa49aa304bee9f9c90b81c145147724f8): a stuck `sending` claim older than 120 seconds becomes `unknown_outcome` and is not automatically resent. This avoids permanent misleading "sending" state while preserving duplicate-send safety; ambiguous slots require manual reconciliation.
+- Cloudflare API schema rechecked for Durable Object namespace creation. The available OpenAPI spec exposes namespace listing/export/objects/query but no create-namespace operation. No undocumented endpoint was guessed and no infrastructure mutation was attempted.
+- Production remains unchanged: Channel v42 and TIM v31; webhook and bot/channel bindings untouched. Candidates remain undeployed. Mini App/game untouched.
