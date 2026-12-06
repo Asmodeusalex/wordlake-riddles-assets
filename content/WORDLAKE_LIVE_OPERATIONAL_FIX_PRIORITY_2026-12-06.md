@@ -353,3 +353,8 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - TIM v44: added manifest slot/sequence metadata to answer-bank loading and expire prior active challenges when the next post for the same slot arrives. Fixes the 19:00 lifecycle gap without revealing its answer; keeps the other two daily slot challenges active. Staged v44 `fd8c6018-301c-40bb-89ef-eb566aed82a5`.
 - Channel v51: retries Telegram 429 only if retry_after can be reached on a later five-minute cron tick within the same Kyiv slot hour; otherwise terminal rejection. Eliminates stranded retry_wait rows and prevents late sends. Staged v51 `c0e99b1f-bf18-43ff-88fd-e7598ffb1d21`.
 - Isolated SQLite and manifest consistency checks passed; no live Cloudflare execution proof. Production remains TIM v31/v36 99/1 and Channel v42 100%, cron unchanged. No rollout.
+
+
+## Update 2026-12-06 17:48 UTC — Channel Telegram 5xx classification
+- v52 distinguishes explicit Telegram 4xx rejection from ambiguous server/transport failure. Explicit 429 follows bounded v51 retry policy; other 4xx are terminal rejected; 5xx/unknown remains unknown_outcome and is never auto-retried to avoid duplicate posts.
+- Cloudflare v52 staged d98830e7-73e9-4a55-965b-cdcead0e674a; production Channel remains v42 100%.
