@@ -100,3 +100,10 @@
 - Verified after upload: deployment list still assigns **100% to v42** (`9e72f956-05a6-4b25-bb7b-8abc5a097c67`); v43 is only a staged version. Current settings still contain the two original secrets; no `CHANNEL_ID`/language vars or new bindings were added. No Telegram messages sent and no cron traffic routed to v43.
 - Version API reports `has_preview=false` for v43, so the candidate is staged but not yet callable through a version preview. Do not create a deployment or traffic split merely to test it. Next: inspect safe preview configuration and continue candidate-side verification; later perform controlled rollout only after the TIM source allow-list is ready.
 - An initial staged-upload attempt with an explicit DO namespace binding was rejected by Cloudflare because the namespace does not exist until deployment. No version or traffic change resulted from that rejected request. The successful upload uses `ctx.exports` and no premature binding.
+
+
+## TIM v35 staged in Cloudflare without webhook or traffic change — 2026-12-06
+- Uploaded cumulative TIM v35 candidate as Cloudflare Worker Version **32**, ID `c579790f-e836-4d1b-99f2-ca03a9dca924`, timestamp 2026-12-06 16:07:20 UTC. Version upload succeeded; no deployment was created.
+- The staged version preserves all existing binding types from the previous upload: three secret_text bindings (values not read), TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, and WINNER_STATE Durable Object namespace `46d0666c24a3483388f1215a0a56cfcc`. The WinnerState SQLite export remains declared. No secret values were exposed or modified.
+- Verified after upload: TIM deployment still routes **100% to v31** (`c7dcfc25-3704-480e-81a8-4562127abdc6`); v32 is staged only. The active webhook and Telegram bot behavior are unchanged.
+- Both Channel v43 and TIM v32 report `has_preview=false`; Cloudflare version URLs are not generated for Workers implementing Durable Objects. Do not enable public previews or create production traffic splits just to test. Next verification must use a separate isolated staging Worker/Preview or a carefully controlled deployment after all safeguards are ready.
