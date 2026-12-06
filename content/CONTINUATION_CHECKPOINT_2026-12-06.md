@@ -232,3 +232,9 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - `workers/wordlake-channel-v43-candidate.js` now exports `ChannelSendState` Durable Object. Scheduled posts atomically claim `YYYY-MM-DD/slot` in SQLite before Telegram send; sent/unknown_outcome slots cannot be auto-sent again.
 - Missing `CHANNEL_SEND_STATE` binding causes cron to fail closed. An ambiguous send outcome is marked unknown_outcome and is not blindly retried.
 - Deployment requires a new DO namespace + `CHANNEL_SEND_STATE` binding + SQLite class migration. Production v42 remains unchanged.
+## TIM code candidate chain — 2026-12-06
+- v33: `workers/wordlake-tim-v33-candidate.js` adds occurrence-scoped active challenges/winners with additive SQLite tables; legacy tables remain.
+- v34: `workers/wordlake-tim-v34-candidate.js` adds `telegram_updates` with 120-second lease, duplicate suppression, and retryable state for HTTP 5xx responses.
+- v35: `workers/wordlake-tim-v35-candidate.js` rejects auto-forwards missing valid channel-origin metadata; optionally enforces `TIM_SOURCE_CHANNEL_ID`; logs source IDs into diagnostics.
+- Deploy only cumulative v35, not v33/v34. Numeric source ID is not configured in active Worker; strict allow-list only engages after binding is set. Do not guess it.
+- All are candidate files in GitHub; production TIM v31, webhook, bindings and existing Durable Object data remain unchanged.
