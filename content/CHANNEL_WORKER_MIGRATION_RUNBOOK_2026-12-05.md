@@ -1,4 +1,4 @@
-# WORDLAKE — точный runbook миграции wordlake-channel с 44 на 1095 записей
+# WORDLAKE — точный runbook миграции wordlake-channel с 23 на 1095 записей
 
 **Дата сверки:** 2026-12-05  
 **Статус:** подготовка контентного банка завершена; редакционные исправления и проверки выполнены; Worker ещё не реализован; production версия 42 не менялась.  
@@ -21,10 +21,10 @@
 ## 2. Фактическая старая логика (версия 42)
 
 ### Банк
-В коде встроен массив `BANK` на 44 записи:
-- `riddle`: 15;
-- `quiz`: 15;
-- `word_fact`: 14.
+В коде встроен массив `BANK` на 23 записи:
+- `riddle`: 8;
+- `quiz`: 8;
+- `word_fact`: 7.
 
 У записей есть `type`, `category`, `ru`, `uk`; нет постоянных `id` и `group`. Worker не загружает seed-pack и answer-index из GitHub или внешнего хранилища.
 
@@ -34,7 +34,7 @@
 - 14:00 → `quiz`;
 - 19:00 → `word_fact`.
 
-Индекс записи рассчитывается по календарному дню через остаток от деления на длину пула. Поэтому записи повторяются через 15, 15 и 14 дней соответственно; история фактических публикаций не хранится.
+Индекс записи рассчитывается по календарному дню через остаток от деления на длину пула. Поэтому записи повторяются через 8, 8 и 7 дней соответственно; история фактических публикаций не хранится.
 
 ### Раскрытие предыдущего задания
 - 09:00 и 14:00: в начало поста добавляется ответ из записи того же пула за предыдущий календарный день.
@@ -57,7 +57,7 @@
 - 33 seed-pack, 1095 записей, постоянные ID R001–R1099 (1095 уникальных ID).
 - В каждой записи есть `group`, `type`, RU и UA; в обоих языках есть `title`, `body`, `answer`, `explanation`.
 - Answer-index согласован с seed-pack по ID, group, type, RU/UA body и answer.
-- Текущий answer-index: RU — 923 `exact` / 172 `review_required`; UA — 918 `exact` / 177 `review_required`. `review_required` — флаг режима сопоставления ответа, а не автоматический вердикт об ошибке.
+- Текущий answer-index: RU — 929 `exact` / 166 `review_required`; UA — 924 `exact` / 171 `review_required`. `review_required` — флаг режима сопоставления ответа, а не автоматический вердикт об ошибке.
 - Среди 160 специально перенесённых записей 45 имеют хотя бы один `review_required`; эти 45 вручную проверены. Отдельный follow-up аудит зафиксирован в `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md`.
 - Полный банк повторно проверен: 33 seed-pack, 1095 записей, 1095 уникальных ID, все RU/UA поля заполнены, все три answer-index синхронизированы по body/answer.
 - Изображение должно определяться по `group → canonical category → image URL`, не по `type`: одни и те же type встречаются в разных группах.
@@ -374,6 +374,10 @@ Report: `content/CHANNEL_TRANSFERRED_RECORDS_SEEDPACK_025_033_AUDIT_2026-12-06.m
 - Six additional defects repaired: R114, R164, R267, R338, R443, R882. These were outside the 160-record transferred subset but present in the 1095-record annual bank.
 - Three more unsolvable/no-answer word tasks (R267/R338/R443) and one invalid anagram (R164) replaced with valid tasks; R114 Ukrainian localization and R882 answer/explanation mismatch repaired.
 - Source packs and all three answer-index files are synced; affected pack/index parity check returned zero mismatches.
-- Global answer-index counts now: RU 923 exact / 172 review_required; UA 918 exact / 177 review_required. All indexes remain 346/385/364 = 1095 unique IDs.
+- Global answer-index counts now: RU 929 exact / 166 review_required; UA 924 exact / 171 review_required. All indexes remain 346/385/364 = 1095 unique IDs.
 - Search across all index answers found no remaining explicit no-solution anagram responses under the checked patterns. This is a targeted scan, not a full semantic audit of every non-transferred record.
 - No structural manifest fields changed; no Worker/Cloudflare/Telegram/Mini App operations or publications.
+
+
+## Исправление после live source + parity audit — 2026-12-06
+Прямой подсчёт активного deployed source v42 показал 23 BANK-записи (8 riddle, 8 quiz, 7 word_fact), с циклами 8/8/7 дней. Старое число 44 в первоначальном runbook было ошибочным. Полная проверка seed-pack ↔ answer-index ↔ manifest завершена: 1095 записей, 0 расхождений; см. `FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md`. Текущие matcher totals: RU 929/166, UA 924/171.
