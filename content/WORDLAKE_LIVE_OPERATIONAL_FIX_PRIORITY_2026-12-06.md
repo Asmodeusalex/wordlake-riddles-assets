@@ -225,3 +225,13 @@
 - Read-only deployment/settings recheck confirms the 99/1 deployment and persisted logs remain active.
 - v43 scheduled handler statically verified against actual `scheduledTime` and Europe/Kyiv local slots (09:00 / 14:00 / 19:00). DO slot claims prevent a second send; stale in-flight or ambiguous Telegram outcomes are deliberately marked unknown and require manual reconciliation. No live send or production change.
 - Maintain current production versions and TIM 1% canary until enough real v36 invocations can be observed or a separately authorized validation path is established.
+
+
+## New priority batch — TIM duplicate-delivery safety + annual channel QA — 2026-12-06
+1. **P0 — Validate TIM retryable duplicate lease behavior on real Telegram delivery:** active processing lease now returns 503/Retry-After; completed duplicate returns 200. Do not use synthetic Telegram messages. Need observe real v38 invocation/retry before promotion.
+2. **P0 — Preserve fail-closed source channel guard:** v38 rejects forwarded posts if TIM_SOURCE_CHANNEL_ID is missing, empty, or not equal to forward_origin.chat.id. Exact binding -1005644412161 confirmed after upload.
+3. **P1 — Annual content integrity passed static preflight:** 1,095/1,095 manifest IDs resolve, 1,095 unique index IDs, 2,190/2,190 RU/UK bodies present, 365 records per each of three Kyiv slots, and all rendered captions under 1,024 chars (max 437).
+4. **P1 — Channel v43 runtime/rollout readiness remains separate:** production v42 stays 100%, candidate v43 staged; verify cron invocation routing and safe preview/runtime before considering rollout.
+- Staged TIM v37: ba1f966a-fdd8-492c-bc1a-7a759f5d461a; v38: 8b90eaa8-f0a2-44b6-8708-661da1dc0f9d. Neither receives traffic.
+- Source commits: e1db9ee21f6b7b7ab31e8372386731b7a23bfc3f and 7d471f945e6d3a30dd86eaaf54dc3c0a670108db.
+- Audit: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md (8f49fc4326c230c422e44e2a300014d959828eae).
