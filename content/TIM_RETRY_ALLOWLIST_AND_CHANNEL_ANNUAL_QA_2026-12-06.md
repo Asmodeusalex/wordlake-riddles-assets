@@ -231,3 +231,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - Preview URLs setting is enabled and GET-verified for both Workers after explicit user approval. No production rollout, traffic split change, cron change, webhook invocation, or Telegram send.
 - Candidate v44/v52 still have no version URL (`has_preview:false`). Current Cloudflare documentation says Version URLs are not generated for Workers implementing Durable Objects. Use Cloudflare Workers Previews with isolated DO state/resources for actual runtime validation; never attach production state or production Telegram credentials to a test deployment.
 - Cloudflare Previews API lists no existing previews for either Worker. Runtime tests remain pending until isolation is configured and verified.
+
+
+## Isolated Cloudflare Previews — 2026-12-06 18:02Z
+- TIM v44 and Channel v52 candidates were uploaded to separate Cloudflare Preview resources, each created with `ignore_base_config:true`. The only configured exports are isolated SQLite DO classes (`WinnerState`, `ChannelSendState`); deployment readback contains no production `env`, bindings, or migrations.
+- Preview URLs: TIM `https://runtime-validation-2026-12-06-wordlake-tim.varta-fligel.workers.dev`; Channel `https://runtime-validation-2026-12-06-wordlake-channel.varta-fligel.workers.dev`. Deployment-pinned URLs are recorded in `CONTINUATION_CHECKPOINT_2026-12-06.md`.
+- API read-after-write confirms deployment records. HTTP invocation could not be completed from the current tool sandbox, so this is deployment verification, not runtime endpoint verification. No Telegram send/webhook/admin test-send and no production rollout.
