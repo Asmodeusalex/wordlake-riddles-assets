@@ -267,3 +267,12 @@
 - **Предотвращение ложных красных сборок:** workflow переведён на `workflow_dispatch` only; новые контентные коммиты не будут автоматически запускать job, который не может получить runner.
 - **Проверка Node:** `--check` готов, но не выполнен; полный read-back 1095 записей уже прошёл отдельно.
 - **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
+
+### LOG-0016 — Выявлено неполное покрытие answer matcher в TIM
+- **Дата:** 2026-12-06
+- **Свежая сверка:** 1 095 уникальных answer-index rows; RU exact 929 / review_required 166; UA exact 924 / review_required 171. 912 записей exact в обоих языках; 17 RU-only exact; 12 UA-only exact; 154 review_required в обоих; всего 183 уникальных ID с флагом.
+- **Сверка с предыдущими аудитами:** 45 flagged перенесённых записей проходили ручной редакционный просмотр (26 + 19), но флаги сохранены. Ещё 138 flagged ID не входят в эти две выборки.
+- **Критичный кодовый факт:** TIM активирует задание только если каждая найденная языковая строка имеет match_mode exact. Следовательно, задания с review_required не активируются для соответствующего языка. Не переводить флаги в exact массово.
+- **Несовпадение контуров:** production Channel Worker version 42 использует 44 legacy records, а TIM загружает answer-index на 1 095. Полная совместимость production-публикаций с текущим matcher пока не доказана.
+- **Отчёт:** `content/TIM_ANSWER_MATCHER_COMPATIBILITY_AUDIT_2026-12-06.md`.
+- **Runtime/data:** только read-only аудит; answer-index, seed packs, Worker, secrets, KV, DO, webhook и публикации не менялись.
