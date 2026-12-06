@@ -77,7 +77,7 @@ export default {
  async fetch(request,env){
   const u=new URL(request.url);
   if(request.method==="OPTIONS")return new Response(null,{headers:cors});
-  if(u.pathname==="/health")return json({ok:true,module:"wordlake-channel",content_source:"annual-manifest-v1",cycle:"2026-12-06..2027-12-05",records:1095,slots:{"09:00":365,"14:00":365,"19:00":365},tokenConfigured:!!env.CHANNEL_BOT_TOKEN,send_state_configured:!!env.CHANNEL_STATE});
+  if(u.pathname==="/health")return json({ok:true,module:"wordlake-channel",content_source:"annual-manifest-v1",cycle:"2026-12-06..2027-12-05",records:1095,slots:{"09:00":365,"14:00":365,"19:00":365},tokenConfigured:!!env.CHANNEL_BOT_TOKEN,send_state_configured:!!env.CHANNEL_SEND_STATE});
   if(u.pathname==="/preview"&&request.method==="GET"){
    const d=u.searchParams.get("date")||new Date().toISOString().slice(0,10);
    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(Date.parse(d+"T00:00:00Z")))return json({error:"date must be YYYY-MM-DD"},400);
@@ -99,7 +99,7 @@ export default {
   if(minute!==0)return;
   const slot=hour===9?1:hour===14?2:hour===19?3:0;
   if(!slot)return;
-  // Durable idempotency requires CHANNEL_STATE KV. Fail closed rather than risk duplicate posts.
+  // Atomic slot idempotency requires the ChannelSendState Durable Object binding. Fail closed if absent.
   if(!env.CHANNEL_SEND_STATE){console.error("CHANNEL_SEND_STATE binding missing; scheduled send skipped to prevent duplicates");return;}
   const slotKey=date+"/"+slot;
   const state=env.CHANNEL_SEND_STATE.getByName("wordlake-channel-scheduler");
