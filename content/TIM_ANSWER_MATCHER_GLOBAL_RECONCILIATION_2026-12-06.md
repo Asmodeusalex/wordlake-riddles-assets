@@ -48,3 +48,17 @@ This closes the queue triage/reconciliation stage only. It does **not** mean all
 
 ## Scope guard
 Only repository documentation was updated. No answer-index JSON, seed pack, manifest, image asset, Worker source, deployment, webhook, bot state, or production resource was changed.
+
+## Scope correction — superseded by complete current-queue ledger
+
+The historical 138-ID batch reconciliation above is arithmetically correct for the IDs in those seven batch reports, but it must **not** be read as proof that the current 183-row `review_required` queue is fully covered or that the 138 are all non-transferred.
+
+A later row-level comparison against the live answer-index files and the current 183-row queue found:
+- 138 unique IDs in the seven batch reports; all 138 are present in the current flagged queue.
+- 45 IDs across the transferred 26-record audit and 19-record follow-up; 35 overlap the seven batch reports.
+- R784 is present in the transferred follow-up but is no longer `review_required` in the current index.
+- 9 transferred-only IDs remain flagged and are not in the seven batch classifications.
+- 36 additional current flagged IDs were absent from all previous disposition reports and have now been source-audited.
+- Current coverage is now 183/183 after the new source-level audit and deduplicated ledger. No answer-index flags were changed.
+
+Authoritative current ledger: `TIM_ANSWER_MATCHER_COMPLETE_DISPOSITION_LEDGER_2026-12-06.md`. Use that ledger for current queue scope and status. This correction does not invalidate the historical per-batch editorial findings; it corrects their coverage interpretation.
