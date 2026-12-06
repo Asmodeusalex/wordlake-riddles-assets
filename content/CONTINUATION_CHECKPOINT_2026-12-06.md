@@ -125,3 +125,9 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Создан полный ID-by-ID ledger: `TIM_ANSWER_MATCHER_COMPLETE_DISPOSITION_LEDGER_2026-12-06.md` — 183/183, с RU/UK текущим статусом, group/type/slot, proposed policy и editorial finding.
 - Старый `TIM_ANSWER_MATCHER_GLOBAL_RECONCILIATION_2026-12-06.md` дополнен scope correction: его арифметика 138 корректна только для исторических batch IDs, но не подтверждала coverage всей текущей очереди.
 - Все `review_required` flags оставлены без изменений. Никаких production Worker/Cloudflare/Telegram/Mini App/game изменений нет.
+## TIM exact matcher preflight — 2026-12-06
+- По live source TIM v31 повторно прочитан `wlNorm`: NFKC, lowercase, whitespace collapse, strip only edge punctuation; no synonym, substring, fuzzy, transliteration, morphology, ё/е folding, Ukrainian letter folding or number-word conversion.
+- Для 36 новых flagged IDs подготовлено 72 RU/UK exact fixture cases. Только 14/72 коротких ожидаемых пользовательских ответов совпали с текущим stored `answer`; 58/72 не совпали, потому что `answer` часто хранит полное объяснение или перечисление вариантов. Простое переключение match_mode в exact небезопасно.
+- Создан `TIM_MATCHER_EXACT_FIXTURE_PREFLIGHT_36_2026-12-06.md` с ID-level примерами и результатами.
+- Создан `TIM_MATCHER_NORMALIZER_CONFORMANCE_FIXTURES_2026-12-06.md` с positive/negative тестами фактического normalizer, включая ё/е, і/и, ї/і, внутреннюю пунктуацию, апострофы, числа и подстроки.
+- Все тесты документированы как preflight; не запускались в production, не меняли индекс и не меняли Worker.
