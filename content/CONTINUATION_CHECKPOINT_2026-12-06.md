@@ -537,3 +537,12 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - GitHub source commit 980d3f938364c340479718900996b7bfee2d509f; source blob e99085cfce4a30807dafb372459e06df55a43c0a.
 - Cloudflare v49 staged ID aab58952-468a-415a-b4fe-9ee11dbc13cf. Read-after-write confirms fetch + scheduled handlers, SQLite ChannelSendState export and inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings.
 - Production remains Channel v42 100%; cron unchanged */5 * * * *. v49 staged only, no preview; no Telegram sends, status endpoint calls, DO writes, or deployment promotion.
+
+
+## Channel v50 — bounded Telegram 429 retry — 2026-12-06 17:35 UTC
+- Added additive SQLite columns retry_after_at and retry_window_until to scheduled_slots. Migration checks PRAGMA table_info and preserves existing rows.
+- Explicit Telegram 429 with retry_after in 1..3600 seconds becomes retry_wait. Scheduler may reclaim only after retry_after_at and only while within a one-hour deadline; cron still invokes scheduled handler only during the original Kyiv slot hour. If that hour is missed, the next later claim marks the row rejected instead of posting late on a later day.
+- Other Telegram rejections remain terminal rejected; network/ambiguous send errors remain unknown_outcome; pre-send failures still release the claim. No blind every-five-minute retry of all failures.
+- Isolated SQLite check passed: additive migration columns created; 429 enters retry_wait; before retry_after no claim; after retry_after one claim; expired retry window transitions terminal rejected. This is an isolated SQLite behavior check, not Cloudflare live runtime proof.
+- GitHub candidate workers/wordlake-channel-v50-candidate.js, commit 035980ecdc50c30feddaaf593b0043470fb253bc, blob ac128d1d4b394e239b044c3de3d8fabbe16d2614.
+- Cloudflare v50 staged ID 159dae06-8197-48fb-9569-c6f03d3c9e2b; read-after-write confirms fetch + scheduled handlers, SQLite ChannelSendState export and inherited admin/bot secret bindings. Production Channel remains v42 100%; cron remains */5 * * * *. No rollout or Telegram send.
