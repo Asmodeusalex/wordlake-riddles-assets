@@ -100,13 +100,49 @@ export default {
   const slot=hour===9?1:hour===14?2:hour===19?3:0;
   if(!slot)return;
   // Durable idempotency requires CHANNEL_STATE KV. Fail closed rather than risk duplicate posts.
-  if(!env.CHANNEL_STATE){console.error("CHANNEL_STATE binding missing; scheduled send skipped to prevent duplicates");return;}
-  const slotKey="sent/"+date+"/"+slot;
-  const existing=await env.CHANNEL_STATE.get(slotKey);
-  if(existing){console.log("WORDLAKE_CHANNEL_DUPLICATE_SKIPPED",date,slot,existing);return;}
-  const item=await makePost(date,slot,lang);
-  const sent=await send(env,item.message,item.image);
-  await env.CHANNEL_STATE.put(slotKey,JSON.stringify({record_id:item.record.entry.id,message_id:sent.message_id,sent_at:new Date().toISOString()}));
-  console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
+  if(!env.CHANNEL_SEND_STATE){console.error("CHANNEL_SEND_STATE binding missing; scheduled send skipped to prevent duplicates");return;}
+  const slotKey=date+"/"+slot;
+  const state=env.CHANNEL_SEND_STATE.getByName("wordlake-channel-scheduler");
+  const claim=await state.claim(slotKey);
+  if(!claim.claimed){console.log("WORDLAKE_CHANNEL_SLOT_NOT_CLAIMED",date,slot,claim.status);return;}
+  try{
+   const item=await makePost(date,slot,lang);
+   const sent=await send(env,item.message,item.image);
+   await state.markSent(slotKey,item.record.entry.id,sent.message_id);
+   console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
+  }catch(error){
+   await state.markUnknown(slotKey,String(error&&error.message||error));
+   console.error("WORDLAKE_CHANNEL_SEND_UNKNOWN",date,slot,String(error&&error.message||error));
+   throw error;
+  }
  }
 };
+
+export class ChannelSendState extends DurableObject {
+ constructor(ctx,env){
+  super(ctx,env);
+  ctx.blockConcurrencyWhile(async()=>{
+   ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS scheduled_slots (slot_key TEXT PRIMARY KEY, status TEXT NOT NULL, claimed_at INTEGER NOT NULL, record_id TEXT, message_id TEXT, detail TEXT)");
+  });
+ }
+ async claim(slotKey){
+  const key=String(slotKey||"").trim();
+  if(!key)throw new Error("slot key required");
+  const existing=this.ctx.storage.sql.exec("SELECT status,claimed_at,record_id,message_id FROM scheduled_slots WHERE slot_key=?",key).toArray()[0];
+  if(existing)return {claimed:false,status:existing.status,record_id:existing.record_id,message_id:existing.message_id};
+  this.ctx.storage.sql.exec("INSERT INTO scheduled_slots(slot_key,status,claimed_at) VALUES(?,?,?)",key,"sending",Date.now());
+  return {claimed:true,status:"sending"};
+ }
+ async markSent(slotKey,recordId,messageId){
+  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='sent',record_id=?,message_id=?,detail=NULL WHERE slot_key=? AND status='sending'",String(recordId),String(messageId),String(slotKey));
+  const row=this.ctx.storage.sql.exec("SELECT status,record_id,message_id FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0];
+  return row||{status:"missing"};
+ }
+ async markUnknown(slotKey,detail){
+  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='unknown_outcome',detail=? WHERE slot_key=? AND status='sending'",String(detail).slice(0,1000),String(slotKey));
+  return {ok:true};
+ }
+ async status(slotKey){
+  return this.ctx.storage.sql.exec("SELECT slot_key,status,claimed_at,record_id,message_id,detail FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0]||null;
+ }
+}
