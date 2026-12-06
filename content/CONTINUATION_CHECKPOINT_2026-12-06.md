@@ -586,3 +586,11 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Explicit 429 remains eligible for v51's same-slot-hour retry only when `retry_after` fits a later valid five-minute Kyiv cron tick. Other explicit 4xx remain terminal `rejected`.
 - Candidate workers/wordlake-channel-v52-candidate.js, commit 28143cedf3d833fb73cf7eaf1d11691c23a7c834, blob 31e9cd55bc9f554565d1d80424a68b144351b8ec. Cloudflare v52 staged `d98830e7-73e9-4a55-965b-cdcead0e674a`.
 - Read-after-write confirms fetch/scheduled handlers, ChannelSendState SQLite export and inherited admin/bot secret binding names. Production remains v42 100%; cron unchanged; no deployment or Telegram send.
+
+
+## Runtime validation start — preview access gate — 2026-12-06 17:50 UTC
+- Began post-staging runtime validation. Cloudflare GET confirms both Worker scripts have workers.dev subdomain enabled but `previews_enabled:false`; candidate versions report `has_preview:false`. Thus no version preview URL exists and candidate handlers cannot be invoked in an isolated Cloudflare runtime yet.
+- Confirmed current production config bindings without reading secret values: TIM has the expected source channel `-1005644412161`, KV namespace and WinnerState DO namespace; Channel has its existing bot/admin secret binding names and five-minute cron.
+- Inspected Channel v52 route table: `/health`, read-only `/preview`, authenticated read-only `/admin/status`, and authenticated POST `/admin/test-send` exist. The test-send route is deliberately NOT invoked; it can publish a real Telegram message. No synthetic sends or admin test-send calls performed.
+- Next safe runtime step requires enabling Cloudflare preview URLs for these two scripts. This changes preview exposure settings, not production code/deployment, but makes candidate preview endpoints externally reachable. No setting changed pending explicit approval.
+- Production deployment split unchanged: TIM v31 99% / v36 1%; Channel v42 100%; cron `*/5 * * * *`. Mini App/game untouched.
