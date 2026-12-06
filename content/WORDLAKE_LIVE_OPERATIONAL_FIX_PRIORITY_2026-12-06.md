@@ -181,3 +181,9 @@
 - Source GitHub commit `a73a9f44829fcfc3faf65b8ec1c33ae4f11bba72` (blob `86530c5bb01d3a6e2e4f152c8a58ba276646eb30`).
 - Cloudflare TIM v36 staged: `a5fe807a-c623-47d0-960e-136686c078e1`; exact source binding and all three secrets, KV, DO namespace and SQLite WinnerState export verified.
 - Production remains v31 at 100%; no rollout or live Telegram action performed. Staged v36 has no preview URL, so runtime validation still needs a safe isolated path before rollout. Do not claim live behavior is verified yet.
+
+
+## TIM Durable Object schema compatibility check — 2026-12-06
+- v36 reuses the existing production WinnerState namespace and initializes tables with additive `CREATE TABLE IF NOT EXISTS` statements. Legacy `active_challenge` and `winners` tables are retained; new occurrence and update-dedupe tables are added. No DROP/ALTER/reset found in the constructor.
+- This is static compatibility inspection, not a live database migration test. Existing namespace binding ID is preserved in staged metadata.
+- Keep runtime validation and explicit production rollout approval as separate gates.
