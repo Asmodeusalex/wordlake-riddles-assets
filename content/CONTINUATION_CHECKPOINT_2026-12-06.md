@@ -153,3 +153,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Не включены в batch спорные/дублирующиеся случаи (в частности семейная загадка, килограмм, таблетки, многошаговые и неоднозначные формулировки). Их рассмотрение отложено до duplicate disposition и отдельной редакторской проверки.
 - Следующий этап: проверить нормализацию каждого accepted answer, добавить negative cases (неразрешённые синонимы/похожие ответы), затем расширить batch по следующим source packs.
 - Production Workers, Telegram, webhook, KV/DO, index, seed packs и manifest не изменялись; Mini App и игра не затрагивались.
+
+
+## TIM matcher candidate smoke-test harness — 2026-12-06
+- Добавлен изолированный Node.js smoke-test runner `tools/test-tim-matcher-candidates.mjs` для batch 01.
+- Проверки: 15 записей, 30 языковых веток, canonical присутствует в конечном accepted list, каждая запись остаётся `runtime_eligible=false`, пять отрицательных контролей против синонимов/языкового crossover/замены десятичного разделителя.
+- Важное ограничение: runner проверяет только NFKC + lowercase + collapse whitespace для этих коротких ответов. Он явно не объявляет себя копией полного deployed `wlNorm`; edge-punctuation и весь normalizer conformance suite требуют отдельного parity harness.
+- Запуск в репозитории ещё не подтверждён: GitHub Actions не используется как обязательная зависимость; source script добавлен, runtime deployment не менялся.
