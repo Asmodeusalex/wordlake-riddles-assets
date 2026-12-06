@@ -364,3 +364,10 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - User approved Preview URL enablement. Cloudflare read-after-write confirms `previews_enabled:true` on both `wordlake-tim` and `wordlake-channel`; production deployments and traffic weights unchanged.
 - Existing candidate versions v44/v52 still have `has_preview:false`. Cloudflare's current Version URLs documentation states Version URLs are not generated for Workers implementing Durable Objects. Both candidates export Durable Objects, so a separate Workers Preview deployment is required for runtime validation.
 - No Preview deployment created yet; existing preview lists are empty. Next gate is safe isolation of DO state and omission/replacement of production Telegram secrets. Do not run admin test-send or webhook routes.
+
+
+## Isolated runtime Preview candidates — 2026-12-06 18:02 UTC
+- Created separate Cloudflare Previews for TIM v44 and Channel v52 using `ignore_base_config:true`; uploaded exact repository candidate sources. Both preview deployments use only their own SQLite DO export and have no inherited `env`/`bindings`/migrations. Production KV, secrets, and production DO namespaces are not attached.
+- TIM preview: `https://runtime-validation-2026-12-06-wordlake-tim.varta-fligel.workers.dev`; pinned deployment `https://a284501d-wordlake-tim.varta-fligel.workers.dev`.
+- Channel preview: `https://runtime-validation-2026-12-06-wordlake-channel.varta-fligel.workers.dev`; pinned deployment `https://0ed4f5de-wordlake-channel.varta-fligel.workers.dev`.
+- Cloudflare API read-after-write confirms both Preview resources and deployment records. Actual HTTP invocation from the available tool environment is blocked, so endpoint runtime response is still unverified. Safe user-side GET checks are TIM `/health`, Channel `/health` and `/preview?date=2026-12-06`. No webhook/send/test-send, no production rollout.
