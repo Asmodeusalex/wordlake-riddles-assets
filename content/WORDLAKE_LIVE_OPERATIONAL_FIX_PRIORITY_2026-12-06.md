@@ -371,3 +371,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - TIM preview: `https://runtime-validation-2026-12-06-wordlake-tim.varta-fligel.workers.dev`; pinned deployment `https://a284501d-wordlake-tim.varta-fligel.workers.dev`.
 - Channel preview: `https://runtime-validation-2026-12-06-wordlake-channel.varta-fligel.workers.dev`; pinned deployment `https://0ed4f5de-wordlake-channel.varta-fligel.workers.dev`.
 - Cloudflare API read-after-write confirms both Preview resources and deployment records. Actual HTTP invocation from the available tool environment is blocked, so endpoint runtime response is still unverified. Safe user-side GET checks are TIM `/health`, Channel `/health` and `/preview?date=2026-12-06`. No webhook/send/test-send, no production rollout.
+
+
+## Runtime findings — TIM v44 / Channel v52-v53 — 2026-12-06 18:00 UTC
+- Actual isolated Preview HTTP tests performed through Cloudflare Browser Rendering. TIM v44 `/health` = 200; expected missing production bot/KV/DO bindings in isolated Preview. Channel v52 `/health` = 200 with 1095 records / 365 per slot; no Telegram token attached.
+- Channel v52 `/preview?date=2026-12-06` exposed a real bug: manifest slot is a time string but code compared it to numeric slot index. Fixed in v53 candidate `workers/wordlake-channel-v53-candidate.js` (commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`) by explicit mapping 1/2/3 -> 09:00/14:00/19:00 and validation.
+- v53 deployed to isolated Preview deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`; `/health` returns 200. `/preview` retest awaits retry after Browser Rendering rate limit. No production changes or Telegram side effects.
