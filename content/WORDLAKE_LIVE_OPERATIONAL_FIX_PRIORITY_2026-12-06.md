@@ -249,3 +249,28 @@
 - Fixed follow-up flaw: exact-minute guard prevented released pre-send claims from being retried on */5 cron ticks. v45 permits retries during the scheduled Kyiv hour (09/14/19); SQLite sent/unknown_outcome state still prevents duplicate or ambiguous sends.
 - Staged v45 b529643b-dccb-43c6-a93f-37bfc0621498; source commit a73aae54427bbbd32b1b5cb2cc5bdb6d905e8832.
 - Production remains v42 100%, cron unchanged */5; no production send or deployment.
+
+
+## Channel v47 — explicit Telegram rejection is no longer misclassified as an ambiguous send (2026-12-06 17:20Z)
+
+### Finding E
+The v45 scheduled sender treated every exception after entering the Telegram API helper as `unknown_outcome`. That included a valid Telegram HTTP/API response with `ok:false` (for example, a permission/content rejection). Such a response is a definitive rejection, not an ambiguous network outcome: Telegram has told us it did not accept the post. Persisting it as unknown obscured the actual failure reason and made the slot indistinguishable from a timeout where Telegram may have accepted the post.
+
+### Fix in candidate source
+- The Telegram helper now tags explicit non-2xx / `ok:false` API responses with `telegramRejected`, error code and Telegram `retry_after` metadata.
+- Scheduled handling persists these as terminal `rejected` with a bounded audit detail, and emits a distinct `WORDLAKE_CHANNEL_TELEGRAM_REJECTED` log.
+- Transport exceptions, invalid/non-JSON responses, and other failures after the send call begins remain `unknown_outcome` (no automatic duplicate send).
+- Content preparation failures before Telegram send continue to release the claim for retry.
+- This change deliberately does not auto-retry Telegram 429 or other explicit rejections; they are visible as rejected for operator reconciliation rather than being retried blindly on every five-minute tick. Retry scheduling can be added separately with a durable not-before field and controlled policy.
+
+GitHub source commit: `88ad1e7143b0be8990725ce80cadf72c91d2a85f` (blob `ede65f873fb53af71bbd8918adb5a8cbe9b343e4`).
+Cloudflare v47 staged: `aa884f21-8f47-4ba4-bf4a-55d5281ed8e1`.
+Read-after-write confirms fetch + scheduled handlers, `ChannelSendState` SQLite export, both inherited channel secrets, compatibility date `2026-12-05`. Production remains v42 at 100%; cron remains `*/5 * * * *`. v47 is staged only; no production deployment, Telegram send, schedule mutation, or DO data change.
+
+### Staging integrity note
+An initial v46 upload omitted the explicit SQLite export metadata and was not accepted as a rollout candidate. v47 was staged with the required export and then verified by reading the version back. No deployment was created by either version upload; production deployment state remains unchanged.
+
+### Remaining
+- Add an operator-readable status/reconciliation route for `rejected` and `unknown_outcome` rows without exposing secrets or mutating state.
+- Design a bounded retry policy for Telegram 429 using persisted `retry_after` / not-before state; do not simply release and retry on every cron tick.
+- Runtime delivery still requires a naturally occurring scheduled slot; do not send test posts or promote v47 without explicit approval.
