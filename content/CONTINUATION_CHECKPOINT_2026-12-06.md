@@ -321,3 +321,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Production TIM latest deployment still routes 100% to v31 `c7dcfc25-3704-480e-81a8-4562127abdc6`; staged v33 remains version `ccc6e693-702f-4616-9ae2-00013f10a1a1`. Existing bindings remain three secrets, TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, and WINNER_STATE DO namespace `46d0666c24a3483388f1215a0a56cfcc`. No secret values were read.
 - Channel QA deployment remains version `5bf3de4b-8c1a-45f6-9245-cd59afcb8f6c`, zero bindings. TIM QA deployment remains version `86654113-095a-4710-ae0d-2d62d66ef9c1`, zero bindings.
 - This was read-only verification. No deployments, traffic percentages, bindings, secrets, cron schedules, webhook registrations or production data were changed.
+
+
+## Staged version resource metadata verified — 2026-12-06
+- Read exact Cloudflare version resource metadata for Channel v43 and TIM v33 (not only version list summaries).
+- Channel v43 resource declares named handler/class `ChannelSendState`, runtime export type `durable-object` with `storage: sqlite`, and preserves existing `CHANNEL_ADMIN_SECRET` + `CHANNEL_BOT_TOKEN` bindings. `has_preview=false`; it is staged only.
+- TIM v33 resource declares named class `WinnerState`, runtime export type `durable-object` with `storage: sqlite`, and preserves `TIM_BOT_TOKEN`, `TIM_SETUP_KEY`, `TIM_WEBHOOK_SECRET`, TIM_STATE KV and WINNER_STATE namespace bindings. `has_preview=false`; it is staged only.
+- This confirms the two staged candidates contain the expected exported SQLite DO classes and binding metadata. It does not prove live runtime behavior; no traffic was routed and no Telegram API was called.
