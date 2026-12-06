@@ -25,7 +25,7 @@ function normalizeCandidate(value) {
     .split(/\s+/)
     .filter(Boolean)
     .join(" ");
-  const edge = ' \\t\\r\\n.,!?;:…«»"\\'“”‘’()[]{}';
+  const edge = ' \t\r\n.,!?;:…«»"\'“”‘’()[]{}';
   while (s.length && edge.includes(s[0])) s = s.slice(1);
   while (s.length && edge.includes(s[s.length - 1])) s = s.slice(0, -1);
   return s;
