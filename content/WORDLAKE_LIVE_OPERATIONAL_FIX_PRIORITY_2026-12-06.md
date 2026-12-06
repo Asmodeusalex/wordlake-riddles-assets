@@ -391,3 +391,11 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
 
 - Negative boundary test: v54 `/preview?date=2027-12-06` (one day after the annual cycle) returned HTTP 422 and generated no post, so content outside the cycle is not silently reused.
+
+
+## TIM validation findings and candidates — 2026-12-06 18:12 UTC
+- Isolated SQLite harness passed 6/6 tests for update lease contention, done-update idempotency, stale lease fencing, single-winner insertion, pending reaction retry ownership, and one-time reaction delivery state transition. These do not substitute for a live Durable Object runtime test.
+- Fixed stale out-of-order source-forward handling: older same-slot schedule entries arriving after a newer active entry are now ignored. v45 source commit `a06a512694940d0b411349bbf42e682dc5a10480`; 5/5 isolated sequence regression cases pass.
+- Fixed mutable data dependency: v46 pins all three answer indexes and annual manifest to immutable commit `a06a512694940d0b411349bbf42e682dc5a10480`; all four asset blob SHAs verified identical at pinned revision. v46 source commit `7829abea1e6346bcdbe5293f16a55cf1e31350e4`.
+- TIM Preview v45 deployment #2 `088b9394-0c1f-407b-bd24-81b5c47e7097`; v46 deployment #3 `7e72850c-bbad-415f-906f-5eab10a10e47`. v46 `/health` HTTP 200; expected isolated configuration flags are false/unavailable.
+- No production bindings/secrets, webhook invocation, Telegram send, setup endpoint, or production rollout. Production remains v31 99% / v36 1%.
