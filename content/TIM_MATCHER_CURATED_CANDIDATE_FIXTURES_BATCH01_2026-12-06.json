@@ -1,0 +1,354 @@
+{
+  "schema_version": "0.1-candidate-fixtures",
+  "created_at": "2026-12-06",
+  "status": "TEST_CANDIDATES_ONLY_NOT_RUNTIME_DATA",
+  "count": 15,
+  "source": "content/bank/seed-pack-001..017.json + current answer-index + complete disposition ledger",
+  "normalization_contract": "Must pass existing wlNorm conformance fixtures; no stemming, fuzzy matching, transliteration, or automatic synonym expansion.",
+  "guardrails": [
+    "All candidates remain runtime_eligible=false.",
+    "No production answer-index file was changed.",
+    "No candidate is approved for deployment by inclusion here.",
+    "RU and UK accepted answer arrays are independent.",
+    "Only listed finite forms may match."
+  ],
+  "records": [
+    {
+      "id": "R011",
+      "ru": {
+        "canonical_answer": "Один раз",
+        "accepted_answers": [
+          "один раз"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Один раз",
+        "accepted_answers": [
+          "один раз"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R029",
+      "ru": {
+        "canonical_answer": "Надеть пальто",
+        "accepted_answers": [
+          "надеть пальто"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Надіти пальто",
+        "accepted_answers": [
+          "надіти пальто",
+          "одягнути пальто"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R032",
+      "ru": {
+        "canonical_answer": "Искусство",
+        "accepted_answers": [
+          "искусство"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Окремо",
+        "accepted_answers": [
+          "окремо"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R040",
+      "ru": {
+        "canonical_answer": "Омонимы",
+        "accepted_answers": [
+          "омонимы"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Омоніми",
+        "accepted_answers": [
+          "омоніми"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R114",
+      "ru": {
+        "canonical_answer": "Бор",
+        "accepted_answers": [
+          "бор"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Бір",
+        "accepted_answers": [
+          "бір"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R164",
+      "ru": {
+        "canonical_answer": "Морковь",
+        "accepted_answers": [
+          "морковь"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Морква",
+        "accepted_answers": [
+          "морква"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R183",
+      "ru": {
+        "canonical_answer": "Энантиосемия",
+        "accepted_answers": [
+          "энантиосемия"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Енантіосемія",
+        "accepted_answers": [
+          "енантіосемія"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R200",
+      "ru": {
+        "canonical_answer": "Запятая",
+        "accepted_answers": [
+          "запятая",
+          "5,6"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Кома",
+        "accepted_answers": [
+          "кома",
+          "5,6"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R206",
+      "ru": {
+        "canonical_answer": "Раздельно",
+        "accepted_answers": [
+          "раздельно"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Окремо",
+        "accepted_answers": [
+          "окремо"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R207",
+      "ru": {
+        "canonical_answer": "Первый",
+        "accepted_answers": [
+          "первый"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Перший",
+        "accepted_answers": [
+          "перший"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R220",
+      "ru": {
+        "canonical_answer": "Омонимия",
+        "accepted_answers": [
+          "омонимия"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Омонімія",
+        "accepted_answers": [
+          "омонімія"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R235",
+      "ru": {
+        "canonical_answer": "Три",
+        "accepted_answers": [
+          "три",
+          "3"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Дві",
+        "accepted_answers": [
+          "дві",
+          "2"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R245",
+      "ru": {
+        "canonical_answer": "Да",
+        "accepted_answers": [
+          "да",
+          "запятая"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Так",
+        "accepted_answers": [
+          "так",
+          "кома"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R267",
+      "ru": {
+        "canonical_answer": "Кот",
+        "accepted_answers": [
+          "кот"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Кіт",
+        "accepted_answers": [
+          "кіт"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    },
+    {
+      "id": "R268",
+      "ru": {
+        "canonical_answer": "Трос",
+        "accepted_answers": [
+          "трос"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "Трос",
+        "accepted_answers": [
+          "трос"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Curated candidate from current seed-pack wording; review-only, not production matcher input."
+    }
+  ]
+}
