@@ -131,3 +131,4 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Создан `TIM_MATCHER_EXACT_FIXTURE_PREFLIGHT_36_2026-12-06.md` с ID-level примерами и результатами.
 - Создан `TIM_MATCHER_NORMALIZER_CONFORMANCE_FIXTURES_2026-12-06.md` с positive/negative тестами фактического normalizer, включая ё/е, і/и, ї/і, внутреннюю пунктуацию, апострофы, числа и подстроки.
 - Все тесты документированы как preflight; не запускались в production, не меняли индекс и не меняли Worker.
+- Compatibility audit и schema v2 proposal дополнены уточнением о 35 пересечениях, 9 transferred-only текущих ID, 36 новых ID и exact fixture result 14/72 vs 58/72.
