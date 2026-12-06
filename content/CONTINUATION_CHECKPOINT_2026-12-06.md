@@ -350,3 +350,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - User supplied source channel identifier as `1005644412161`. Not yet written to production settings: Telegram channel chat IDs commonly use the signed `-100...` form in Bot API updates, so the exact full `forward_origin.chat.id` representation must be confirmed before enabling the strict comparison. Do not silently add/remove a sign or prefix.
 - Reviewed webhook code immediately after `beginUpdate`: normal explicit returns use `finish`, and existing forward/answer catch blocks return 5xx through `finish`. However, the initial `TIM_STATE.put("diag/last_webhook",...)` occurs outside a local try/catch. If that KV write throws, the request can exit without calling `completeUpdate`, leaving the update leased as processing for up to 120 seconds. Similar uncaught Telegram transport exceptions in some command branches can also leave the lease until expiry.
 - This is a candidate hardening item; no source was modified in this pass. No production settings, webhook, bot, or data changed.
+
+
+## TIM v36 staged with confirmed source channel allowlist — 2026-12-06
+- User explicitly confirmed the full Telegram source chat ID: `-1005644412161`.
+- Hardened candidate source `workers/wordlake-tim-v35-candidate.js`: diagnostic KV write after acquiring update lease is now caught/logged; update completion failures are caught/logged; an outer webhook catch converts otherwise uncaught processing/Telegram exceptions into HTTP 500 and calls the retryable completion path.
+- GitHub commit: `a73a9f44829fcfc3faf65b8ec1c33ae4f11bba72`; source blob SHA: `86530c5bb01d3a6e2e4f152c8a58ba276646eb30`.
+- Created Cloudflare TIM version 36, staged only: `a5fe807a-c623-47d0-960e-136686c078e1`. Read-after-write confirms `TIM_SOURCE_CHANNEL_ID=-1005644412161` as plain_text binding.
+- Verified inherited bindings: TIM_BOT_TOKEN, TIM_SETUP_KEY, TIM_WEBHOOK_SECRET, same TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, same WINNER_STATE DO namespace `46d0666c24a3483388f1215a0a56cfcc`, SQLite export `WinnerState`.
+- Verified production remains TIM v31 (`c7dcfc25-3704-480e-81a8-4562127abdc6`) at 100%. No production deployment, webhook update, secret, KV data, or DO data was changed. v36 has no preview URL; live runtime validation and controlled rollout remain outstanding.
