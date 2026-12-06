@@ -294,3 +294,17 @@
 - **19:00:** 365 записей, 365 уникальных sequence_index, диапазон 1–365 без пропусков.
 - **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
 - **Runtime:** никаких изменений.
+
+### LOG-0019 — TIM answer matcher manual review batch 01 (21 records)
+- **Дата:** 2026-12-06
+- **Область:** только контентный репозиторий WORDLAKE Channel/TIM; продолжена очередь 138 записей вне предыдущих transferred-review проходов.
+- **Что сделано:** из GitHub повторно прочитаны seed-pack-001…005 и answer-index-001; сопоставлены 21 ID: R003, R005, R011, R015, R021, R037, R040, R050, R052, R073, R075, R077, R085, R097, R098, R099, R102, R106, R107, R109, R114. Для каждого просмотрены RU/UK prompt, answer, explanation и текущие match_mode.
+- **Что обнаружено:** open-ended задачи, где несколько ответов корректны; многошаговые задачи, где длинная строка ответа не подходит для ввода в чат; две пары семантически повторяющихся головоломок (R003/R107 и R005/R106); неоднозначная формулировка R015; рассогласованная постановка RU/UK у R102.
+- **Классификация:** см. `content/TIM_ANSWER_MATCHER_REVIEW_BATCH_01_2026-12-06.md`. Ключевые классы: canonical, finite variants, open-ended, procedural, editorial defect, duplicate-content candidate.
+- **Изменения данных:** никакие seed-pack, answer-index и match_mode не менялись. Blanket-переключение на exact не выполнялось.
+- **Production:** Workers, Cloudflare, Telegram, secrets, KV, Durable Object, webhook, cron и production deployment не затрагивались.
+- **GitHub Actions:** не запускались; платные функции не требуются для обычных коммитов.
+- **Коммит отчёта:** `425a776294883222a6944fbe43df334cd21b2d2c`.
+- **Проверка:** отчёт и журнал будут повторно прочитаны после записи; SHA read-back фиксируется в следующем шаге.
+- **Состояние:** batch 01 классифицирован; runtime/schema остаются без изменений.
+- **Следующий шаг:** продолжить batch 02 со следующими 21 ID review queue, затем свести общую политику exact / accepted variants / open-ended / procedural / rewrite.
