@@ -110,3 +110,9 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Дополнительно сверены `difficulty` и `source_pack` каждого из 1095 manifest records с реальными seed-pack JSON. Расхождений: 0.
 - Итого по manifest: все IDs существуют в index и seed; group/type/difficulty/source_pack совпадают; 1095 записей распределены по 365 на слот.
 - Отчёт FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md дополнен результатом.
+
+## TIM hardening design completed — 2026-12-06
+- Уточнён точный source-level дефект forward guard: при отсутствии `forward_origin` текущий Worker продолжает обработку; при наличии проверяет только type и не сверяет `forward_origin.chat.id` с allow-list.
+- Уточнён повторный side effect: winner фиксируется до реакции; если Telegram reaction API возвращает ошибку, webhook отвечает 500 и повторно обрабатывает update. Нужны update lease/dedup + reaction delivery state.
+- Подготовлен документ TIM_PRODUCTION_HARDENING_IMPLEMENTATION_BLUEPRINT_2026-12-06.md с SQL-полями, occurrence key, source-channel allow-list, закрытием публичной диагностики и acceptance tests.
+- Live audit обновлён с этими точными деталями. Никаких production изменений не было.
