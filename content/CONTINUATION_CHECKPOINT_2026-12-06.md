@@ -281,3 +281,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - TIM candidate re-uploaded as Cloudflare Version 33 (`ccc6e693-702f-4616-9ae2-00013f10a1a1`), preserving all existing secret_text, KV and Durable Object bindings. It remains staged, not deployed.
 - Production routing verified unchanged: TIM v31 = 100%; Channel v42 = 100%. Channel v43 remains staged; separate QA Worker remains isolated with no token, no bindings and no cron schedule.
 - Next: finish candidate review and safely resolve the source channel numeric ID before enabling strict TIM source allow-list. Do not change production routing/webhook without the explicit rollout gate. Mini App and game remain out of scope.
+
+
+## Continuation checkpoint — TIM QA deployment
+- Current cumulative TIM candidate source was deployed to separate QA script `wordlake-tim-qa` with no bindings and a private isolated SQLite `WinnerState` class; Cloudflare deployment ID `29412ea9fdf94971b6f22894dbfa33c6`.
+- QA subdomain enabled only for this isolated script. No token, webhook secret, setup secret, KV, or production DO binding is present. No Telegram actions can be performed by QA.
+- HTTP runtime checks could not be completed because outbound access to the workers.dev URL was blocked by the available network layer. Do not mark `/health` or `/diagnostics` HTTP assertions as passed.
+- Production remains Channel v42 / TIM v31 at 100% traffic. Staged Channel v43 and TIM v32 remain unpromoted. User action not currently required.
