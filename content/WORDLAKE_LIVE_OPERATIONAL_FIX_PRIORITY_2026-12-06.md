@@ -193,3 +193,9 @@
 - Deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e`: v31 99%, v36 1%. Read-after-write verified.
 - Observability issue summary: 0 active issues; 15-minute telemetry filter: no matching events. No actual v36 request was observed, so runtime success remains unproven.
 - Keep canary at 1% pending a real Telegram forward/update validation. Roll back to 100% v31 immediately if regression appears; do not claim full release.
+
+
+## Canary verification gate (updated 2026-12-06)
+- v31 99% / v36 1% remains active. No routes attached to script.
+- Observability config absent from current Worker settings; telemetry has no events in the inspected period. KV `diag/last_webhook` last updated at 12:55:25Z, before canary at 16:36:57Z. Therefore v36 has not been evidenced as having processed a Telegram update.
+- Keep v36 at 1% until a post-deployment update is observed or a safe observability configuration is applied. Zero issue count alone is not a pass.
