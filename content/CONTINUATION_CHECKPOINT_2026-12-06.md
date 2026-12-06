@@ -105,3 +105,8 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Таблетки: R044/R179/R540. Точный bilingual duplicate: R539/R1065.
 - Это кандидаты на редакторскую дедупликацию; автоматическое удаление/перезапись не выполнялись. В полном отчёте описаны языковые расхождения, чтобы не заменить корректный UA-вариант вместе с повторяющимся RU.
 - Отчёт FULL_BANK_PROMPT_DUPLICATE_SCAN_2026-12-06.md обновлён.
+
+## Extended manifest parity — 2026-12-06
+- Дополнительно сверены `difficulty` и `source_pack` каждого из 1095 manifest records с реальными seed-pack JSON. Расхождений: 0.
+- Итого по manifest: все IDs существуют в index и seed; group/type/difficulty/source_pack совпадают; 1095 записей распределены по 365 на слот.
+- Отчёт FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md дополнен результатом.
