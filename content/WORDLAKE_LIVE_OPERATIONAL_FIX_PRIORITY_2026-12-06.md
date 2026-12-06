@@ -114,3 +114,11 @@
 - Its workers.dev subdomain was enabled only for this QA Worker: `wordlake-channel-qa.varta-fligel.workers.dev`. The code's `/admin/test-send` remains unauthorized because no admin secret/token exists; no Telegram message can be sent by this Worker.
 - Cloudflare read-only verification confirms the QA Worker, SQLite namespace, empty binding list, enabled QA-only subdomain, and empty schedule list. The same source was deployed only under this separate QA script; production Channel v42 was not touched.
 - An attempt to invoke the QA URL through available external-request paths was blocked by tool network policy (not an application response), so HTTP runtime assertions against `/health` and `/preview` remain unconfirmed. Do not mark the QA smoke run PASS until an actual HTTP response is observed.
+
+
+## TIM winner reaction retry correction — 2026-12-06 16:12 UTC
+- Review found a reliability hole in the staged v32/v35 candidate: after the winner row was inserted, a failed Telegram `setMessageReaction` would leave the winner permanently claimed, and retry would not attempt the reaction again.
+- Corrected `workers/wordlake-tim-v35-candidate.js` (GitHub commit `8b8dd11b3844d963c985d0433e4b61907352ffb0`): `occurrence_winners` now tracks `reaction_status` (`pending`/`delivered`) and `reaction_updated_at`. A retry of the same winning message can re-attempt only while its reaction remains pending; a different message cannot take over the winner. On successful Telegram response, the candidate marks delivery as `delivered`.
+- Legacy winner rows copied from v31 are migrated as `delivered`, avoiding surprise duplicate reactions during the compatibility bridge.
+- Uploaded the corrected source as TIM Worker Version **33**, ID `ccc6e693-702f-4616-9ae2-00013f10a1a1`. Cloudflare confirms the existing three secret bindings, TIM_STATE KV namespace and WINNER_STATE Durable Object namespace were preserved. The version is staged only; production still routes 100% to v31. No webhook, secret, or production traffic was changed.
+- This is a code/version-upload result, not a live Telegram delivery test. The staged version still has no preview URL because the Worker exports a Durable Object. Do not claim the retry path passed a live runtime test until a controlled safe execution is available.
