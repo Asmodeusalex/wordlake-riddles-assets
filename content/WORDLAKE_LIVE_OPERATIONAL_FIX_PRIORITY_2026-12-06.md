@@ -326,3 +326,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - TIM v41 staged with additive diagnostics for fail-open moderation exceptions (`TIM_MODERATION_SKIPPED` log + 24h `diag/last_moderation` KV record). Existing moderation behavior/HTTP 200 semantics intentionally unchanged.
 - Do not auto-close every active occurrence: current lifecycle closes via subsequent reveal text; forced closure risks invalidating still-answerable challenges. Audit slot-3/no-reveal lifecycle separately before altering rules.
 - TIM production remains v31 99% / v36 1%; v41 staged only. Channel v42 100%; v48 staged only. No production promotion.
+
+
+## Update 2026-12-06 17:33 UTC — Channel status endpoint validation corrected
+- Review caught malformed escaped date regex in staged v48 before rollout; corrected and strictly round-trip validated in v49. Invalid calendar dates rejected; invalid response no-store.
+- Channel v49 staged aab58952-468a-415a-b4fe-9ee11dbc13cf; source workers/wordlake-channel-v49-candidate.js.
+- Production still v42 100%, cron */5 * * * *. v49 not deployed; no test send or live status request.
