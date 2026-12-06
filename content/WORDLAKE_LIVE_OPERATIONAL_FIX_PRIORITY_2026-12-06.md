@@ -389,3 +389,5 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Channel v54 `/preview?date=2027-12-05` (last day of the configured annual cycle) returned HTTP 200 and generated all three slots in RU/UK. Prior-day reveal appears for slots 09:00 and 14:00; slot 19:00 remains without a reveal, consistent with slot lifecycle rules.
 - Re-read production deployment records after all Preview work: TIM production remains v31 99% / v36 1%; Channel production remains v42 100%. Channel cron remains `*/5 * * * *`; TIM has no cron schedule. No production deployment or traffic split was changed.
 - Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
+
+- Negative boundary test: v54 `/preview?date=2027-12-06` (one day after the annual cycle) returned HTTP 422 and generated no post, so content outside the cycle is not silently reused.
