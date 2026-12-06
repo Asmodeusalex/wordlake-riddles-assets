@@ -260,3 +260,10 @@
 - **Граница проверки:** это успешная полная read-back сверка GitHub-данных, но не успешный запуск Node builder. GitHub Actions run 47650124146 не получил runner и завершился до шагов.
 - **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
 - **Runtime:** изменений нет; Channel и TIM production Workers не обновлялись.
+
+### LOG-0015 — Runner retry и перевод CI в ручной режим
+- **Дата:** 2026-12-06
+- **Повтор:** runner закреплён как `ubuntu-24.04`; второй run 47650525002 также завершился до шагов с runner_id=0 и пустым runner_name. Значит, проблема не в алиасе ubuntu-latest.
+- **Предотвращение ложных красных сборок:** workflow переведён на `workflow_dispatch` only; новые контентные коммиты не будут автоматически запускать job, который не может получить runner.
+- **Проверка Node:** `--check` готов, но не выполнен; полный read-back 1095 записей уже прошёл отдельно.
+- **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
