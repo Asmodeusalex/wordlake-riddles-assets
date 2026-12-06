@@ -1,3 +1,5 @@
+import { DurableObject } from "cloudflare:workers";
+
 const MANIFEST_URL="https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json";
 const INDEX_URLS=[1,2,3].map(n=>"https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/content/bank/answers-index-00"+n+".json");
 const REPO_RAW="https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/";
