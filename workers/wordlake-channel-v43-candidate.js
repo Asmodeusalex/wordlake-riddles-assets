@@ -98,7 +98,7 @@ export default {
   if(!env.CHANNEL_BOT_TOKEN)return;
   const now=new Date(controller.scheduledTime||Date.now());
   const p=localParts(now),hour=Number(p.hour),minute=Number(p.minute),date=p.year+"-"+p.month+"-"+p.day,lang=env.CHANNEL_LANGUAGE==="uk"?"uk":"ru";
-  if(minute!==0)return;
+  // Cron runs every five minutes. Retry a released pre-send slot throughout its scheduled Kyiv hour.
   const slot=hour===9?1:hour===14?2:hour===19?3:0;
   if(!slot)return;
   // The class is exported by this Worker and accessed through ctx.exports.
