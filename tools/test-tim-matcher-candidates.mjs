@@ -14,7 +14,9 @@ const input = new URL("../content/TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH01
 const data = JSON.parse(fs.readFileSync(input, "utf8"));
 const batch2Input = new URL("../content/TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH02_2026-12-06.json", import.meta.url);
 const batch2 = JSON.parse(fs.readFileSync(batch2Input, "utf8"));
-const allRecords = [...data.records, ...batch2.records];
+const batch3Input = new URL("../content/TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH03_2026-12-06.json", import.meta.url);
+const batch3 = JSON.parse(fs.readFileSync(batch3Input, "utf8"));
+const allRecords = [...data.records, ...batch2.records, ...batch3.records];
 
 function normalizeCandidate(value) {
   return String(value ?? "")
@@ -29,7 +31,9 @@ assert.equal(data.count, 15);
 assert.equal(data.records.length, 15);
 assert.equal(batch2.count, 13);
 assert.equal(batch2.records.length, 13);
-assert.equal(new Set(allRecords.map(x => x.id)).size, 28);
+assert.equal(batch3.count, 4);
+assert.equal(batch3.records.length, 4);
+assert.equal(new Set(allRecords.map(x => x.id)).size, 32);
 
 let languageRows = 0;
 for (const record of allRecords) {
@@ -45,7 +49,7 @@ for (const record of allRecords) {
     languageRows++;
   }
 }
-assert.equal(languageRows, 56);
+assert.equal(languageRows, 64);
 
 // Known negative controls: no synonym inference, no language crossover,
 // no decimal-separator folding.
