@@ -167,3 +167,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Результат: 15 records, 30 языковых веток, 37 конечных accepted-answer entries, 5 отрицательных контролей — все проверки прошли.
 - В ходе чтения добавленного Node runner обнаружено и исправлено лишнее экранирование regex whitespace; исправление сохранено отдельным GitHub commit.
 - Граница проверки не расширяется: это smoke test candidate data с NFKC/lowercase/whitespace; не полный запуск Node runner в GitHub Actions и не parity test всего deployed `wlNorm`. Worker matcher и production остаются нетронутыми.
+
+
+## TIM matcher curated candidate batch 02 — 2026-12-06
+- Прочитаны seed packs 018–028 (385 записей); из них выделены 13 текущих flagged-заданий с закрытым ответом и безопасной формой RU/UK: R593, R594, R596, R598, R626, R658, R661, R662, R696, R697, R698, R845, R885.
+- Создан `TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH02_2026-12-06.json`; все RU/UK ответы независимы, конечны, `runtime_eligible=false`. Спорные, семантические, многошаговые и дублирующиеся задания пропущены.
+- Тестовый runner расширен на оба пакета. Совокупная проверка данных: **28 уникальных заданий / 56 языковых веток / 90 accepted-answer entries**; canonical присутствует в accepted list, ни одна запись не активирована. Статус candidate-data smoke checks: PASS.
+- R697 дополнительно сужен: убраны некорректные «не знаю»/«не знаю» как варианты ответа; оставлены только «раздельно/отдельно» и «окремо».
+- Ограничение: это candidate-data smoke test (NFKC/lowercase/whitespace), не полный parity test deployed `wlNorm`, не production matcher integration и не GitHub Actions run.
+- Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
