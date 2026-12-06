@@ -145,3 +145,10 @@
 - Exercised this route only against isolated `wordlake-tim-qa`: uploaded the current GitHub TIM candidate including the winner-restore ordering fix. Cloudflare returned deployment `86654113095a4710ae0d2d62d66ef9c1`, version 2. Post-update settings still show `bindings: []`; QA has no bot token, KV, webhook secret, or production DO binding.
 - This endpoint creates a new deployment directly (confirmed on QA), so using it on production would immediately change production code. It is a viable secret-preserving rollout mechanism, but must remain unused on production until QA and rollout authorization are complete.
 - Source fix is in GitHub commit `965fb51579b409e8afa4ce9320996e7eb8e1cb44`. Production TIM remains v31 at 100%; staged TIM v33 remains unchanged. Channel production remains v42 at 100%, staged v43 unchanged.
+
+
+## Latest candidate review — 2026-12-06
+- TIM v35 source review confirms legacy active-challenge bridge, one-winner-per-occurrence claim, pending/delivered trophy reaction retry, and durable Telegram update dedupe. A failed trophy reaction returns 500 and leaves the same winning message eligible for retry; another message cannot take over.
+- Channel v43 source review confirms atomic date/slot claim via exported Durable Object and stale-claim conversion to `unknown_outcome` after 120 seconds. Unknown outcomes are never automatically resent.
+- No code change was required in this review. This was a static source review, not a live Telegram test.
+- Remaining go-live blockers: numeric `TIM_SOURCE_CHANNEL_ID` must be retrieved and configured; final staged metadata/DO compatibility review; explicit rollout approval. Do not alter production until all three are satisfied.
