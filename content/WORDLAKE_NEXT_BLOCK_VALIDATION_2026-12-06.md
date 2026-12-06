@@ -40,3 +40,15 @@ This block covers only WORDLAKE Channel and WORDLAKE TIM. Mini App, game, Pages,
 
 ## Change boundary
 Only the builder check mode, validation workflow and documentation changed in this block. No Cloudflare runtime, Telegram API, live schedule, production publication, Mini App, game or image assets were changed.
+
+## Full-bank read-back verification after the seven-record repair
+A second independent pass re-fetched all 33 seed packs in five batches and compared every record to the committed manifest and the applicable answer-index file.
+
+- Seed records read: 1,095; unique seed IDs: 1,095.
+- Manifest comparison: all 1,095 IDs found; group, type, difficulty, source_pack, category and image_file match for 1,095/1,095.
+- Answer-index comparison: all 1,095 IDs found; group/type plus RU/UA body and answer parity pass for 1,095/1,095.
+- Required seed fields: RU and UA title/body/answer/explanation all present for 1,095/1,095.
+- Per-batch results: packs 001–007: 206; 008–014: 245; 015–021: 245; 022–028: 245; 029–033: 154. Every batch returned zero mismatches, zero missing index rows and zero empty required fields.
+- The seven image filenames are the exact group-derived manifest mappings. The repository tree contains all seven files. No UA-only variants or image copies were introduced.
+
+This is a successful full-bank GitHub read-back consistency check. It does not replace execution of the Node builder: GitHub Actions still failed before provisioning a runner, so the `--check` process itself remains unexecuted.
