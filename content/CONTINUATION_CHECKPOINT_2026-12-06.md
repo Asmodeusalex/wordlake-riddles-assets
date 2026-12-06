@@ -512,3 +512,12 @@ Read-after-write confirms the `WinnerState` SQLite export, exact source-channel 
 
 ### Isolated SQL behavior check
 A local in-memory SQLite harness exercised additive migration, lease A expiry, lease B reacquisition, stale A completion, and current B completion. Results: migration column present; stale owner updated 0 rows; current owner updated 1 row; final row done under B token. This validates the SQL fencing behavior in SQLite, not the full Cloudflare Workers runtime. No production data was used.
+
+
+## TIM winner-state audit + Channel v48 staged — 2026-12-06 17:25 UTC
+- TIM `WinnerState` review: occurrence identity is composed from destination chat ID + source channel ID + source message ID + bank record ID. New annual posts therefore receive distinct occurrence keys; the legacy `active_challenge/winners` tables are only bridged for already-active legacy challenges and do not govern new occurrence activation.
+- First-winner claim is protected by the occurrence primary key and `INSERT OR IGNORE`; only the same winning message may retry a pending reaction. Other messages cannot replace the winner. Successful Telegram reaction is recorded as delivered; retry after uncertain reaction outcome may repeat `setMessageReaction`, which is idempotent for the same message/reaction. No production DO data was read or changed.
+- Residual TIM observation: the outer moderation catch intentionally returns HTTP 200 with `moderation:"skipped"` for unexpected moderation exceptions. This is fail-open behavior; it avoids Telegram retry loops but can skip one moderation pass. Keep as an explicit policy decision; improve telemetry separately rather than silently changing moderation semantics.
+- Channel v48 adds authenticated, read-only `GET /admin/status?date=YYYY-MM-DD&slot=1..3` for inspecting a scheduled slot's durable state, including `rejected` and `unknown_outcome`. Requires the existing `X-Channel-Admin` secret header; invalid input rejected; responses are no-store. No state mutation and no Telegram send path added.
+- Source file: `workers/wordlake-channel-v48-candidate.js`; GitHub blob `33dcec63d7c92571da0f9082d81210c335dad408`. Cloudflare staged v48 ID `5bebb6f5-777e-4bb5-ac9c-f9b2f18ac45a`; read-after-write confirms fetch/scheduled handlers, SQLite `ChannelSendState` export and both inherited secret bindings.
+- Production Channel remains v42 at 100%; cron remains `*/5 * * * *`. v48 is staged only and has no preview. No deployment promotion, Telegram message, cron edit, secret read/change, or DO data mutation.
