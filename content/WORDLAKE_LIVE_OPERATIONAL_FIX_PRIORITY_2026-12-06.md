@@ -152,3 +152,11 @@
 - Channel v43 source review confirms atomic date/slot claim via exported Durable Object and stale-claim conversion to `unknown_outcome` after 120 seconds. Unknown outcomes are never automatically resent.
 - No code change was required in this review. This was a static source review, not a live Telegram test.
 - Remaining go-live blockers: numeric `TIM_SOURCE_CHANNEL_ID` must be retrieved and configured; final staged metadata/DO compatibility review; explicit rollout approval. Do not alter production until all three are satisfied.
+
+
+## TIM corrected staged version — 2026-12-06
+- Resolved the staged-source mismatch without exposing secrets: Cloudflare version upload supports `keep_bindings` by binding type.
+- Created TIM v34 `3371ac94-36ce-44ef-a385-f1b64c4a7d7a` from exact GitHub candidate SHA `4a6bcb7c05271bbe2a38dbf8d7262f757089f568`.
+- Read-after-write verification confirms the staged version retains all five production binding records, including unchanged TIM KV and WinnerState SQLite DO namespace IDs; secret values were never read.
+- Corrected `WinnerState.status()` source is now present in the latest staged TIM version. Production remains v31 at 100%; v34 is staged only. No live switch was made.
+- Remaining work: finish source review of webhook completion/error paths and exact admin command for retrieving numeric source channel ID; then assess QA/runtime validation. Strict source allowlist is not active until the numeric ID is configured. Production rollout remains gated and must not be performed without explicit approval.
