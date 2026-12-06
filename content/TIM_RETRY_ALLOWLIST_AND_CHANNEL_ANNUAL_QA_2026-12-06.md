@@ -180,3 +180,13 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - v49 now uses /^\\d{4}-\\d{2}-\\d{2}$/ and validates the date by parsing UTC then requiring toISOString().slice(0,10) === input. This rejects impossible dates such as February 31 as well as malformed strings. 400 response is no-store.
 - GitHub candidate workers/wordlake-channel-v49-candidate.js, commit 980d3f938364c340479718900996b7bfee2d509f, blob e99085cfce4a30807dafb372459e06df55a43c0a.
 - Cloudflare v49 staged aab58952-468a-415a-b4fe-9ee11dbc13cf; read-after-write confirms fetch + scheduled handlers, ChannelSendState SQLite export and inherited admin/bot secret bindings. Production remains v42 100%, cron unchanged. No test-send or live status call; no deployment.
+
+
+## Channel v50 — bounded Telegram 429 retry — 2026-12-06 17:35Z
+- Added additive Durable Object SQLite migration for retry_after_at and retry_window_until; checks PRAGMA table_info before ALTER TABLE.
+- markRejected classifies only Telegram error_code 429 with explicit retry_after 1..3600 seconds as retry_wait. All other Telegram rejections remain rejected.
+- claim reclaims retry_wait only after retry_after_at and before retry_window_until. The retry window is one hour from rejection; the scheduled handler itself only runs in the original Kyiv slot hour. If the slot hour is missed, next later claim expires the row to rejected; it cannot send the missed post on a later day.
+- Network/transport uncertainty remains unknown_outcome and is never automatically retried. Pre-send failures retain release behavior.
+- Isolated SQLite check: schema migration successful; retry_wait not claimable before retry_after; one claim succeeds after retry_after; expired retry window becomes rejected. Not a live Cloudflare runtime test.
+- GitHub candidate workers/wordlake-channel-v50-candidate.js, commit 035980ecdc50c30feddaaf593b0043470fb253bc, blob ac128d1d4b394e239b044c3de3d8fabbe16d2614. Cloudflare v50 staged 159dae06-8197-48fb-9569-c6f03d3c9e2b.
+- Read-after-write confirms fetch + scheduled handlers, ChannelSendState SQLite export and inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings. Production remains v42 100%; cron */5 * * * *. No deployment, live send, or durable state mutation.
