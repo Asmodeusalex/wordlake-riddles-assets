@@ -185,3 +185,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Все 33 seed packs просмотрены в рамках полной выборки текущих 183 flagged IDs; ни один спорный, semantic, steps или duplicate case не активирован автоматически.
 - Ограничение: NFKC/lowercase/whitespace smoke checks не заменяют полный parity test deployed `wlNorm`, полноценные интеграционные тесты TIM и реальный тестовый webhook.
 - Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
+
+
+## Exact deployed TIM normalizer parity fixtures — 2026-12-06
+- Через Cloudflare read-only API повторно получен активный `wordlake-tim` Worker source; скопированы точные функции `wlNorm` и `wlContainsPhrase` в отдельный тестовый файл `tools/test-tim-normalizer-conformance.mjs`.
+- Добавлены 8 positive и 10 negative normalizer cases, а также 3 positive и 4 negative phrase-boundary cases. Изолированное выполнение тех же assertions: **PASS (25/25)**.
+- Все три candidate batches дополнительно прогнаны через точную нормализацию: 32 records / 64 language rows / 110 accepted-answer entries; canonical присутствует, runtime eligibility false, внутрипакетных нормализованных дублей нет.
+- Выявлено 14 межзаписных RU/UK collision keys (например, «запятая/кома», «раздельно/окремо», «со строчной/з малої»). Они не означают автоматически ошибочные ответы, но при нескольких активных challenge должны блокировать неоднозначную награду. Создан `TIM_MATCHER_CANDIDATE_COLLISION_AUDIT_2026-12-06.md` с полным списком и требованием fail-closed ambiguity test.
+- Полный normalizer тест проверен в изолированном JS runtime; GitHub Actions запуск не выполнялся. Это не production integration test.
+- Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
