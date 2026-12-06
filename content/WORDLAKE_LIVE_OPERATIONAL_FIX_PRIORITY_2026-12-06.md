@@ -173,3 +173,11 @@
 - User provided channel ID text `1005644412161`. Hold configuration until exact signed Telegram `forward_origin.chat.id` form is confirmed; do not guess the `-100` prefix/sign.
 - Additional source audit found that the initial diagnostic KV write after acquiring the durable update lease is outside a try/catch. A KV exception can leave the update in `processing` until the 120-second lease expires. Some Telegram transport exceptions in command paths may similarly bypass `finish`. Harden these exceptional paths before release so every acquired update is either completed or made retryable.
 - This remains a candidate-only finding. Production TIM is still v31 at 100%; no config or traffic changed.
+
+
+## TIM v36 strict-source candidate and webhook hardening — 2026-12-06
+- Confirmed user-supplied full source chat ID `-1005644412161`; staged binding is exact and verified after upload.
+- Added three defensive paths: catch diagnostic KV write errors after update lease; catch durable update-completion errors; outer webhook exception boundary logs unexpected failures and returns retryable HTTP 500 via `finish`.
+- Source GitHub commit `a73a9f44829fcfc3faf65b8ec1c33ae4f11bba72` (blob `86530c5bb01d3a6e2e4f152c8a58ba276646eb30`).
+- Cloudflare TIM v36 staged: `a5fe807a-c623-47d0-960e-136686c078e1`; exact source binding and all three secrets, KV, DO namespace and SQLite WinnerState export verified.
+- Production remains v31 at 100%; no rollout or live Telegram action performed. Staged v36 has no preview URL, so runtime validation still needs a safe isolated path before rollout. Do not claim live behavior is verified yet.
