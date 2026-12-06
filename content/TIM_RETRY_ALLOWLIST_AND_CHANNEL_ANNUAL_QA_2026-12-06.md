@@ -141,3 +141,19 @@ Read-after-write confirms the `WinnerState` SQLite export, exact source-channel 
 
 ### Isolated SQL behavior check
 A local in-memory SQLite harness exercised additive migration, lease A expiry, lease B reacquisition, stale A completion, and current B completion. Results: migration column present; stale owner updated 0 rows; current owner updated 1 row; final row done under B token. This validates the SQL fencing behavior in SQLite, not the full Cloudflare Workers runtime. No production data was used.
+
+
+## TIM WinnerState audit and Channel v48 status endpoint — 2026-12-06 17:25Z
+
+### TIM occurrence winner semantics reviewed
+- New occurrence key is `[destination chat, source channel, source message, record ID]`; a new scheduled source message creates a new occurrence rather than reusing a permanent year/record key.
+- `occurrence_winners.occurrence_id` primary key plus `INSERT OR IGNORE` makes first claim atomic. Same message can retry only while reaction state is pending; a different message cannot take over. Legacy winner bridge copies existing winners as delivered, preventing surprise re-awards.
+- `markReactionDelivered` currently returns a generic success object without reporting affected-row count. Caller only invokes it for the claimed winner after Telegram reports success; no concrete unsafe path found. Track as a minor observability/defensive-hardening item, not a reason for production migration.
+- Moderation's outer catch returns HTTP 200 / `moderation:"skipped"` on unexpected failures. This is deliberate fail-open behavior in the current source but can skip moderation for that message. No semantic change made; needs an explicit policy choice.
+
+### Channel v48 read-only reconciliation endpoint
+- Added `GET /admin/status?date=YYYY-MM-DD&slot=1..3` guarded by the existing `CHANNEL_ADMIN_SECRET` via `X-Channel-Admin` header.
+- Reads one exact slot row from `ChannelSendState.status`; exposes state and bounded stored detail to an authenticated operator only. It does not mutate rows, release claims, retry, or send Telegram messages. Invalid date/slot is rejected; responses use `cache-control: no-store`.
+- GitHub candidate `workers/wordlake-channel-v48-candidate.js`, blob `33dcec63d7c92571da0f9082d81210c335dad408`.
+- Cloudflare v48 staged `5bebb6f5-777e-4bb5-ac9c-f9b2f18ac45a`; read-after-write confirms fetch + scheduled handlers, SQLite `ChannelSendState` export and both inherited secret bindings. Production remains v42 100%; cron `*/5 * * * *`. No deployment or live send.
+- v48 has no preview URL. Runtime authorization and status response remain unverified; do not mark as runtime-tested or promote.
