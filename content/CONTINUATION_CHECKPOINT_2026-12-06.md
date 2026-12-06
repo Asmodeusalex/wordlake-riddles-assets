@@ -176,3 +176,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - R697 дополнительно сужен: убраны некорректные «не знаю»/«не знаю» как варианты ответа; оставлены только «раздельно/отдельно» и «окремо».
 - Ограничение: это candidate-data smoke test (NFKC/lowercase/whitespace), не полный parity test deployed `wlNorm`, не production matcher integration и не GitHub Actions run.
 - Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
+
+
+## TIM matcher curated candidate batch 03 — 2026-12-06
+- Прочитаны seed packs 029–033 (154 записи); из 5 flagged записей выбраны 4 закрытых bilingual задания: R978, R1018, R1049, R1081. Многошаговая R946 оставлена для отдельной steps-policy очереди.
+- Создан `TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH03_2026-12-06.json`; runner расширен на три пакета.
+- Перепроверка всех трёх файлов после сохранения: **32 уникальных заданий / 64 языковых веток / 110 конечных accepted-answer entries**; canonical включён, runtime_eligible=false для всех. Candidate-data smoke checks: PASS.
+- Все 33 seed packs просмотрены в рамках полной выборки текущих 183 flagged IDs; ни один спорный, semantic, steps или duplicate case не активирован автоматически.
+- Ограничение: NFKC/lowercase/whitespace smoke checks не заменяют полный parity test deployed `wlNorm`, полноценные интеграционные тесты TIM и реальный тестовый webhook.
+- Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
