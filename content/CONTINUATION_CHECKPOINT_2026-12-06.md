@@ -313,3 +313,11 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Channel v43 uses exported `ChannelSendState` through `ctx.exports`, atomic per-date/slot claim, and terminal `sent` / `unknown_outcome` states. A stale `sending` claim older than 120 seconds is changed to `unknown_outcome` and is never automatically resent. This intentionally prefers manual reconciliation over duplicate publication.
 - Static source review only: no live Telegram webhook or channel post was sent; no production Worker code, traffic, bindings, secrets, cron, or webhook was changed. QA HTTP endpoint requests remain unverified due to the previously recorded network block.
 - Current blockers before production transition: obtain and verify numeric source channel ID; complete final route/error-path review; verify Cloudflare staged metadata and DO class compatibility; then obtain explicit rollout approval. Production remains Channel v42 and TIM v31 at 100%. Mini App and game remain untouched.
+
+
+## Cloudflare live inventory recheck — 2026-12-06 (latest read-only API)
+- Re-read deployments, settings and version inventories for all four scripts.
+- Production Channel latest deployment still routes 100% to v42 `9e72f956-05a6-4b25-bb7b-8abc5a097c67`; staged v43 remains version `c8720b98-12fa-4c91-9052-840fb5f974ac`. Current Channel bindings remain only `CHANNEL_ADMIN_SECRET` and `CHANNEL_BOT_TOKEN` (secret values not read).
+- Production TIM latest deployment still routes 100% to v31 `c7dcfc25-3704-480e-81a8-4562127abdc6`; staged v33 remains version `ccc6e693-702f-4616-9ae2-00013f10a1a1`. Existing bindings remain three secrets, TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, and WINNER_STATE DO namespace `46d0666c24a3483388f1215a0a56cfcc`. No secret values were read.
+- Channel QA deployment remains version `5bf3de4b-8c1a-45f6-9245-cd59afcb8f6c`, zero bindings. TIM QA deployment remains version `86654113-095a-4710-ae0d-2d62d66ef9c1`, zero bindings.
+- This was read-only verification. No deployments, traffic percentages, bindings, secrets, cron schedules, webhook registrations or production data were changed.
