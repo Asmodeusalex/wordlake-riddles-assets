@@ -63,3 +63,9 @@
 - Manifest: 1095 records; answer indexes: 1095 records; unique IDs: 1095; отсутствующих index IDs: 0.
 - Слоты: 09:00 — 365 sequence_index 1..365; 14:00 — 365 sequence_index 1..365; 19:00 — 365 sequence_index 1..365.
 - Это проверка структуры/раскладки данных, не Telegram send test и не production rollout.
+### Усиление идемпотентности Channel candidate
+- Первоначальный KV check-then-send заменён атомарным Durable Object `ChannelSendState` с SQLite-таблицей `scheduled_slots` и уникальным `slot_key = YYYY-MM-DD/slot`.
+- Состояния: `sending` → `sent`; при ошибке/неопределённом исходе — `unknown_outcome`. Повторный cron для любого уже созданного slot_key не отправляет второе сообщение.
+- `unknown_outcome` намеренно не переотправляется автоматически: Telegram мог принять сообщение до обрыва Worker. Это предотвращает тихие дубли; неопределённый слот требует ручной сверки в Telegram.
+- Для deployment требуется создать Durable Object namespace, добавить binding `CHANNEL_SEND_STATE` на класс `ChannelSendState`, и выполнить SQLite-class migration в metadata Worker. Текущие production bindings не менялись.
+- Последние коммиты Channel candidate: `d3cf5c93446576c4c10de05321faea9114f510ac`, затем `810908a0c9221df6fc517262a3bb083e6f84e5c2`.
