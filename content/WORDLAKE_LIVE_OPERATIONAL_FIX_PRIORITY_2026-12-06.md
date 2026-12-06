@@ -107,3 +107,10 @@
 - The staged version preserves all existing binding types from the previous upload: three secret_text bindings (values not read), TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, and WINNER_STATE Durable Object namespace `46d0666c24a3483388f1215a0a56cfcc`. The WinnerState SQLite export remains declared. No secret values were exposed or modified.
 - Verified after upload: TIM deployment still routes **100% to v31** (`c7dcfc25-3704-480e-81a8-4562127abdc6`); v32 is staged only. The active webhook and Telegram bot behavior are unchanged.
 - Both Channel v43 and TIM v32 report `has_preview=false`; Cloudflare version URLs are not generated for Workers implementing Durable Objects. Do not enable public previews or create production traffic splits just to test. Next verification must use a separate isolated staging Worker/Preview or a carefully controlled deployment after all safeguards are ready.
+
+
+## Isolated Channel QA Worker provisioned — 2026-12-06
+- Created separate Cloudflare Worker `wordlake-channel-qa` from the v43 candidate source. It has its own SQLite Durable Object namespace `8b8742db99794f78880b2e8c21eabf7f` / class `ChannelSendState`, no secrets or Telegram token, no environment bindings, and **zero cron schedules**.
+- Its workers.dev subdomain was enabled only for this QA Worker: `wordlake-channel-qa.varta-fligel.workers.dev`. The code's `/admin/test-send` remains unauthorized because no admin secret/token exists; no Telegram message can be sent by this Worker.
+- Cloudflare read-only verification confirms the QA Worker, SQLite namespace, empty binding list, enabled QA-only subdomain, and empty schedule list. The same source was deployed only under this separate QA script; production Channel v42 was not touched.
+- An attempt to invoke the QA URL through available external-request paths was blocked by tool network policy (not an application response), so HTTP runtime assertions against `/health` and `/preview` remain unconfirmed. Do not mark the QA smoke run PASS until an actual HTTP response is observed.
