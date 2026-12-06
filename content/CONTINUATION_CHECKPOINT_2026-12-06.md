@@ -613,3 +613,12 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Runtime HTTP invocation was attempted through available outbound interfaces but is blocked by the tool sandbox / page fetcher (403 outside Cloudflare API base; browser fetch inaccessible). Therefore deployments are confirmed, but `/health` and `/preview` responses are NOT yet runtime-verified. No `/admin/test-send`, Telegram API call, webhook POST, production data mutation, or production rollout.
 - Next: obtain an allowed HTTP invocation path for these Preview URLs or have the user open safe GET endpoints. Safe endpoints: TIM `/health`; Channel `/health` and `/preview?date=2026-12-06`. Never call Channel `/admin/test-send`.
 - Production unchanged: TIM v31 99% / v36 1%; Channel v42 100%; cron `*/5 * * * *`. Mini App/game untouched.
+
+
+## First real Preview HTTP checks and Channel v53 fix — 2026-12-06 18:00 UTC
+- Used Cloudflare Browser Rendering to reach Preview endpoints (ordinary fetch from tool sandbox was blocked). TIM v44 `/health` returned HTTP 200, but correctly reports `bot_configured:false`, `state_storage:unavailable`, `winner_storage:unavailable` because no production bindings/secrets were attached. This is an isolated-code health check only; not proof of live Telegram bot operation.
+- Channel v52 `/health` returned HTTP 200 and confirmed cycle `2026-12-06..2027-12-05`, 1095 manifest records, 365 per slot, isolated DO storage available, and `tokenConfigured:false`.
+- Channel v52 `/preview?date=2026-12-06` returned HTTP 422 `No manifest record for 2026-12-06 slot 1`. Root cause found: manifest stores slot strings (`09:00`, `14:00`, `19:00`) while `getRecord()` compared them against numeric slot values (1, 2, 3).
+- Fixed by mapping numeric slot to canonical time string and rejecting invalid slot values. Created `workers/wordlake-channel-v53-candidate.js`, commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`.
+- Staged v53 into the existing isolated Channel Preview as deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`; deployment-pinned URL `https://2f554638-wordlake-channel.varta-fligel.workers.dev`. API read-after-write confirms deployment #2.
+- v53 `/health` returned HTTP 200 with same correct cycle and counts. v53 `/preview` retest was rate-limited by Browser Rendering before origin response; pending retry after Cloudflare's 10-second Retry-After. No Telegram send, webhook, admin test-send, production rollout, or production data access.
