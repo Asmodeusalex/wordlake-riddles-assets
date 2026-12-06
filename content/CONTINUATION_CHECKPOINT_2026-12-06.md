@@ -296,3 +296,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Verified Cloudflare current state: `wordlake-channel` v43 latest staged / v42 production 100%; `wordlake-tim` v33 latest staged / v31 production 100%; Channel QA and TIM QA each have zero bindings and no schedules.
 - Production cron remains `*/5 * * * *` on Channel; candidate schedule handler only acts at Kyiv local 09:00, 14:00, 19:00.
 - No production rollout, webhook change, bot action, Mini App or game change.
+
+
+## Continuation checkpoint — Cloudflare secret-preserving code update
+- Confirmed `PUT /workers/scripts/{script_name}/content` replaces code without touching config/metadata. It deploys immediately, rather than merely staging a version.
+- Safely applied the corrected TIM source only to isolated `wordlake-tim-qa`, creating QA version 2 / deployment `86654113095a4710ae0d2d62d66ef9c1`. Cloudflare readback confirms QA still has zero bindings.
+- This is now the documented production-safe mechanism for updating Worker code without reading/replacing secret values, but it must not be invoked on production until candidate QA and rollout permission are complete because it immediately deploys.
+- GitHub source fix commit: `965fb51579b409e8afa4ce9320996e7eb8e1cb44`. Docs are updated in this commit series.
