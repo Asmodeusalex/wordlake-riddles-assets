@@ -381,3 +381,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Cloudflare settings response does not include an `observability` configuration block; telemetry queries for the last 24 hours returned no events. Issue summary is zero, but this cannot be interpreted as a successful canary because there are no request logs to inspect.
 - Read-only KV lookup of `diag/last_webhook` returned timestamp `2026-12-06T12:55:25.725Z`, update_id `186226875`; this predates the 16:36Z canary deployment and therefore does not validate v36.
 - Do not increase traffic share on the basis of zero issues/no events. Next safe step is to enable Worker Observability/log persistence through a version-aware settings operation or obtain a naturally occurring/controlled Telegram update and confirm the diagnostic timestamp advances after v36 deployment. Avoid modifying Telegram webhook or secrets.
+
+
+## TIM observability enabled without creating a Worker version — 2026-12-06
+- Inspected Cloudflare OpenAPI and selected the separate `PATCH /accounts/{account_id}/workers/scripts/{script_name}/script-settings` endpoint, not the version-producing `/settings` endpoint.
+- Before change, `GET .../script-settings` returned `observability: null`, `logpush: false`.
+- Enabled Worker observability and persisted logs only: `observability.enabled=true`, request sampling 100%, `logs.enabled=true`, `logs.invocation_logs=true`, log sampling 100%, `logs.persist=true`. Traces remain disabled; Logpush remains false. PATCH succeeded and immediate GET read-after-write confirmed the exact settings.
+- Queried the telemetry events endpoint for the previous two hours filtered to `$metadata.service=wordlake-tim`; it returned 0 events. This query ran immediately after enabling persistence and does not prove a webhook has arrived or that v36 executed. A direct health-page request through the web inspection tool was inaccessible, so no artificial Telegram update was sent.
+- Read the Worker deployment list after the settings change: deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e` remains v31 99% / v36 1%. No new Worker version or deployment was created by the script-settings operation. No webhook, Telegram bot, secret, KV, or DO data was changed.
+- Next: wait for naturally occurring traffic and query persisted logs again; correlate a post-canary timestamp and request details before increasing v36 traffic. Keep 1% canary until evidence exists.
