@@ -50,3 +50,16 @@
 
 ## Граница безопасности
 В этой операции выполнено чтение Cloudflare settings/version metadata и подготовлен кодовый кандидат в GitHub. Production не менялся. Mini App и игра не затрагивались.
+## Второй рабочий пакет — годовой Channel publisher candidate
+- Создан `workers/wordlake-channel-v43-candidate.js` на базе утверждённого manifest и трёх answer-index файлов.
+- Кандидат выбирает запись по дате в цикле 2026-12-06..2027-12-05, слоту и sequence_index. Для каждого слота предусмотрено 365 последовательных позиций.
+- Загружает все 1095 записей из 3 индексов, использует RU/UK поля одной и той же записи, не подменяет украинский контент картинками и берёт изображение из `image_file` manifest.
+- Сохраняет текущие публичные endpoints /health, /preview, защищённый /admin/test-send, расписание 09:00/14:00/19:00 Europe/Kyiv, Telegram channel target fallback и кнопки канала/игры.
+- Кандидат НЕ развернут. Активный Channel v42 остаётся без изменений.
+- Критический deployment blocker: у текущего Channel Worker есть только CHANNEL_ADMIN_SECRET и CHANNEL_BOT_TOKEN; постоянного хранилища/DO binding нет. Кандидат намеренно прекращает scheduled отправку, если не подключён CHANNEL_STATE, чтобы не отправлять без защиты от дублей. Перед deployment нужно создать/подключить надёжное состояние отправок; простой KV check-then-send сам по себе не обеспечивает строгую атомарность при одновременных cron/retry, поэтому окончательный механизм должен быть Durable Object с атомарным claim по date+slot.
+- Коммит кандидата: `4f162ff98f55bbd3f2972806ed27aa46541f3296`.
+
+## Сверка состава годового источника для кандидата
+- Manifest: 1095 records; answer indexes: 1095 records; unique IDs: 1095; отсутствующих index IDs: 0.
+- Слоты: 09:00 — 365 sequence_index 1..365; 14:00 — 365 sequence_index 1..365; 19:00 — 365 sequence_index 1..365.
+- Это проверка структуры/раскладки данных, не Telegram send test и не production rollout.
