@@ -79,3 +79,9 @@ The earlier continuation checkpoint statement that Channel version 42 contains 4
 
 ## Scope guard
 This audit only read Cloudflare Worker metadata, deployed source, version metadata and binding names. It did not change production. WORDLAKE Mini App and the game remain entirely out of scope.
+
+## Follow-up source-level precision — TIM webhook
+- The automatic-forward guard is weaker than a simple missing allow-list: it rejects `forward_origin.type` only when `forward_origin` exists and is not `channel`. If `forward_origin` is absent, the current code continues into bank matching. It also never compares `forward_origin.chat.id` to an approved source channel ID.
+- Winner claim is committed before `setMessageReaction`. When Telegram reaction fails, the webhook returns HTTP 500, causing Telegram to retry. The repeated claim returns `is_winner: true` for the same user/message and attempts the reaction again. This is useful for retry recovery but means the same successful delivery can also re-attempt the side effect on duplicate updates because no update-ID completion guard exists.
+- Existing in-chat diagnostic commands do check that the requesting user is a group creator/administrator. The separate public GET `/diagnostics` route does not.
+- A detailed implementation blueprint has been recorded in `TIM_PRODUCTION_HARDENING_IMPLEMENTATION_BLUEPRINT_2026-12-06.md`.
