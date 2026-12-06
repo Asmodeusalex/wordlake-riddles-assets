@@ -204,3 +204,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Предложена additive миграция: старые таблицы и победители не удалять; новые `telegram_updates`, `challenge_occurrences`, `occurrence_winners`, `reaction_outbox` сохраняют совместимость с историческими R001 записями.
 - Production hardening остаётся blueprint + reference tests. Numeric source channel ID, test Worker/DO namespace и тестовая Telegram группа пока не подтверждены; поэтому production не менялся.
 - Не изменялись Channel Worker, TIM Worker, bindings/secrets, KV, production Durable Object storage, webhook, Telegram, Mini App или игра.
+
+
+## Candidate matcher tests hardened against production normalizer — 2026-12-06
+- `tools/test-tim-matcher-candidates.mjs` обновлён: теперь использует точную копию deployed `wlNorm`, а не упрощённую нормализацию NFKC/lowercase/whitespace.
+- В runner добавлены инварианты: нет повторяющихся normalized accepted forms внутри одной языковой записи; межзаписный collision key count должен оставаться ровно 14 до отдельного повторного editorial audit.
+- Повторный прогон в изолированном JS runtime по всем трём пакетам: **PASS** — 32 records, 64 языковые ветки, 110 accepted-answer entries, 0 внутристочных дублей, 14 cross-record collision keys.
+- Это не Node runner execution и не integration test; тестовый файл сохранён в репозитории для запуска в Node workspace.
