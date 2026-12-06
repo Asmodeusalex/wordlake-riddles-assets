@@ -118,3 +118,16 @@ The audit did not call preview, health, test-send, Telegram API, or live publica
 - `content/IMAGE_ASSET_MAP.md`
 - `content/IMAGE_CATEGORY_NORMALIZATION.md`
 
+
+
+## 9. Additional reconciliation — transferred matcher review and calendar coverage
+
+### Transferred review coverage
+The 44 transferred IDs that currently have at least one `review_required` language were joined against:
+- `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_26_MANUAL_AUDIT_2026-12-06.md`;
+- the explicit 19-ID follow-up list in `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md`.
+
+Result: **44/44 currently flagged transferred IDs are represented in the two manual-review lists; 0 currently flagged IDs are uncovered.** The two source lists contain 45 unique IDs in total, so one previously flagged ID is no longer in the current flagged set after subsequent edits/index changes. This is coverage reconciliation, not a re-performance of all manual answer judgments.
+
+### Annual editorial calendar
+The current `EDITORIAL_PLAN_2027.md` contains weekly headings 01–48 only. Its stated period, 2026-12-06 through 2027-12-05, is 365 days. Forty-eight complete weeks account for 336 days, leaving **29 days without a weekly theme**. This matches the prior calendar audit finding. No themes were invented or added because the missing topics require editorial direction; the calendar is not complete for its stated 365-day period.
