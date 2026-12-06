@@ -320,3 +320,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - TIM v40 remains staged only; winner occurrence audit found no demonstrated duplicate-winner defect in the current atomic claim/retry design. Moderation exception path remains explicitly fail-open (`moderation: skipped`) and requires an owner policy decision before changing behavior.
 - Channel v48 staged: authenticated read-only admin slot-status endpoint for `sent/rejected/unknown_outcome` reconciliation. No automatic retry and no send action exposed.
 - Channel production v42 100%; TIM production split v31 99% / v36 1%. Do not promote candidates until runtime proof and explicit approval. Mini App/game remain out of scope.
+
+
+## Update 2026-12-06 17:30 UTC — TIM moderation visibility
+- TIM v41 staged with additive diagnostics for fail-open moderation exceptions (`TIM_MODERATION_SKIPPED` log + 24h `diag/last_moderation` KV record). Existing moderation behavior/HTTP 200 semantics intentionally unchanged.
+- Do not auto-close every active occurrence: current lifecycle closes via subsequent reveal text; forced closure risks invalidating still-answerable challenges. Audit slot-3/no-reveal lifecycle separately before altering rules.
+- TIM production remains v31 99% / v36 1%; v41 staged only. Channel v42 100%; v48 staged only. No production promotion.
