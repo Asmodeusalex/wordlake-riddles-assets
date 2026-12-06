@@ -328,3 +328,11 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Channel v43 resource declares named handler/class `ChannelSendState`, runtime export type `durable-object` with `storage: sqlite`, and preserves existing `CHANNEL_ADMIN_SECRET` + `CHANNEL_BOT_TOKEN` bindings. `has_preview=false`; it is staged only.
 - TIM v33 resource declares named class `WinnerState`, runtime export type `durable-object` with `storage: sqlite`, and preserves `TIM_BOT_TOKEN`, `TIM_SETUP_KEY`, `TIM_WEBHOOK_SECRET`, TIM_STATE KV and WINNER_STATE namespace bindings. `has_preview=false`; it is staged only.
 - This confirms the two staged candidates contain the expected exported SQLite DO classes and binding metadata. It does not prove live runtime behavior; no traffic was routed and no Telegram API was called.
+
+
+## TIM v34 corrected candidate staged with inherited bindings — 2026-12-06
+- Found and used Cloudflare Worker Versions metadata option `keep_bindings`, which allows retaining binding types from the prior upload without reading or re-supplying secret values.
+- Uploaded the exact GitHub candidate source `workers/wordlake-tim-v35-candidate.js`, blob SHA `4a6bcb7c05271bbe2a38dbf8d7262f757089f568`, as TIM version 34: `3371ac94-36ce-44ef-a385-f1b64c4a7d7a`.
+- Upload metadata retained `secret_text`, `kv_namespace`, and `durable_object_namespace` bindings. A subsequent GET of version 34 confirmed all five expected bindings by name/type/resource ID: TIM_BOT_TOKEN, TIM_SETUP_KEY, TIM_WEBHOOK_SECRET, TIM_STATE (same KV namespace), and WINNER_STATE (same DO namespace, class WinnerState).
+- Version 34 declares `WinnerState` as SQLite Durable Object and carries the corrected source SHA in its annotation. This closes the prior v33 source discrepancy at the staged-version level.
+- Verified the latest production deployment is still TIM v31 at 100%. No production deployment, webhook, cron, secret, KV data, or DO data was changed. Version 34 has no preview URL; runtime testing remains outstanding.
