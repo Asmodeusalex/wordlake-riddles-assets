@@ -339,3 +339,10 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Non-429 Telegram rejection remains rejected; uncertain send remains unknown_outcome; pre-send content failure remains safely releasable.
 - Isolated SQLite migration/state test passed; not yet verified in live Cloudflare runtime.
 - Channel v50 staged 159dae06-8197-48fb-9569-c6f03d3c9e2b; production remains v42 100%, cron unchanged. Do not promote before runtime proof and approval.
+
+
+## Update 2026-12-06 17:40 UTC — TIM API telemetry and winner-state persistence
+- TIM v42 adds shared Telegram API rejection/non-JSON response telemetry without logging payloads or secrets.
+- Winner reaction delivery persistence now verifies the exact pending row changed; a failed persistence returns retryable 500 rather than falsely acknowledging a winner event.
+- Isolated SQLite idempotency check passed. No live webhook runtime test.
+- TIM v42 staged 20e982bf-bca6-4aa0-a80a-0a80c9e34020; production split remains v31 99% / v36 1%. No deployment or Telegram action.
