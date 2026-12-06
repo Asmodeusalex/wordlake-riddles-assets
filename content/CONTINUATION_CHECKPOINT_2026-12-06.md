@@ -412,3 +412,18 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Rechecked current deployment list and script settings read-only: deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e` remains percentage strategy 99/1; Worker Observability/log persistence remains enabled; no new version or deployment was created by this read.
 - Re-reviewed v43 scheduled handler: it reads the actual `scheduledTime`, derives date/hour/minute in `Europe/Kyiv`, and permits only minute 00 at hours 09, 14, 19. It requires the exported `ChannelSendState` object before attempting a send. Each date/slot is claimed before send; a stale in-flight claim older than 120 seconds becomes `unknown_outcome` and is not retried automatically. Telegram success is followed by `markSent`; errors are marked unknown and rethrown.
 - No changes to either production worker, no Telegram messages, no webhook update, and no KV/DO data changes. v42 remains channel production; v43 remains candidate. TIM v31/v36 stays at 99/1 pending more real traffic or a separately approved safe runtime validation.
+
+
+## Larger work batch — TIM v37/v38 hardening + annual channel content QA — 2026-12-06 17:14Z
+- Found a real retry-loss edge case: previous webhook returned HTTP 200 for both already-completed and currently-processing duplicate update leases. If the first execution subsequently failed, Telegram might stop retrying because it had already received 200.
+- Fixed: completed duplicate updates still receive 200; an update whose lease is actively processing now receives HTTP 503 with Retry-After: 5 and no-store, so Telegram retries. Expired processing leases and retryable rows can be reacquired through the existing DO logic.
+- Found fail-open source-channel guard when TIM_SOURCE_CHANNEL_ID was missing/empty. Fixed to reject unless the configured ID exists and exactly equals forward_origin.chat.id.
+- GitHub source commit with retry branch: e1db9ee21f6b7b7ab31e8372386731b7a23bfc3f; staged Cloudflare v37 ID ba1f966a-fdd8-492c-bc1a-7a759f5d461a.
+- GitHub source commit with both fixes: 7d471f945e6d3a30dd86eaaf54dc3c0a670108db; staged Cloudflare v38 ID 8b90eaa8-f0a2-44b6-8708-661da1dc0f9d.
+- v38 read-after-write confirms all inherited secrets/bindings, source channel ID -1005644412161, unchanged TIM_STATE KV namespace, unchanged WINNER_STATE DO namespace, and SQLite WinnerState export. v37/v38 have not been deployed to traffic.
+- Production TIM remains v31 99% / v36 1%. No webhook, secret, KV, DO data, or Telegram message was changed.
+- Independently re-read the live annual channel manifest and all three answer-index JSON files: 1,095 manifest records; 1,095 unique index rows; zero duplicate IDs; zero missing manifest references; all 2,190 RU/UK branches have bodies. Slot counts are 365 each at 09:00, 14:00, 19:00 Kyiv.
+- Rendered caption-length preflight across all 2,190 language branches: zero captions over Telegram's 1,024-character media-caption limit; max RU 434, UK 437.
+- New audit: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md (commit 8f49fc4326c230c422e44e2a300014d959828eae).
+- Channel production remains v42 100%; v43 staged only. No live send or schedule mutation.
+- Runtime validation still required for v38 Telegram retry semantics and a real v38 invocation before traffic promotion.
