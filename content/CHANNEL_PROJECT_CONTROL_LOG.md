@@ -276,3 +276,12 @@
 - **Несовпадение контуров:** production Channel Worker version 42 использует 44 legacy records, а TIM загружает answer-index на 1 095. Полная совместимость production-публикаций с текущим matcher пока не доказана.
 - **Отчёт:** `content/TIM_ANSWER_MATCHER_COMPATIBILITY_AUDIT_2026-12-06.md`.
 - **Runtime/data:** только read-only аудит; answer-index, seed packs, Worker, secrets, KV, DO, webhook и публикации не менялись.
+
+### LOG-0017 — Проверены длины Telegram-постов и HTML-символы во всём банке
+- **Дата:** 2026-12-06
+- **Объём:** 1 095 записей, RU и UA, title/body/answer/explanation.
+- **Длины:** максимальный title+body — RU 354 (R352), UA 352 (R352); максимальный answer+explanation — RU 415 (R946), UA 403 (R946). Консервативная верхняя граница полного поста с reveal heading, разметкой и переносами ниже ~900 UTF-16 units, что меньше лимита Telegram photo caption 1024.
+- **HTML:** ни в одном RU/UA title/body/answer/explanation нет сырых символов `<`, `>` или `&`.
+- **Вывод:** текущий текстовый банк укладывается в лимит caption и не содержит выявленных HTML parse hazards. Runtime guard/fallback всё равно обязателен для будущих изменений.
+- **Отчёт:** `content/CHANNEL_TELEGRAM_CAPTION_PREFLIGHT_2026-12-06.md`.
+- **Изменения runtime/data:** нет.
