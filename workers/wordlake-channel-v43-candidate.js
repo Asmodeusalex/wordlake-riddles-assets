@@ -131,7 +131,15 @@ export class ChannelSendState extends DurableObject {
   const key=String(slotKey||"").trim();
   if(!key)throw new Error("slot key required");
   const existing=this.ctx.storage.sql.exec("SELECT status,claimed_at,record_id,message_id FROM scheduled_slots WHERE slot_key=?",key).toArray()[0];
-  if(existing)return {claimed:false,status:existing.status,record_id:existing.record_id,message_id:existing.message_id};
+  if(existing){
+   // A Worker can disappear after claiming a slot. Once the lease expires,
+   // classify the result as ambiguous; never auto-send it again.
+   if(existing.status==="sending"&&Date.now()-Number(existing.claimed_at)>120000){
+    this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='unknown_outcome',detail=? WHERE slot_key=? AND status='sending'","sending lease expired; Telegram outcome must be reconciled manually",key);
+    return {claimed:false,status:"unknown_outcome",record_id:existing.record_id,message_id:existing.message_id};
+   }
+   return {claimed:false,status:existing.status,record_id:existing.record_id,message_id:existing.message_id};
+  }
   this.ctx.storage.sql.exec("INSERT INTO scheduled_slots(slot_key,status,claimed_at) VALUES(?,?,?)",key,"sending",Date.now());
   return {claimed:true,status:"sending"};
  }
