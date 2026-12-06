@@ -546,3 +546,12 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Isolated SQLite check passed: additive migration columns created; 429 enters retry_wait; before retry_after no claim; after retry_after one claim; expired retry window transitions terminal rejected. This is an isolated SQLite behavior check, not Cloudflare live runtime proof.
 - GitHub candidate workers/wordlake-channel-v50-candidate.js, commit 035980ecdc50c30feddaaf593b0043470fb253bc, blob ac128d1d4b394e239b044c3de3d8fabbe16d2614.
 - Cloudflare v50 staged ID 159dae06-8197-48fb-9569-c6f03d3c9e2b; read-after-write confirms fetch + scheduled handlers, SQLite ChannelSendState export and inherited admin/bot secret bindings. Production Channel remains v42 100%; cron remains */5 * * * *. No rollout or Telegram send.
+
+
+## TIM v42 — Telegram API error visibility + reaction-state fencing — 2026-12-06 17:40 UTC
+- Added structured, bounded `TIM_TELEGRAM_API_ERROR` logging in the shared Telegram helper. Captures method, HTTP status, Telegram error code and at most 300 chars of API description; never logs request payload, user message, bot token, or webhook secret. Non-JSON HTTP responses are converted to a structured `{ok:false,...}` result instead of throwing during JSON parsing.
+- `WinnerState.markReactionDelivered` now uses SQL `UPDATE ... RETURNING` and reports whether the exact pending winner row was transitioned. Webhook checks this result; if the reaction state cannot be persisted, it returns 500 so Telegram can redeliver. `setMessageReaction` is idempotent, so retrying the same winner message is safe; already-delivered rows are not claimed again.
+- Isolated SQLite check confirms first pending-to-delivered update succeeds and a repeated update returns no row. Cloudflare accepted staged source; not a live webhook execution.
+- GitHub candidate workers/wordlake-tim-v42-candidate.js, commit ccf743f1c5f0cd470d80eb6d056706a51ad11e62, source blob e3be42457d94c918af397747afc14c5b6b9d023c.
+- Cloudflare TIM v42 staged ID 20e982bf-bca6-4aa0-a80a-0a80c9e34020. Read-after-write confirms fetch handler, WinnerState SQLite export, source channel -1005644412161, same TIM_STATE KV and WINNER_STATE DO namespaces, and inherited secret binding names.
+- Production TIM remains v31 99% / v36 1%; v42 staged only. No webhook invocation, Telegram send, live DO mutation, or traffic change.
