@@ -19,11 +19,16 @@ const batch3 = JSON.parse(fs.readFileSync(batch3Input, "utf8"));
 const allRecords = [...data.records, ...batch2.records, ...batch3.records];
 
 function normalizeCandidate(value) {
-  return String(value ?? "")
+  let s = String(value || "")
     .normalize("NFKC")
     .toLocaleLowerCase()
-    .replace(/\s+/gu, " ")
-    .trim();
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
+  const edge = ' \\t\\r\\n.,!?;:…«»"\\'“”‘’()[]{}';
+  while (s.length && edge.includes(s[0])) s = s.slice(1);
+  while (s.length && edge.includes(s[s.length - 1])) s = s.slice(0, -1);
+  return s;
 }
 
 assert.equal(data.status, "TEST_CANDIDATES_ONLY_NOT_RUNTIME_DATA");
@@ -51,6 +56,24 @@ for (const record of allRecords) {
 }
 assert.equal(languageRows, 64);
 
+// Verify no duplicate normalized forms within one language row, and count
+// cross-record collisions that must be handled by active-occurrence context.
+const answerOwners = new Map();
+for (const record of allRecords) {
+  for (const lang of ["ru", "uk"]) {
+    const forms = record[lang].accepted_answers.map(normalizeCandidate);
+    assert.equal(new Set(forms).size, forms.length, `${record.id}/${lang}: duplicate normalized form`);
+    for (const form of new Set(forms)) {
+      const key = lang + ":" + form;
+      const owners = answerOwners.get(key) || new Set();
+      owners.add(record.id);
+      answerOwners.set(key, owners);
+    }
+  }
+}
+const collisionKeys = [...answerOwners.values()].filter(owners => owners.size > 1);
+assert.equal(collisionKeys.length, 14, "candidate collision count changed; re-audit before enabling");
+
 // Known negative controls: no synonym inference, no language crossover,
 // no decimal-separator folding.
 const byId = new Map(allRecords.map(x => [x.id, x]));
@@ -65,6 +88,6 @@ console.log(JSON.stringify({
   records: allRecords.length,
   language_rows: languageRows,
   accepted_answer_entries: allRecords.reduce((n, r) => n + r.ru.accepted_answers.length + r.uk.accepted_answers.length, 0),
-  negative_controls: 5,
+  negative_controls: 5,\n  cross_record_collision_keys: collisionKeys.length,
   scope: "candidate-data smoke tests only; not deployed wlNorm parity"
 }, null, 2));
