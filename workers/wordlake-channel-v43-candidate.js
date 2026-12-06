@@ -1,0 +1,112 @@
+const MANIFEST_URL="https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json";
+const INDEX_URLS=[1,2,3].map(n=>"https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/content/bank/answers-index-00"+n+".json");
+const REPO_RAW="https://raw.githubusercontent.com/Asmodeusalex/wordlake-riddles-assets/main/";
+const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, X-Channel-Admin"};
+const json=(v,s=200)=>new Response(JSON.stringify(v,null,2),{status:s,headers:{"content-type":"application/json; charset=utf-8",...cors}});
+const shiftDate=(d,delta)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+delta);return x.toISOString().slice(0,10)};
+let contentCache=null;
+async function loadContent(){
+ if(contentCache)return contentCache;
+ const [mr,...parts]=await Promise.all([fetch(MANIFEST_URL),...INDEX_URLS.map(u=>fetch(u))]);
+ if(!mr.ok)throw new Error("Manifest fetch failed: "+mr.status);
+ for(const r of parts)if(!r.ok)throw new Error("Answer index fetch failed: "+r.status);
+ const manifest=await mr.json(),indexes=await Promise.all(parts.map(r=>r.json()));
+ const records=indexes.flatMap(x=>x.records||[]);
+ const byId=new Map(records.map(x=>[x.id,x]));
+ contentCache={manifest,byId};
+ return contentCache;
+}
+function dateIndex(manifest,date){
+ const start=Date.parse(manifest.cycle.start_date+"T00:00:00Z");
+ const target=Date.parse(date+"T00:00:00Z");
+ const n=Math.round((target-start)/86400000);
+ if(n<0||n>=365)return -1;
+ return n+1;
+}
+async function getRecord(date,slot){
+ const {manifest,byId}=await loadContent();
+ const seq=dateIndex(manifest,date);
+ if(seq<1)return null;
+ const entry=manifest.records.find(x=>x.slot===slot&&x.sequence_index===seq);
+ if(!entry)return null;
+ const indexed=byId.get(entry.id);
+ if(!indexed)return null;
+ return {entry,indexed};
+}
+const titleFor=(entry,lang)=>{
+ const type=entry.type;
+ if(type==="word_fact")return lang==="uk"?"📚 Факт про слова":"📚 Факт о словах";
+ if(type==="quiz")return lang==="uk"?"🎯 Міні-вікторина WORDLAKE":"🎯 Мини-викторина WORDLAKE";
+ if(type==="challenge"||type==="battles")return lang==="uk"?"⚔️ Словесний виклик WORDLAKE":"⚔️ Словесный вызов WORDLAKE";
+ return lang==="uk"?"🧩 Загадка WORDLAKE":"🧩 Загадка WORDLAKE";
+};
+const formatRecord=(record,lang,reveal=null)=>{
+ const {entry,indexed}=record;
+ const v=indexed[lang];
+ if(!v||!v.body)throw new Error("Missing localized content: "+entry.id+"/"+lang);
+ const revealText=reveal&&reveal.indexed[lang]?.answer
+  ?(lang==="uk"?"\n\n🗝️ <b>Відповідь на попереднє завдання:</b> ":"\n\n🗝️ <b>Ответ на предыдущую загадку:</b> ")+reveal.indexed[lang].answer+"\n\n":"";
+ const prompt=entry.type==="word_fact"
+  ?(lang==="uk"?"\n\n✨ Поділися цим фактом із друзями!":"\n\n✨ Поделись этим фактом с друзьями!")
+  :(lang==="uk"?"\n\n💬 Напиши свою відповідь у чаті каналу!":"\n\n💬 Напиши свой ответ в чате канала!");
+ const answerHint=v.answer&&v.match_mode==="exact"
+  ?(lang==="uk"?"\n\n<i>Відповідь розкриємо згодом.</i>":"\n\n<i>Ответ раскроем позже.</i>"):"";
+ return revealText+"<b>"+titleFor(entry,lang)+"</b>\n\n"+v.body+answerHint+prompt+"\n\n";
+};
+const localParts=date=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date).reduce((a,p)=>(a[p.type]=p.value,a),{});
+async function telegram(env,payload,method="sendMessage"){
+ if(!env.CHANNEL_BOT_TOKEN)throw new Error("Channel bot token not configured");
+ const res=await fetch("https://api.telegram.org/bot"+env.CHANNEL_BOT_TOKEN+"/"+method,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+ const data=await res.json();
+ if(!res.ok||!data.ok)throw new Error(data.description||"Telegram API error");
+ return data.result;
+}
+async function send(env,text,photoUrl=null){
+ const base={chat_id:env.CHANNEL_ID||"@wordlake",parse_mode:"HTML",reply_markup:{inline_keyboard:[[{text:"Чат канала",url:"https://t.me/+guXzIDeFdYplYWEy"},{text:"Играть 📖",url:"https://t.me/WordLakeGameBot/play"}]]}};
+ return photoUrl?telegram(env,{...base,photo:photoUrl,caption:text},"sendPhoto"):telegram(env,{...base,text,disable_web_page_preview:true},"sendMessage");
+}
+async function makePost(date,slot,lang){
+ const record=await getRecord(date,slot);
+ if(!record)throw new Error("No manifest record for "+date+" slot "+slot);
+ const previous=slot===3?null:await getRecord(shiftDate(date,-1),slot);
+ const message=formatRecord(record,lang,previous);
+ const image=record.entry.image_file?REPO_RAW+record.entry.image_file:null;
+ return {record,message,image};
+}
+export default {
+ async fetch(request,env){
+  const u=new URL(request.url);
+  if(request.method==="OPTIONS")return new Response(null,{headers:cors});
+  if(u.pathname==="/health")return json({ok:true,module:"wordlake-channel",content_source:"annual-manifest-v1",cycle:"2026-12-06..2027-12-05",records:1095,slots:{"09:00":365,"14:00":365,"19:00":365},tokenConfigured:!!env.CHANNEL_BOT_TOKEN,send_state_configured:!!env.CHANNEL_STATE});
+  if(u.pathname==="/preview"&&request.method==="GET"){
+   const d=u.searchParams.get("date")||new Date().toISOString().slice(0,10);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(Date.parse(d+"T00:00:00Z")))return json({error:"date must be YYYY-MM-DD"},400);
+   try{const posts=[];for(let slot=1;slot<=3;slot++){const item=await makePost(d,slot, "ru");posts.push({slot:slot===1?"09:00":slot===2?"14:00":"19:00",id:item.record.entry.id,type:item.record.entry.type,group:item.record.entry.group,image:item.image,ru:item.message,uk:(await makePost(d,slot,"uk")).message});}return json({date:d,posts,note:"Preview only; nothing is sent."});}catch(e){return json({error:String(e.message||e)},422);}
+  }
+  if(u.pathname==="/admin/test-send"&&request.method==="POST"){
+   if(!env.CHANNEL_ADMIN_SECRET||request.headers.get("X-Channel-Admin")!==env.CHANNEL_ADMIN_SECRET)return json({error:"Unauthorized"},401);
+   if(!env.CHANNEL_BOT_TOKEN)return json({error:"Channel bot token not configured"},409);
+   let b={};try{b=await request.json()}catch{return json({error:"Expected JSON body"},400)}
+   const lang=b.lang==="uk"?"uk":"ru",d=b.date||new Date().toISOString().slice(0,10),slot=Math.max(1,Math.min(3,Number(b.slot)||1));
+   try{const item=await makePost(d,slot,lang);const result=await send(env,item.message,item.image);return json({ok:true,record_id:item.record.entry.id,message_id:result.message_id,photo:!!item.image});}catch(e){return json({error:String(e.message||e)},422);}
+  }
+  return json({module:"WORDLAKE Channel",content_source:"annual-manifest-v1",endpoints:["GET /health","GET /preview?date=YYYY-MM-DD","POST /admin/test-send (protected)"]});
+ },
+ async scheduled(controller,env){
+  if(!env.CHANNEL_BOT_TOKEN)return;
+  const now=new Date(controller.scheduledTime||Date.now());
+  const p=localParts(now),hour=Number(p.hour),minute=Number(p.minute),date=p.year+"-"+p.month+"-"+p.day,lang=env.CHANNEL_LANGUAGE==="uk"?"uk":"ru";
+  if(minute!==0)return;
+  const slot=hour===9?1:hour===14?2:hour===19?3:0;
+  if(!slot)return;
+  // Durable idempotency requires CHANNEL_STATE KV. Fail closed rather than risk duplicate posts.
+  if(!env.CHANNEL_STATE){console.error("CHANNEL_STATE binding missing; scheduled send skipped to prevent duplicates");return;}
+  const slotKey="sent/"+date+"/"+slot;
+  const existing=await env.CHANNEL_STATE.get(slotKey);
+  if(existing){console.log("WORDLAKE_CHANNEL_DUPLICATE_SKIPPED",date,slot,existing);return;}
+  const item=await makePost(date,slot,lang);
+  const sent=await send(env,item.message,item.image);
+  await env.CHANNEL_STATE.put(slotKey,JSON.stringify({record_id:item.record.entry.id,message_id:sent.message_id,sent_at:new Date().toISOString()}));
+  console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
+ }
+};
