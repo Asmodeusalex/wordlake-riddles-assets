@@ -123,3 +123,21 @@ Read-after-write confirms fetch handler, `WinnerState` SQLite export, exact sour
 - Exercise lease fencing and additive migration in an isolated SQLite/Workers-compatible harness before rollout; no synthetic Telegram webhook updates.
 - Inspect winner reaction delivery idempotency and legacy bridge edge cases; retain fail-closed source allowlist.
 - Review moderation catch paths that deliberately return 200 after non-critical moderation failures; distinguish intentional skip from lost retryable work.
+
+
+## TIM v40 — lease fencing also controls the webhook acknowledgement (2026-12-06 17:23Z)
+
+A follow-up review found an important gap in the first lease-token patch: even if a stale handler could no longer complete the row, its `finish()` closure still returned the original HTTP 200 response to Telegram. That could acknowledge delivery while the current lease owner was still processing or had failed.
+
+### Final correction in v40
+- If conditional completion reports `lease_lost`, the stale handler now returns HTTP 503 with `Retry-After: 5` and `cache-control: no-store`.
+- If completion persistence throws, it also returns HTTP 503 rather than acknowledging success.
+- Only a successful lease-owner completion returns the original handler response.
+- The v39 additive SQLite lease-token migration and token-conditional completion are retained unchanged.
+
+GitHub source commit: `bef69dbc6d89093ba2d7f5230758205c5886f885` (blob `be821a988f76fde29af844cbb4d10ec36b510997`).
+Cloudflare v40 staged: `1c5f5459-034d-4810-a13e-654690dd0417`.
+Read-after-write confirms the `WinnerState` SQLite export, exact source-channel binding, original KV/DO namespaces, and inherited TIM secrets. Production remains v31 99% / v36 1%; v40 is staged only. No webhook update, Telegram message, production rollout, or live DO mutation.
+
+### Isolated SQL behavior check
+A local in-memory SQLite harness exercised additive migration, lease A expiry, lease B reacquisition, stale A completion, and current B completion. Results: migration column present; stale owner updated 0 rows; current owner updated 1 row; final row done under B token. This validates the SQL fencing behavior in SQLite, not the full Cloudflare Workers runtime. No production data was used.
