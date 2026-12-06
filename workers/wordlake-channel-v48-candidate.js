@@ -95,7 +95,8 @@ export default {
    if(!env.CHANNEL_ADMIN_SECRET||request.headers.get("X-Channel-Admin")!==env.CHANNEL_ADMIN_SECRET)return new Response(JSON.stringify({error:"Unauthorized"}),{status:401,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...cors}});
    const d=u.searchParams.get("date")||"";
    const slot=Number(u.searchParams.get("slot"));
-   if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d)||Number.isNaN(Date.parse(d+"T00:00:00Z"))||!Number.isInteger(slot)||slot<1||slot>3)return json({error:"date=YYYY-MM-DD and slot=1..3 are required"},400);
+   const parsedDate=new Date(d+"T00:00:00Z");
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(parsedDate.getTime())||parsedDate.toISOString().slice(0,10)!==d||!Number.isInteger(slot)||slot<1||slot>3)return new Response(JSON.stringify({error:"date=YYYY-MM-DD and slot=1..3 are required"}),{status:400,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...cors}});
    if(!ctx.exports?.ChannelSendState)return json({error:"Send-state storage unavailable"},503);
    const row=await ctx.exports.ChannelSendState.getByName("wordlake-channel-scheduler").status(d+"/"+slot);
    return new Response(JSON.stringify({date:d,slot:slot===1?"09:00":slot===2?"14:00":"19:00",state:row}),{headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...cors}});
