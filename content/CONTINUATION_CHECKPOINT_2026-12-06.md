@@ -91,3 +91,11 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Документы обновлены: FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md, WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md, TRANSFERRED_DUPLICATE_SOURCE_VERIFICATION_2026-12-06.md, TIM_ANSWER_INDEX_SCHEMA_V2_PROPOSAL_2026-12-06.md.
 - Исправлены устаревшие цифры в CHANNEL_WORKER_MIGRATION_PLAN.md, CHANNEL_WORKER_MIGRATION_RUNBOOK_2026-12-05.md, WORDLAKE_CHANNEL_TIM_CURRENT_AUDIT_2026-12-06.md и RU totals в review queue.
 - Ни один production Worker, deployment, webhook, cron, secret, KV, Durable Object, Telegram bot state, seed pack, answer-index или manifest не менялся.
+
+## Full-bank duplicate scan — 2026-12-06
+- Просканированы все 1095 RU/UK prompt bodies. Найден 1 точный bilingual duplicate: R539/R1065 (одинаковая загадка про обгон последнего бегуна).
+- Подтверждены семантические дубли: таблетки R044/R179/R540 (исправление: раньше не учитывался R044), свечи R002/R224/R574, коробки R109/R597, алфавит R236/R306/R799, минерал R647/R823, значения слова «ключ» R216/R218, Финляндия R439/R1067.
+- Дополнительно обнаружены повторяющиеся русскоязычные задачи с несовпадающими украинскими версиями; для них нужна раздельная RU/UK редактура, нельзя заменять всю запись автоматически.
+- Механические near-duplicates вынесены отдельно: R355/R424, R563/R085, R327/R1091. Повторяющиеся ответы (303 группы) не трактовались как дубли без совпадения условий задачи.
+- Полный отчёт: FULL_BANK_PROMPT_DUPLICATE_SCAN_2026-12-06.md.
+- Никакие задания или production ресурсы не менялись.
