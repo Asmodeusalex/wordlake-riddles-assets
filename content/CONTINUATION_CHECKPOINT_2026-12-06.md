@@ -632,3 +632,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - v54 `/preview?date=2026-12-07` returned HTTP 200 and generated all three slots. Confirmed 09:00 and 14:00 include previous-day answers; 19:00 does not include an answer reveal (expected slot-3 lifecycle).
 - Browser Rendering hit a 10-second rate limit when attempting extra boundary-day requests; no further retries sent during the cooldown. Date 2027-12-05 boundary check remains pending.
 - No Telegram send, webhook, admin test-send, production rollout, production binding access, or live data mutation. Production schedule remains unchanged.
+
+
+## Final cycle boundary check and production invariance — 2026-12-06 18:04 UTC
+- Channel v54 `/preview?date=2027-12-05` (last day of the configured annual cycle) returned HTTP 200 and generated all three slots in RU/UK. Prior-day reveal appears for slots 09:00 and 14:00; slot 19:00 remains without a reveal, consistent with slot lifecycle rules.
+- Re-read production deployment records after all Preview work: TIM production remains v31 99% / v36 1%; Channel production remains v42 100%. Channel cron remains `*/5 * * * *`; TIM has no cron schedule. No production deployment or traffic split was changed.
+- Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
