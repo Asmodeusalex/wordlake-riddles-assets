@@ -194,3 +194,13 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Выявлено 14 межзаписных RU/UK collision keys (например, «запятая/кома», «раздельно/окремо», «со строчной/з малої»). Они не означают автоматически ошибочные ответы, но при нескольких активных challenge должны блокировать неоднозначную награду. Создан `TIM_MATCHER_CANDIDATE_COLLISION_AUDIT_2026-12-06.md` с полным списком и требованием fail-closed ambiguity test.
 - Полный normalizer тест проверен в изолированном JS runtime; GitHub Actions запуск не выполнялся. Это не production integration test.
 - Production Workers, Telegram/webhook, KV/DO, answer-index, seed packs, manifest, Mini App и игра не изменялись.
+
+
+## TIM hardening test architecture — 2026-12-06
+- Создан `TIM_HARDENING_TEST_ARCHITECTURE_AND_MIGRATION_2026-12-06.md`: additive SQLite migration, retry-safe update lease, occurrence-scoped challenge/winner keys, reaction outbox, source allow-list, diagnostics lockdown, matcher policy gates и rollout criteria.
+- Создан `tools/test-tim-hardening-state-machine.mjs`: 31 Node assertions для source allow-list, update dedupe/lease recovery, occurrence key, matcher fail-closed, language isolation, ambiguous answers, single winner и retryable trophy outbox.
+- В текущем изолированном JS runtime исполнена эквивалентная state-machine проверка: **PASS (33 assertions)**. Это проверка модели, а не запуск Node файла и не интеграционный тест Cloudflare SQLite/Telegram.
+- Exactly-once для всех внешних Telegram API calls недостижимо через обычную транзакцию SQLite. Для 🏆 предусмотрен outbox на исходном сообщении; неопределённый исход `sendMessage` должен оставаться `unknown_outcome`, а не слепо отправляться повторно.
+- Предложена additive миграция: старые таблицы и победители не удалять; новые `telegram_updates`, `challenge_occurrences`, `occurrence_winners`, `reaction_outbox` сохраняют совместимость с историческими R001 записями.
+- Production hardening остаётся blueprint + reference tests. Numeric source channel ID, test Worker/DO namespace и тестовая Telegram группа пока не подтверждены; поэтому production не менялся.
+- Не изменялись Channel Worker, TIM Worker, bindings/secrets, KV, production Durable Object storage, webhook, Telegram, Mini App или игра.
