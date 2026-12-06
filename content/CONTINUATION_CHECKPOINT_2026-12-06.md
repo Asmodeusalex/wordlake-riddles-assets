@@ -274,3 +274,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Its workers.dev subdomain was enabled only for this QA Worker: `wordlake-channel-qa.varta-fligel.workers.dev`. The code's `/admin/test-send` remains unauthorized because no admin secret/token exists; no Telegram message can be sent by this Worker.
 - Cloudflare read-only verification confirms the QA Worker, SQLite namespace, empty binding list, enabled QA-only subdomain, and empty schedule list. The same source was deployed only under this separate QA script; production Channel v42 was not touched.
 - An attempt to invoke the QA URL through available external-request paths was blocked by tool network policy (not an application response), so HTTP runtime assertions against `/health` and `/preview` remain unconfirmed. Do not mark the QA smoke run PASS until an actual HTTP response is observed.
+
+
+## Latest continuation checkpoint — 2026-12-06 16:12 UTC
+- Reviewed staged TIM candidate and fixed retry behavior for winner trophy reactions. GitHub source commit: `8b8dd11b3844d963c985d0433e4b61907352ffb0`.
+- TIM candidate re-uploaded as Cloudflare Version 33 (`ccc6e693-702f-4616-9ae2-00013f10a1a1`), preserving all existing secret_text, KV and Durable Object bindings. It remains staged, not deployed.
+- Production routing verified unchanged: TIM v31 = 100%; Channel v42 = 100%. Channel v43 remains staged; separate QA Worker remains isolated with no token, no bindings and no cron schedule.
+- Next: finish candidate review and safely resolve the source channel numeric ID before enabling strict TIM source allow-list. Do not change production routing/webhook without the explicit rollout gate. Mini App and game remain out of scope.
