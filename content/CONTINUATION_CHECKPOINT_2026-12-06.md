@@ -555,3 +555,27 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - GitHub candidate workers/wordlake-tim-v42-candidate.js, commit ccf743f1c5f0cd470d80eb6d056706a51ad11e62, source blob e3be42457d94c918af397747afc14c5b6b9d023c.
 - Cloudflare TIM v42 staged ID 20e982bf-bca6-4aa0-a80a-0a80c9e34020. Read-after-write confirms fetch handler, WinnerState SQLite export, source channel -1005644412161, same TIM_STATE KV and WINNER_STATE DO namespaces, and inherited secret binding names.
 - Production TIM remains v31 99% / v36 1%; v42 staged only. No webhook invocation, Telegram send, live DO mutation, or traffic change.
+
+
+## Consolidated audit batch — TIM v43/v44 + Channel v51 — 2026-12-06 17:47 UTC
+
+### TIM v43 — command response reliability
+- `/start`, `Тест Тима`, `Проверка прав Тима`, admin-denial and admin-diagnostic replies now inspect Telegram send results. Explicit Telegram 429 returns retryable webhook 503 with Telegram retry_after (or 5 seconds if absent); other API rejections are acknowledged without falsely reporting that a reply was sent. Permission-check API failures now produce a clear diagnostic reply instead of being silently swallowed.
+- Candidate source workers/wordlake-tim-v43-candidate.js, commit a26a8086cc9d4c99f3df4cc0899b8dbaccb1361c, blob 21b58991cb9dd1c3f535c736076a2d5643845ed2. Staged as Cloudflare TIM v43 `06e623f7-e0b7-49a4-9e21-ca37990f7bd7`.
+
+### TIM v44 — challenge expiry by schedule slot
+- Audit found slot 19:00 posts never reveal the previous slot's answer (Channel `makePost` deliberately passes `null` for slot 3). TIM previously only closed an old challenge when its answer appeared in a new post's prefix, so 19:00 exact-answer challenges could remain active indefinitely. This also risks stale answer collisions.
+- TIM now loads the annual Channel manifest alongside the three answer indexes and attaches slot + sequence_index metadata to bank records. When a new scheduled post arrives, all older active occurrences for that same slot are closed; other two daily slots remain active. This makes 19:00 expire on the next 19:00 post without changing public copy or revealing the evening answer.
+- Static audit across 1095 manifest records: 365 per slot; 236 global duplicate normalized exact-answer groups, including 103 cross-slot groups across different sequence days; zero exact-answer collisions between different slots on the same sequence day. The same-slot expiry rule limits active challenges to one per slot, preventing stale historical duplicates from blocking current answers. Counts are based on exact-mode answers after NFKC/lowercase/whitespace/punctuation-edge normalization.
+- Isolated SQLite lifecycle check: arrival of a new 19:00 sequence closed only older 19:00 occurrence; 09:00 and 14:00 remained active (3 active tasks total).
+- Annual schedule metadata is currently fixed to `content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json`; this URL must be advanced when the annual manifest is rolled over.
+- Candidate source workers/wordlake-tim-v44-candidate.js, commit 6fd4cf35328535a743b44e3c5a6ce925280f9950, blob 378ca17e857c6c2405590848bceefbaf0e6b779a. Cloudflare TIM v44 staged `fd8c6018-301c-40bb-89ef-eb566aed82a5`.
+
+### Channel v51 — 429 retry aligned to actual cron ticks
+- Found a corner case in v50: `retry_wait` could remain stored when retry_after fell beyond the remaining Kyiv slot hour, because the scheduler intentionally runs sends only inside the slot's hour. v51 calculates the final five-minute cron tick still inside the same Kyiv date/hour and allows retry only if Telegram's retry_after is reached by that tick. Otherwise a definite 429 is terminal `rejected` immediately; no stale retry_wait and no late next-day send.
+- Isolated SQLite state test: no claim before retry_after; claim succeeds after retry_after and within last valid tick; a retry deadline beyond the final same-hour tick is rejected immediately. Existing additive migration remains unchanged.
+- Candidate source workers/wordlake-channel-v51-candidate.js, commit f3fbe94ce50f2c433053458400edb730fd16060c, blob 20697871793b5aae7459f4883d13226d01c58038. Cloudflare Channel v51 staged `c0e99b1f-bf18-43ff-88fd-e7598ffb1d21`.
+
+### Read-after-write / production guard
+- Cloudflare read-after-write confirms TIM v44 fetch handler + WinnerState SQLite export + original KV/DO namespace IDs + source channel -1005644412161 and inherited secret binding names; Channel v51 fetch/scheduled handlers + ChannelSendState SQLite export + inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings.
+- Production unchanged: TIM v31 99% / v36 1%; Channel v42 100%, cron `*/5 * * * *`. No deployment, live webhook invocation, Telegram message, test send, or live Durable Object mutation.
