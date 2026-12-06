@@ -243,3 +243,9 @@
 - Read-after-write confirms SQLite DO export, both inherited secrets, scheduled handler, production v42 100%, and unchanged */5 cron.
 - HTML parse_mode safety scan across 2,190 localized branches: zero malformed raw HTML/entity findings.
 - Production unchanged; no test send and no traffic rollout.
+
+
+## Channel v45 — retry loop now matches configured cron
+- Fixed follow-up flaw: exact-minute guard prevented released pre-send claims from being retried on */5 cron ticks. v45 permits retries during the scheduled Kyiv hour (09/14/19); SQLite sent/unknown_outcome state still prevents duplicate or ambiguous sends.
+- Staged v45 b529643b-dccb-43c6-a93f-37bfc0621498; source commit a73aae54427bbbd32b1b5cb2cc5bdb6d905e8832.
+- Production remains v42 100%, cron unchanged */5; no production send or deployment.
