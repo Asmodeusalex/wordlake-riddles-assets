@@ -160,3 +160,10 @@
 - Read-after-write verification confirms the staged version retains all five production binding records, including unchanged TIM KV and WinnerState SQLite DO namespace IDs; secret values were never read.
 - Corrected `WinnerState.status()` source is now present in the latest staged TIM version. Production remains v31 at 100%; v34 is staged only. No live switch was made.
 - Remaining work: finish source review of webhook completion/error paths and exact admin command for retrieving numeric source channel ID; then assess QA/runtime validation. Strict source allowlist is not active until the numeric ID is configured. Production rollout remains gated and must not be performed without explicit approval.
+
+
+## TIM webhook and source-ID route audit — 2026-12-06
+- Reviewed the full webhook route: acquired update IDs are completed through the finish wrapper on ordinary exits; 5xx paths are retryable. Duplicate updates bypass completion by design while already done/leased. Forward processing errors and failed trophy reactions return 500 for retry.
+- Confirmed exact administrator command: `ID канала источника Тима`. The candidate verifies the sender's admin role in the discussion group, then uses Telegram `getChat` for `@wordlake` and replies with its numeric chat ID. It is read-only. It has not been invoked in production.
+- Important: current source guard only rejects a mismatched source when `TIM_SOURCE_CHANNEL_ID` exists. If unset, it does not enforce a strict channel allowlist. Numeric source ID must be retrieved and configured before declaring source validation complete.
+- No production change or Telegram API action was made during this audit.
