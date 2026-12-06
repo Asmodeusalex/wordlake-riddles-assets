@@ -237,3 +237,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - TIM v44 and Channel v52 candidates were uploaded to separate Cloudflare Preview resources, each created with `ignore_base_config:true`. The only configured exports are isolated SQLite DO classes (`WinnerState`, `ChannelSendState`); deployment readback contains no production `env`, bindings, or migrations.
 - Preview URLs: TIM `https://runtime-validation-2026-12-06-wordlake-tim.varta-fligel.workers.dev`; Channel `https://runtime-validation-2026-12-06-wordlake-channel.varta-fligel.workers.dev`. Deployment-pinned URLs are recorded in `CONTINUATION_CHECKPOINT_2026-12-06.md`.
 - API read-after-write confirms deployment records. HTTP invocation could not be completed from the current tool sandbox, so this is deployment verification, not runtime endpoint verification. No Telegram send/webhook/admin test-send and no production rollout.
+
+
+## Runtime QA update — 2026-12-06 18:00Z
+- TIM v44 Preview `/health`: HTTP 200; expected absent bot token, KV and DO bindings because this Preview intentionally has no production bindings.
+- Channel v52 Preview `/health`: HTTP 200; manifest cycle and record counts correct. `/preview` exposed mismatch between numeric code slot and manifest time-string slot. v53 fixes mapping `1 -> 09:00`, `2 -> 14:00`, `3 -> 19:00`; invalid slot now throws explicit validation error.
+- v53 source commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`; isolated Preview deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`. Preview `/health` 200. Full `/preview` retest pending due Browser Rendering rate limit. No Telegram send/webhook/admin test-send or production rollout.
