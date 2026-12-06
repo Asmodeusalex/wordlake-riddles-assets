@@ -359,3 +359,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Created Cloudflare TIM version 36, staged only: `a5fe807a-c623-47d0-960e-136686c078e1`. Read-after-write confirms `TIM_SOURCE_CHANNEL_ID=-1005644412161` as plain_text binding.
 - Verified inherited bindings: TIM_BOT_TOKEN, TIM_SETUP_KEY, TIM_WEBHOOK_SECRET, same TIM_STATE KV namespace `9fc7f9522ade447eb0febe2b1c37b5e9`, same WINNER_STATE DO namespace `46d0666c24a3483388f1215a0a56cfcc`, SQLite export `WinnerState`.
 - Verified production remains TIM v31 (`c7dcfc25-3704-480e-81a8-4562127abdc6`) at 100%. No production deployment, webhook update, secret, KV data, or DO data was changed. v36 has no preview URL; live runtime validation and controlled rollout remain outstanding.
+
+
+## TIM Durable Object storage compatibility review — 2026-12-06
+- Compared TIM v36 `WinnerState` constructor against existing production v31 class schema. Candidate uses additive `CREATE TABLE IF NOT EXISTS` for legacy tables plus `challenge_occurrences`, `occurrence_winners`, and `telegram_updates`.
+- No `DROP TABLE`, `ALTER TABLE`, destructive reset, or namespace replacement found in the constructor. Existing legacy `active_challenge` and `winners` tables are retained and read by the lazy legacy bridge; this supports preserving old active challenges/winners when the new version runs against the same DO namespace.
+- Same production DO namespace ID was verified in v36 metadata. This is static source/schema compatibility review only; no live DO migration or data query was performed.
+- Remaining release gates: isolated runtime verification, verify channel ID via a real Telegram forward's `forward_origin.chat.id` if available, then explicit user authorization before any production traffic shift.
