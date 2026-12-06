@@ -64,3 +64,15 @@ Read-after-write confirms fetch+scheduled handlers, ChannelSendState SQLite expo
 
 ### Additional Telegram HTML safety preflight
 All 2,190 localized body/answer branches were scanned for raw ampersands, angle brackets, malformed ampersand entities, and unsupported raw HTML tags because the Worker sends with parse_mode=HTML. No raw markup characters or invalid entities/tags were found in the current indexed content (zero findings). This is a content snapshot check; future bank edits must repeat it.
+
+
+## Channel v45 retry-window correction — 2026-12-06 17:16Z
+
+A follow-up review caught an interaction between the v44 pre-send release behavior and the live five-minute cron: v43/v44 returned unless minute===0, so a released slot would not actually be retried on the next five-minute tick.
+
+v45 removes the exact-minute-only guard while retaining the scheduled Kyiv hour gate (09, 14, 19). Because the existing cron is */5, the same date/slot can now be retried on each five-minute tick during its scheduled hour if and only if the prior attempt failed before Telegram send and released its claim. Once a send is attempted, unknown_outcome still blocks retries; sent slots remain claimed and cannot duplicate.
+
+- GitHub source commit: a73aae54427bbbd32b1b5cb2cc5bdb6d905e8832.
+- Cloudflare staged v45: b529643b-dccb-43c6-a93f-37bfc0621498.
+- Read-after-write confirms scheduled handler, SQLite ChannelSendState export, both inherited channel secrets, and unchanged live cron */5.
+- Production channel deployment remains v42 at 100%; v45 is staged only. No live send or schedule change.
