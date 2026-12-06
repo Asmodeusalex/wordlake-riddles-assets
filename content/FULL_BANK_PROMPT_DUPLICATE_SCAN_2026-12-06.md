@@ -68,3 +68,19 @@ For every proposed replacement:
 
 ## Result
 One exact bilingual prompt duplicate and multiple high-confidence semantic duplicate clusters were found. The previous cleanup ledger understated the tablet puzzle cluster: R044 must be included alongside R179 and R540. No content was changed by this scan.
+
+## Additional clusters confirmed in follow-up source review
+
+| IDs | Shared concept | Assessment |
+|---|---|---|
+| R246 / R458 / R526 / R109 / R597 | Three containers labelled fruit types and all labels wrong; draw one fruit to identify contents | Same classic deduction puzzle. Container names/wording vary (basket/box, mixture label) but underlying one-draw inference is the same. |
+| R257 / R002 / R224 / R574 | Candles are extinguished; ask how many remain after the others burn out | Same candle-count trick; R257 uses ten candles, the others use five/six. |
+| R004 / R504 | Electric train and wind direction; asks where smoke goes | Same no-smoke trick. |
+| R176 / R256 / R528 | Short person cannot reach 12th-floor lift button; uses umbrella in rain | Same elevator/umbrella puzzle, with small floor-number wording variation. |
+| R119 / R503 | Person walks in rain without wet hair | Same bald-person trick. |
+| R060 / R810 | 17 sheep; all except nine run away / die | Same wording trick and answer. |
+| R187 / R424 | Two colors; minimum blind draws to guarantee a same-color pair | Same pigeonhole principle and answer (three); objects differ (pencils/socks). |
+| R120 / R225 | Divide apples among people while one apple remains in the basket | Same basket-with-last-apple trick; quantities differ. |
+| R361 / R573 | You take two apples; ask how many you have | Same took-two trick, with slightly different setup. |
+
+The earlier tablet cluster remains R044/R179/R540. The complete current set therefore includes more than the five pairs in the initial post-cleanup report. These additions are evidence-based candidate clusters; do not delete or replace records without checking the exact slot and bilingual content. The exact duplicate R539/R1065 remains the only exact normalized bilingual prompt duplicate found.
