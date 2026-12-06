@@ -227,3 +227,8 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Важное: текущий Worker не имеет KV/DO binding. Кандидат fail-closed пропускает cron без CHANNEL_STATE; не развертывать до создания атомарного Durable Object claim для date+slot и подключения binding. Production v42 не изменён.
 - Кандидат TIM v32 с закрытым /diagnostics сохранён в `workers/wordlake-tim-v32-candidate.js` (commit f8e724a...). Production v31 не изменён.
 - Отчёт `content/WORDLAKE_LIVE_OPERATIONAL_FIX_PRIORITY_2026-12-06.md` обновлён с обеими кандидатными реализациями и точными блокерами.
+
+## Channel candidate — atomic schedule idempotency update
+- `workers/wordlake-channel-v43-candidate.js` now exports `ChannelSendState` Durable Object. Scheduled posts atomically claim `YYYY-MM-DD/slot` in SQLite before Telegram send; sent/unknown_outcome slots cannot be auto-sent again.
+- Missing `CHANNEL_SEND_STATE` binding causes cron to fail closed. An ambiguous send outcome is marked unknown_outcome and is not blindly retried.
+- Deployment requires a new DO namespace + `CHANNEL_SEND_STATE` binding + SQLite class migration. Production v42 remains unchanged.
