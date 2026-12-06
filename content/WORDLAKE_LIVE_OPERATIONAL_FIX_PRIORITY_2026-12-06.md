@@ -199,3 +199,9 @@
 - v31 99% / v36 1% remains active. No routes attached to script.
 - Observability config absent from current Worker settings; telemetry has no events in the inspected period. KV `diag/last_webhook` last updated at 12:55:25Z, before canary at 16:36:57Z. Therefore v36 has not been evidenced as having processed a Telegram update.
 - Keep v36 at 1% until a post-deployment update is observed or a safe observability configuration is applied. Zero issue count alone is not a pass.
+
+
+## TIM observability and canary gate — 2026-12-06
+- Safe non-versioning script-settings endpoint identified and used; Worker persisted logs + invocation logs enabled at 100% sampling. Traces and Logpush remain disabled. GET confirms settings.
+- Post-enable 2-hour event query for wordlake-tim returned no events; no live Telegram update has yet been evidenced. Deployment read-after-write still v31 99% / v36 1%.
+- Keep v36 at 1%. Next proof must be a naturally occurring request/webhook visible in persisted logs or an independently verified post-canary diagnostic timestamp. No synthetic Telegram update or production bot action was sent.
