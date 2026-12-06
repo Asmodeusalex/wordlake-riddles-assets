@@ -108,14 +108,18 @@ export default {
   const state=ctx.exports.ChannelSendState.getByName("wordlake-channel-scheduler");
   const claim=await state.claim(slotKey);
   if(!claim.claimed){console.log("WORDLAKE_CHANNEL_SLOT_NOT_CLAIMED",date,slot,claim.status);return;}
+  let sendAttempted=false;
   try{
    const item=await makePost(date,slot,lang);
+   sendAttempted=true;
    const sent=await send(env,item.message,item.image);
    await state.markSent(slotKey,item.record.entry.id,sent.message_id);
    console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
   }catch(error){
-   await state.markUnknown(slotKey,String(error&&error.message||error));
-   console.error("WORDLAKE_CHANNEL_SEND_UNKNOWN",date,slot,String(error&&error.message||error));
+   const detail=String(error&&error.message||error);
+   if(sendAttempted)await state.markUnknown(slotKey,detail);
+   else await state.release(slotKey,detail);
+   console.error(sendAttempted?"WORDLAKE_CHANNEL_SEND_UNKNOWN":"WORDLAKE_CHANNEL_PRE_SEND_FAILED",date,slot,detail);
    throw error;
   }
  }
@@ -148,6 +152,10 @@ export class ChannelSendState extends DurableObject {
   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='sent',record_id=?,message_id=?,detail=NULL WHERE slot_key=? AND status='sending'",String(recordId),String(messageId),String(slotKey));
   const row=this.ctx.storage.sql.exec("SELECT status,record_id,message_id FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0];
   return row||{status:"missing"};
+ }
+ async release(slotKey,detail){
+  this.ctx.storage.sql.exec("DELETE FROM scheduled_slots WHERE slot_key=? AND status='sending'",String(slotKey));
+  return {ok:true,status:"released",detail:String(detail||"").slice(0,1000)};
  }
  async markUnknown(slotKey,detail){
   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='unknown_outcome',detail=? WHERE slot_key=? AND status='sending'",String(detail).slice(0,1000),String(slotKey));
