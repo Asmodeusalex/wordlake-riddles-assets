@@ -205,3 +205,9 @@
 - Safe non-versioning script-settings endpoint identified and used; Worker persisted logs + invocation logs enabled at 100% sampling. Traces and Logpush remain disabled. GET confirms settings.
 - Post-enable 2-hour event query for wordlake-tim returned no events; no live Telegram update has yet been evidenced. Deployment read-after-write still v31 99% / v36 1%.
 - Keep v36 at 1%. Next proof must be a naturally occurring request/webhook visible in persisted logs or an independently verified post-canary diagnostic timestamp. No synthetic Telegram update or production bot action was sent.
+
+
+## Channel v43 Cron Trigger review — 2026-12-06
+- Live script schedule is `*/5 * * * *`. Staged v43 converts scheduled UTC time to Europe/Kyiv and gates to minute 00 at 09:00, 14:00, 19:00 Kyiv, so it is compatible with the existing five-minute trigger and local DST.
+- Slot claim is persisted in SQLite DO before send; existing claims prevent duplicate sends; expired in-flight claims become `unknown_outcome` and are never automatically resent. This avoids blind duplicate publication but requires manual reconciliation for ambiguous Telegram outcomes.
+- v43 remains staged, v42 remains production 100%. No production schedule, code, DO data, or channel posts changed. Runtime validation still needed.
