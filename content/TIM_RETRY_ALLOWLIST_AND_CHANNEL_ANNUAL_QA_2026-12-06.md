@@ -198,3 +198,24 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - Isolated SQLite check: first transition succeeds, second transition is rejected as no pending row. This is not live Cloudflare webhook verification.
 - GitHub candidate workers/wordlake-tim-v42-candidate.js, commit ccf743f1c5f0cd470d80eb6d056706a51ad11e62, blob e3be42457d94c918af397747afc14c5b6b9d023c. Cloudflare v42 staged 20e982bf-bca6-4aa0-a80a-0a80c9e34020.
 - Read-after-write confirms fetch handler, WinnerState SQLite export, source ID -1005644412161, unchanged TIM_STATE and WINNER_STATE namespace IDs and inherited secret binding names. Production remains v31 99% / v36 1%. No rollout, webhook call, Telegram send, or live DO write.
+
+
+## Consolidated TIM v43/v44 and Channel v51 — 2026-12-06 17:47Z
+
+### TIM v43 command paths
+- `/start`, `Тест Тима`, `Проверка прав Тима`, admin-denial and admin-diagnostic messages now check Telegram send results. Explicit 429 returns webhook 503 with retry_after; no retry for permanent rejection. Permission lookup failure no longer disappears in an empty catch; it returns a clear error report. Candidate commit a26a8086cc9d4c99f3df4cc0899b8dbaccb1361c, blob 21b58991cb9dd1c3f535c736076a2d5643845ed2; Cloudflare v43 `06e623f7-e0b7-49a4-9e21-ca37990f7bd7`.
+
+### TIM v44 occurrence lifecycle
+- Manifest includes 365 sequence entries per slot. The previous slot-3 behavior had no answer reveal; relying only on answer text appearing in the next post meant 19:00 occurrences could stay active indefinitely. TIM now loads the annual manifest alongside the answer indexes and attaches `slot` + `sequence_index` to each record.
+- On activation of a new record, TIM closes all older active occurrences from the same slot. It does not close 09:00/14:00 when 19:00 arrives. This gives all three slots a next-day expiry and prevents stale answers from colliding with current tasks while preserving the deliberate no-reveal behavior for 19:00.
+- Static scan of 1095 manifest records: 365 per slot; 236 duplicate exact-answer groups globally, 103 cross-slot groups across different sequence days, zero cross-slot duplicate exact answers at the same sequence index. Normalization used NFKC, lowercase, collapsed whitespace and edge punctuation trimming. Isolated SQLite check verified only same-slot older rows close and the other two slot rows remain active.
+- Annual manifest path is cycle-specific and must be updated on the next annual rollover.
+- Candidate commit 6fd4cf35328535a743b44e3c5a6ce925280f9950, blob 378ca17e857c6c2405590848bceefbaf0e6b779a; Cloudflare v44 `fd8c6018-301c-40bb-89ef-eb566aed82a5`.
+
+### Channel v51 retry boundary
+- v50 could leave retry_wait if retry_after occurred after the final five-minute tick inside the same Kyiv slot hour. v51 computes the last scheduled cron tick that still belongs to the original Kyiv date/hour. A retry is allowed only when retry_after is no later than that tick; otherwise status becomes terminal rejected immediately.
+- Isolated SQLite check: pre-deadline no claim; after retry_after and within the final tick one claim succeeds; a retry_after beyond the slot window is rejected immediately. No late next-day send.
+- Candidate commit f3fbe94ce50f2c433053458400edb730fd16060c, blob 20697871793b5aae7459f4883d13226d01c58038; Cloudflare v51 `c0e99b1f-bf18-43ff-88fd-e7598ffb1d21`.
+
+### Cloudflare verification and guardrails
+- Read-after-write confirms TIM v44 bindings and WinnerState SQLite export; Channel v51 bindings, fetch/scheduled handlers, ChannelSendState SQLite export. Production stays TIM v31 99% / v36 1%; Channel v42 100%, cron `*/5 * * * *`. No live webhook, live send, DO data mutation, or deployment.
