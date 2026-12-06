@@ -71,6 +71,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Текущая работа ограничена двумя компонентами: WORDLAKE Channel и WORDLAKE TIM.
 - WORDLAKE Mini App и игровой Worker полностью исключены. Не читать, не проверять, не менять их код, интерфейс, настройки, Pages deployment или публикации.
 - Для RU и UA действует единый общий комплект изображений; никаких отдельных украинских картинок/копий/папок/графических пакетов.
-- Ошибочное число 23 для BANK в первом проходе отозвано. Активная версия wordlake-channel 42 подтверждена Cloudflare API; согласно runbook, в ней 44 встроенные записи.
+- Поправка после прямого чтения активного deployed source: версия wordlake-channel 42 содержит 23 записи BANK (23 RU + 23 UA), а не 44; Worker не загружает 33 seed-pack и три answer-index. Число 44 в предыдущем checkpoint было ошибочным и отозвано. Подробности: `content/WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md`.
 - Актуальный аудит двух Workers: content/WORDLAKE_CHANNEL_TIM_CURRENT_AUDIT_2026-12-06.md.
 - Журнал области/изображений и подтверждения deployment: LOG-0009 в content/CHANNEL_PROJECT_CONTROL_LOG.md.
+
+
+## Поправка live source audit — 2026-12-06
+- Прямой Cloudflare API аудит активных версий подтвердил: `wordlake-channel` v42 — 100% трафика, 23 записи BANK, только локальный массив; загрузки 1095 записей нет.
+- `wordlake-tim` v31 — 100% трафика; найдены незакрытые риски: публичный `/diagnostics`, отсутствие allow-list исходного канала, отсутствие update_id deduplication, повторный побочный эффект реакции и постоянный ключ winner по ID загадки.
+- Исправления production не выполнялись. Отчёт: `content/WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md`.
