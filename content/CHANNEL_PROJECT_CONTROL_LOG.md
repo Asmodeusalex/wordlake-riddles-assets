@@ -250,3 +250,13 @@
 - **Runtime:** ни один Worker, webhook, cron, Telegram API, secret, KV, Durable Object или production deployment не изменялся.
 - **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
 - **Следующий шаг:** получить успешное выполнение Node builder; затем подготовить отдельные тестируемые патчи Channel и TIM, не переключая production traffic.
+
+### LOG-0014 — Полная повторная сверка всех 1 095 записей после ремонта
+- **Дата:** 2026-12-06
+- **Проверка:** все 33 seed-pack повторно загружены из GitHub пятью пакетами и сопоставлены с годовым manifest и соответствующими answer-index.
+- **Итог:** 1 095/1 095 уникальных seed ID; 1 095/1 095 полное совпадение manifest по group/type/difficulty/source_pack/category/image_file; 1 095/1 095 answer-index записей найдены и совпадают по group/type и RU/UA body/answer; RU/UA title/body/answer/explanation заполнены для всех 1 095.
+- **Ошибки:** 0 metadata/image mapping mismatches; 0 answer-index mismatches; 0 missing index rows; 0 пустых обязательных полей.
+- **Изображения:** все семь общих файлов существуют в репозитории; mapping group→image совпадает с manifest. UA-отдельные копии не создавались.
+- **Граница проверки:** это успешная полная read-back сверка GitHub-данных, но не успешный запуск Node builder. GitHub Actions run 47650124146 не получил runner и завершился до шагов.
+- **Отчёт:** `content/WORDLAKE_NEXT_BLOCK_VALIDATION_2026-12-06.md`.
+- **Runtime:** изменений нет; Channel и TIM production Workers не обновлялись.
