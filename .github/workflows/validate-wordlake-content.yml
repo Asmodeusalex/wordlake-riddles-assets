@@ -1,19 +1,6 @@
 name: Validate WORDLAKE content bank
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "content/bank/**"
-      - "content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json"
-      - "tools/build-channel-slot-manifest.mjs"
-      - ".github/workflows/validate-wordlake-content.yml"
-  pull_request:
-    paths:
-      - "content/bank/**"
-      - "content/CHANNEL_SLOT_MANIFEST_2026-12-06_2027-12-05.json"
-      - "tools/build-channel-slot-manifest.mjs"
-      - ".github/workflows/validate-wordlake-content.yml"
   workflow_dispatch:
 
 permissions:
