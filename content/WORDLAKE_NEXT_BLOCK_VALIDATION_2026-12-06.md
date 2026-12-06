@@ -57,3 +57,10 @@ This is a successful full-bank GitHub read-back consistency check. It does not r
 - The workflow was pinned from `ubuntu-latest` to `ubuntu-24.04` and retriggered (run 47650525002).
 - The second run also failed before any step, with runner_id=0, runner_name empty and steps=[]. This confirms the current limitation is runner provisioning/access, not the ubuntu-latest alias.
 - To avoid generating a red failed run on every future content commit, the workflow is now manual-dispatch only. The non-destructive Node `--check` remains ready for a run when a hosted runner is available.
+
+## Annual manifest sequence integrity
+- Manifest rows: 1,095; unique IDs: 1,095.
+- 09:00: 365 rows, 365 unique sequence indexes, continuous range 1–365.
+- 14:00: 365 rows, 365 unique sequence indexes, continuous range 1–365.
+- 19:00: 365 rows, 365 unique sequence indexes, continuous range 1–365.
+- Cycle: 2026-12-06 through 2027-12-05, timezone Europe/Kyiv, allocation_version `approved-slot-quotas-v1`.
