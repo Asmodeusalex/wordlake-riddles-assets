@@ -219,3 +219,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 
 ### Cloudflare verification and guardrails
 - Read-after-write confirms TIM v44 bindings and WinnerState SQLite export; Channel v51 bindings, fetch/scheduled handlers, ChannelSendState SQLite export. Production stays TIM v31 99% / v36 1%; Channel v42 100%, cron `*/5 * * * *`. No live webhook, live send, DO data mutation, or deployment.
+
+
+## Channel v52 — 4xx versus ambiguous 5xx — 2026-12-06 17:48Z
+- v51 retry policy retained. v52 now classifies explicit Telegram 4xx (including 429) as definite rejection; 429 may enter retry_wait only if retry_after fits a later five-minute tick inside the original Kyiv slot hour. Other 4xx remain rejected.
+- HTTP/API 5xx and unknown response codes are ambiguous, persisted as unknown_outcome, and not retried automatically because the remote send may have succeeded.
+- Candidate commit 28143cedf3d833fb73cf7eaf1d11691c23a7c834, blob 31e9cd55bc9f554565d1d80424a68b144351b8ec; Cloudflare v52 staged d98830e7-73e9-4a55-965b-cdcead0e674a. Production Channel v42 100%, no deployment.
