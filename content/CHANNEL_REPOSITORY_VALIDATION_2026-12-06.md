@@ -28,19 +28,21 @@ The three answer-index files contain 346, 385 and 364 rows respectively.
 
 | Language | exact | review_required | Total |
 |---|---:|---:|---:|
-| RU | 923 | 172 | 1,095 |
-| UK | 918 | 177 | 1,095 |
+| RU | 929 | 166 | 1,095 |
+| UK | 924 | 171 | 1,095 |
 
-The earlier `CHANNEL_TRANSFERRED_REVIEW_REQUIRED_FOLLOWUP_AUDIT_2026-12-06.md` reports 926/169 RU and 924/171 UK. Those counts are stale. The current committed index counts are RU 922/173 and UA 917/178; see `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md` for the latest corrections and verification.
+**Correction:** the counts above were recalculated directly from the three current committed answer-index files during the continuation batch documented in `CHANNEL_CONTINUATION_BATCH_2026-12-06.md`. They supersede all older totals in this report and earlier QA notes.
 
 ## Transferred queue review
 
 The current manifest identifies 160 transferred records (105 in slot 14:00 from groups 1–3, and 55 in slot 19:00 from group 5). Current index flags for this queue:
 
-- RU `review_required`: 41
-- UK `review_required`: 43
-- At least one language flagged: 45
-- Both languages `exact`: 115
+- RU `review_required`: 40
+- UK `review_required`: 42
+- At least one language flagged: 44
+- Both languages `exact`: 116
+
+These values were recalculated by joining the current manifest's 160 transferred IDs to the three current answer-index files. They supersede the previous figures in this report.
 
 The prior manual-review documents cover 26 flagged records and a follow-up set of 19 records. `review_required` is a matching-policy flag, not proof of a wrong answer. Keep flagged records out of automatic approval until their accepted-answer policy is explicitly settled.
 
@@ -66,3 +68,11 @@ This validation only read repository files. It did not modify seed packs, indexe
 ## Subsequent editorial first-pass update — 2026-12-06
 
 After this structural validation, seven records (R1007, R1010, R1011, R1012, R1094, R610, R810) were corrected in seed packs 019/025/030/033 and synchronized to answer-index 002/003. Changed-record parity was rechecked for all seven modified IDs with zero mismatches. The current matching-mode totals above include these corrections. See `CHANNEL_EDITORIAL_AUDIT_FULL_BANK_FIRST_PASS_2026-12-06.md`.
+
+
+## Continuation batch correction — 2026-12-06
+
+- The committed annual manifest was directly parsed: 1,095 unique IDs, 365 per slot, 105 transferred from groups 1–3 to 14:00, 55 from group 5 to 19:00, sequence 1–365 in each slot, and zero image-category mapping mismatches.
+- All seven image asset filenames are present in the repository root with non-zero file sizes. Binary decode and visual inspection remain pending.
+- The read-only Worker audit already exists in `CHANNEL_WORKER_CODE_AUDIT_2026-12-05.md`; it reports the legacy embedded 44-record bank and migration blockers. No Worker action was taken.
+- Full details: `CHANNEL_CONTINUATION_BATCH_2026-12-06.md`.
