@@ -622,3 +622,13 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Fixed by mapping numeric slot to canonical time string and rejecting invalid slot values. Created `workers/wordlake-channel-v53-candidate.js`, commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`.
 - Staged v53 into the existing isolated Channel Preview as deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`; deployment-pinned URL `https://2f554638-wordlake-channel.varta-fligel.workers.dev`. API read-after-write confirms deployment #2.
 - v53 `/health` returned HTTP 200 with same correct cycle and counts. v53 `/preview` retest was rate-limited by Browser Rendering before origin response; pending retry after Cloudflare's 10-second Retry-After. No Telegram send, webhook, admin test-send, production rollout, or production data access.
+
+
+## Channel v54 content formatting fix and runtime QA — 2026-12-06 18:03 UTC
+- Full static audit of all 1095 answer-index records: 1095/1095 Russian bodies and 1095/1095 Ukrainian bodies already contain their own CTA (`Напиши свой ответ в «Чат канала».` / `Напиши свою відповідь у «Чат каналу».`). `formatRecord()` appended a second CTA to every generated post.
+- Removed the redundant appended prompt from `formatRecord()` while retaining the body-provided CTA and answer-reveal text. Created `workers/wordlake-channel-v54-candidate.js`, commit `fe7e23be5de5286516e2e57a49fe1b504737ab47`.
+- Staged v54 in the isolated Channel Preview as deployment #3 `1e6ecb37-4863-4ab3-807f-13bed5773761`, URL `https://1e6ecb37-wordlake-channel.varta-fligel.workers.dev`; read-after-write confirms deployment #3.
+- v54 `/preview?date=2026-12-06` returned HTTP 200 and generated all three slots in RU+UK. Sample output confirms CTA appears once per body; reveal hint appears only where expected.
+- v54 `/preview?date=2026-12-07` returned HTTP 200 and generated all three slots. Confirmed 09:00 and 14:00 include previous-day answers; 19:00 does not include an answer reveal (expected slot-3 lifecycle).
+- Browser Rendering hit a 10-second rate limit when attempting extra boundary-day requests; no further retries sent during the cooldown. Date 2027-12-05 boundary check remains pending.
+- No Telegram send, webhook, admin test-send, production rollout, production binding access, or live data mutation. Production schedule remains unchanged.
