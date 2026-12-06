@@ -67,3 +67,12 @@
 - Только чтение исходников, списка Workers, deployment history и GitHub документов.
 - Production Workers, Telegram webhook, cron, secrets, KV и Durable Objects не изменялись.
 - Изображения и контентные JSON не изменялись.
+
+
+## Контрольная поправка по области работ — 2026-12-06
+- Текущая работа ограничена двумя компонентами: WORDLAKE Channel и WORDLAKE TIM.
+- WORDLAKE Mini App и игровой Worker полностью исключены. Не читать, не проверять, не менять их код, интерфейс, настройки, Pages deployment или публикации.
+- Для RU и UA действует единый общий комплект изображений; никаких отдельных украинских картинок/копий/папок/графических пакетов.
+- Ошибочное число 23 для BANK в первом проходе отозвано. Активная версия wordlake-channel 42 подтверждена Cloudflare API; согласно runbook, в ней 44 встроенные записи.
+- Актуальный аудит двух Workers: content/WORDLAKE_CHANNEL_TIM_CURRENT_AUDIT_2026-12-06.md.
+- Журнал области/изображений и подтверждения deployment: LOG-0009 в content/CHANNEL_PROJECT_CONTROL_LOG.md.
