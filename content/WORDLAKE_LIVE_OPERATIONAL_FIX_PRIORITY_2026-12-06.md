@@ -415,3 +415,14 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - This completes the final isolated TIM storage/runtime stage. Telegram webhook POST and real Telegram API failure/429 behavior were deliberately not invoked: Preview has no Telegram token, webhook secret, or source channel binding, and no real messages were sent. Thus Telegram transport integration is not claimed as runtime-verified; code paths were reviewed and remain isolated from production.
 - Production safety rechecked: TIM v31 99% / v36 1%; Channel v42 100%; Channel cron `*/5 * * * *`. No production rollout, traffic split change, live webhook setup, test-send, or Telegram side effect. Channel v54 preview QA remains passed as recorded above.
 - Audit closure: no additional planned stage remains. Only real Telegram credential-backed integration is outside the safe isolated test boundary; it is not a prerequisite to declare the code/data QA complete, but must be described as not live-tested.
+
+
+## Production rollout completed — 2026-12-06 18:20 UTC
+
+User explicitly authorized production promotion. Cloudflare traffic was switched to the audited versions:
+- `wordlake-tim`: deployment `ee3231be-aa8c-4d6e-b11b-1070400e28ad`; version `fd8c6018-301c-40bb-89ef-eb566aed82a5` (version 44; audited TIM v46 candidate); traffic 100%.
+- `wordlake-channel`: deployment `c35b1288-54dd-44fe-8f40-e9fd95a3cfb6`; version `d98830e7-73e9-4a55-965b-cdcead0e674a` (version 52; audited Channel v54 candidate); traffic 100%.
+
+Post-deployment production health checks returned HTTP 200. TIM reports bot configured, Cloudflare KV state available, Durable Object SQLite winner storage available. Channel reports bot token configured, annual manifest cycle 2026-12-06..2027-12-05, 1,095 records (365 per each of 09:00, 14:00, 19:00), and send-state storage available. Channel cron remains `*/5 * * * *`. Production secret bindings and TIM production KV/DO bindings were retained; no test message, webhook setup, or forced send was executed.
+
+The production rollout is complete. Live Telegram delivery itself was not forced as a test; normal scheduled/webhook traffic will exercise the deployed paths.
