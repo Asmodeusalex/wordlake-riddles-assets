@@ -58,3 +58,14 @@ The production Channel Worker remains on legacy version 42 with 44 embedded reco
 
 ## Safety and change boundary
 This audit changed no answer-index rows, seed packs, Worker code, secrets, KV, Durable Object data, webhook, cron, or production deployment. It only records the current incompatibility and the required resolution policy.
+
+## Current queue coverage correction — 2026-12-06
+
+The earlier statement that the 183 flagged rows consist of 138 non-transferred IDs plus 45 transferred IDs is not a valid disjoint partition. A row-level reconciliation against the current index found 35 overlaps between the seven batch reports and transferred review reports; R784 in the transferred follow-up is no longer flagged; and 36 current flagged IDs were missing from all prior disposition reports.
+
+The current authoritative disposition ledger is `TIM_ANSWER_MATCHER_COMPLETE_DISPOSITION_LEDGER_2026-12-06.md`. It classifies all 183 current flagged IDs exactly once: 138 from the seven historical batches, 9 current transferred-only records, and 36 newly source-audited records. The historical transferred docs include overlap and should not be added arithmetically to the 138.
+
+## Exact matcher preflight correction
+- Live `wlNorm()` behavior was reproduced from deployed TIM v31 and documented in `TIM_MATCHER_NORMALIZER_CONFORMANCE_FIXTURES_2026-12-06.md`.
+- 36 newly audited records received 72 concise RU/UK candidate-answer fixtures. Only 14/72 match the current stored answer after the production normalizer; 58/72 do not. Many current `answer` values are reveal sentences rather than concise user submissions.
+- Therefore the next implementation must separate display/reveal `answer` from accepted user input and keep each language's accepted list independently curated. Do not change flags to `exact` until these fixtures pass in a test matcher.
