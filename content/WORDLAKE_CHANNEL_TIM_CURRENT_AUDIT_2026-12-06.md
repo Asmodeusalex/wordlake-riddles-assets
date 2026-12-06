@@ -10,15 +10,14 @@
 ### wordlake-channel
 - Активная версия 42: 9e72f956-05a6-4b25-bb7b-8abc5a097c67; deployment 4bde58ae-4db0-49e6-9cc6-fd6fa78a8e58; 100% трафика.
 - Cron: */5 * * * *; bindings: только CHANNEL_ADMIN_SECRET и CHANNEL_BOT_TOKEN (значения не читались).
-- Исходник активной версии содержит legacy BANK на 44 записи; не использует 1095 seed-pack/answer-index.
-- Ранее сообщённое число 23 было ошибкой подсчёта сериализованного API-ответа; не использовать.
+- Прямое чтение активного source версии 42 подтвердило legacy BANK на 23 записи: 8 riddle, 8 quiz, 7 word_fact; не использует 1095 seed-pack/answer-index. Повтор цикла: 8/8/7 дней.
 ### wordlake-tim
 - Активная версия 31: c7dcfc25-3704-480e-81a8-4562127abdc6; deployment eb258088-6913-4b57-a1d7-46664c06d621; 100% трафика.
 - Bindings: TIM_STATE KV, WINNER_STATE Durable Object SQLite, TIM_BOT_TOKEN, TIM_SETUP_KEY, TIM_WEBHOOK_SECRET (значения secrets не читались).
 - Отдельного cron у TIM нет.
 
 ## Подтверждённые проблемы wordlake-channel
-1. Старый массив из 44 записей вместо утверждённого банка из 1095 bilingual records и трёх answer-index.
+1. Старый массив из 23 записей вместо утверждённого банка из 1095 bilingual records и трёх answer-index.
 2. Выбор заданий по type и циклическому индексу; отсутствует использование утверждённого manifest и независимых очередей slot.
 3. В formatWithReveal задано slot===3 ? null : itemFor(...), поэтому поток 19:00 не раскрывает предыдущее задание. Это несовместимо с новым банком, где 19:00 — интерактивные задания с answer/explanation.
 4. В коде отсутствует постоянный cursor/slot ledger и атомарная блокировка. Cron срабатывает каждые 5 минут и рассчитывает на проверку локальной минуты; повторная доставка/повторное выполнение не защищены постоянным ключом date:slot.
@@ -60,3 +59,9 @@
 - Диагностический этап ответа: answer_checked в 2026-12-06T12:02:17.838Z; в момент проверки было 1 активное задание, точного совпадения ответа не найдено.
 - Это подтверждает, что TIM получил групповое сообщение и прошёл путь проверки ответа в указанное время. Это НЕ подтверждает активацию задания из канальной автопересылки, корректность ответа-победителя или доставку реакции 🏆.
 - Чаты, message IDs, update IDs и текст сообщения в отчёт не записывались. Секреты не читались. KV только читался.
+
+## Коррекция после прямого deployed-source аудита — 2026-12-06
+- Предыдущие упоминания 44 записей и «ошибочного 23» неверны; активная версия 42 содержит 23 записи (8/8/7), что проверено подсчётом `ru`, `uk` и `type` в deployed source.
+- Репозиторный parity audit: 1095 seed records, 1095 index rows, 1095 manifest records, 0 несовпадений RU/UA body/answer и group/type, 365 записей на каждый слот. См. `FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md`.
+- Актуальные matcher totals: RU 929 exact / 166 review_required; UA 924 exact / 171 review_required.
+- Актуальные риски TIM: публичный `/diagnostics`, отсутствие source-channel allow-list и update_id idempotency, а также occurrence key вместо постоянного challenge ID. См. `WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md`.
