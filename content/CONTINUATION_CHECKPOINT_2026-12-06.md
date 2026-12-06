@@ -438,3 +438,12 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Additional HTML safety scan over all 2,190 localized body/answer branches: zero raw ampersands/angle brackets, malformed entities, or unsupported HTML tags under parse_mode=HTML.
 - Audit updated: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md commit 6870fbdd026f88b42b06dfa71b39d56519400f97.
 - No channel post sent and no production schedule or traffic changes.
+
+
+## Channel v45 — actual retry window aligned with five-minute cron — 2026-12-06 17:16Z
+- Follow-up logic review caught that v44's released pre-send slot would not actually retry: the scheduled handler still required minute===0, while the configured cron is */5. The next cron ticks at :05, :10, etc. would exit before claiming the released slot.
+- Fixed in v45: retain the Kyiv scheduled-hour filter (09, 14, 19) but remove the exact-minute-only guard. The five-minute cron can now retry a released pre-send slot throughout that hour. Existing SQLite state still blocks duplicate sends: sent/unknown_outcome rows are not claimed again; once Telegram send is entered, any ambiguous error remains unknown_outcome.
+- GitHub source commit: a73aae54427bbbd32b1b5cb2cc5bdb6d905e8832.
+- Cloudflare staged v45 ID: b529643b-dccb-43c6-a93f-37bfc0621498. Read-after-write confirms scheduled handler, SQLite DO export, inherited channel secrets, and unchanged cron */5.
+- Production channel remains v42 100%; v45 not deployed.
+- Audit append commit: c0e9b0e9dad0fd7a54a78ae85c19ddf221862a48.
