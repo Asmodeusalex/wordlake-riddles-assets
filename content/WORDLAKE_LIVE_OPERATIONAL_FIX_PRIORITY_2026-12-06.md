@@ -383,3 +383,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Static audit proves all 1095 RU and all 1095 UK answer-index bodies already include CTA. Removed duplicate CTA appended by formatter. v54 source commit `fe7e23be5de5286516e2e57a49fe1b504737ab47`; isolated Preview deployment #3 `1e6ecb37-4863-4ab3-807f-13bed5773761`.
 - Runtime `/preview?date=2026-12-06`: HTTP 200, all 3 slots and both languages generated; no duplicate CTA. `/preview?date=2026-12-07`: HTTP 200; previous-day reveal is present for 09:00 and 14:00 and absent for 19:00 as designed.
 - Additional boundary-day request hit Cloudflare Browser Rendering's 10-second rate limit and is pending; no retry was made during cooldown. No Telegram send/webhook/test-send and no production rollout.
+
+
+## Final cycle boundary check and production invariance — 2026-12-06 18:04 UTC
+- Channel v54 `/preview?date=2027-12-05` (last day of the configured annual cycle) returned HTTP 200 and generated all three slots in RU/UK. Prior-day reveal appears for slots 09:00 and 14:00; slot 19:00 remains without a reveal, consistent with slot lifecycle rules.
+- Re-read production deployment records after all Preview work: TIM production remains v31 99% / v36 1%; Channel production remains v42 100%. Channel cron remains `*/5 * * * *`; TIM has no cron schedule. No production deployment or traffic split was changed.
+- Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
