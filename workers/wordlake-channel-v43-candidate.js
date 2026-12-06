@@ -60,7 +60,13 @@ async function telegram(env,payload,method="sendMessage"){
  if(!env.CHANNEL_BOT_TOKEN)throw new Error("Channel bot token not configured");
  const res=await fetch("https://api.telegram.org/bot"+env.CHANNEL_BOT_TOKEN+"/"+method,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
  const data=await res.json();
- if(!res.ok||!data.ok)throw new Error(data.description||"Telegram API error");
+ if(!res.ok||!data.ok){
+  const error=new Error(data.description||"Telegram API rejected the request");
+  error.telegramRejected=true;
+  error.telegramErrorCode=Number(data.error_code)||res.status;
+  error.telegramRetryAfter=Number(data.parameters?.retry_after)||0;
+  throw error;
+ }
  return data.result;
 }
 async function send(env,text,photoUrl=null){
@@ -117,9 +123,10 @@ export default {
    console.log("WORDLAKE_CHANNEL_POST_SENT",sent.message_id,date,hour,item.record.entry.id);
   }catch(error){
    const detail=String(error&&error.message||error);
-   if(sendAttempted)await state.markUnknown(slotKey,detail);
+   if(error?.telegramRejected)await state.markRejected(slotKey,detail,error.telegramErrorCode,error.telegramRetryAfter);
+   else if(sendAttempted)await state.markUnknown(slotKey,detail);
    else await state.release(slotKey,detail);
-   console.error(sendAttempted?"WORDLAKE_CHANNEL_SEND_UNKNOWN":"WORDLAKE_CHANNEL_PRE_SEND_FAILED",date,slot,detail);
+   console.error(error?.telegramRejected?"WORDLAKE_CHANNEL_TELEGRAM_REJECTED":sendAttempted?"WORDLAKE_CHANNEL_SEND_UNKNOWN":"WORDLAKE_CHANNEL_PRE_SEND_FAILED",date,slot,detail);
    throw error;
   }
  }
@@ -160,6 +167,11 @@ export class ChannelSendState extends DurableObject {
  async markUnknown(slotKey,detail){
   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='unknown_outcome',detail=? WHERE slot_key=? AND status='sending'",String(detail).slice(0,1000),String(slotKey));
   return {ok:true};
+ }
+ async markRejected(slotKey,detail,errorCode,retryAfter){
+  const audit="telegram_rejected code="+String(errorCode||"unknown")+" retry_after="+String(retryAfter||0)+"; "+String(detail||"");
+  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=? WHERE slot_key=? AND status='sending'",audit.slice(0,1000),String(slotKey));
+  return {ok:true,status:"rejected"};
  }
  async status(slotKey){
   return this.ctx.storage.sql.exec("SELECT slot_key,status,claimed_at,record_id,message_id,detail FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0]||null;
