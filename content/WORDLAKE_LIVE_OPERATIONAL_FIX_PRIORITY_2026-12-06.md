@@ -377,3 +377,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Actual isolated Preview HTTP tests performed through Cloudflare Browser Rendering. TIM v44 `/health` = 200; expected missing production bot/KV/DO bindings in isolated Preview. Channel v52 `/health` = 200 with 1095 records / 365 per slot; no Telegram token attached.
 - Channel v52 `/preview?date=2026-12-06` exposed a real bug: manifest slot is a time string but code compared it to numeric slot index. Fixed in v53 candidate `workers/wordlake-channel-v53-candidate.js` (commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`) by explicit mapping 1/2/3 -> 09:00/14:00/19:00 and validation.
 - v53 deployed to isolated Preview deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`; `/health` returns 200. `/preview` retest awaits retry after Browser Rendering rate limit. No production changes or Telegram side effects.
+
+
+## Channel v54 runtime verification — 2026-12-06 18:03 UTC
+- Static audit proves all 1095 RU and all 1095 UK answer-index bodies already include CTA. Removed duplicate CTA appended by formatter. v54 source commit `fe7e23be5de5286516e2e57a49fe1b504737ab47`; isolated Preview deployment #3 `1e6ecb37-4863-4ab3-807f-13bed5773761`.
+- Runtime `/preview?date=2026-12-06`: HTTP 200, all 3 slots and both languages generated; no duplicate CTA. `/preview?date=2026-12-07`: HTTP 200; previous-day reveal is present for 09:00 and 14:00 and absent for 19:00 as designed.
+- Additional boundary-day request hit Cloudflare Browser Rendering's 10-second rate limit and is pending; no retry was made during cooldown. No Telegram send/webhook/test-send and no production rollout.
