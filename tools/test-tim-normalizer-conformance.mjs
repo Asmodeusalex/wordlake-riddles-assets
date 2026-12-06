@@ -12,10 +12,10 @@ function wlNorm(value) {
   let s = String(value || "")
     .normalize("NFKC")
     .toLocaleLowerCase()
-    .split(/\\s+/)
+    .split(/\s+/)
     .filter(Boolean)
     .join(" ");
-  const edge = ' \\t\\r\\n.,!?;:…«»"\\'“”‘’()[]{}';
+  const edge = ' \t\r\n.,!?;:…«»"\'“”‘’()[]{}';
   while (s.length && edge.includes(s[0])) s = s.slice(1);
   while (s.length && edge.includes(s[s.length - 1])) s = s.slice(0, -1);
   return s;
@@ -27,7 +27,7 @@ function wlContainsPhrase(haystack, needle) {
   while ((start = haystack.indexOf(needle, start)) !== -1) {
     const before = start ? haystack[start - 1] : "";
     const after = haystack[start + needle.length] || "";
-    const isWord = c => !!c && /[\\p{L}\\p{N}]/u.test(c);
+    const isWord = c => !!c && /[\p{L}\p{N}]/u.test(c);
     if (!isWord(before) && !isWord(after)) return true;
     start++;
   }
@@ -40,9 +40,9 @@ const positive = [
   ["«Кот»", "кот"],
   ["18:30.", "18:30"],
   ["  два   слова ", "два слова"],
-  ["e\\u0301", "é"],
+  ["e\u0301", "é"],
   ["((слово)),", "слово"],
-  ["\tПривет\\n", "привет"]
+  ["\tПривет\n", "привет"]
 ];
 const negative = [
   ["ё", "е"],
