@@ -187,3 +187,9 @@
 - v36 reuses the existing production WinnerState namespace and initializes tables with additive `CREATE TABLE IF NOT EXISTS` statements. Legacy `active_challenge` and `winners` tables are retained; new occurrence and update-dedupe tables are added. No DROP/ALTER/reset found in the constructor.
 - This is static compatibility inspection, not a live database migration test. Existing namespace binding ID is preserved in staged metadata.
 - Keep runtime validation and explicit production rollout approval as separate gates.
+
+
+## TIM v36 1% canary — live deployment state
+- Deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e`: v31 99%, v36 1%. Read-after-write verified.
+- Observability issue summary: 0 active issues; 15-minute telemetry filter: no matching events. No actual v36 request was observed, so runtime success remains unproven.
+- Keep canary at 1% pending a real Telegram forward/update validation. Roll back to 100% v31 immediately if regression appears; do not claim full release.
