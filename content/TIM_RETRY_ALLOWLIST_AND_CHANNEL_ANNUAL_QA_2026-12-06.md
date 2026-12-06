@@ -190,3 +190,11 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - Isolated SQLite check: schema migration successful; retry_wait not claimable before retry_after; one claim succeeds after retry_after; expired retry window becomes rejected. Not a live Cloudflare runtime test.
 - GitHub candidate workers/wordlake-channel-v50-candidate.js, commit 035980ecdc50c30feddaaf593b0043470fb253bc, blob ac128d1d4b394e239b044c3de3d8fabbe16d2614. Cloudflare v50 staged 159dae06-8197-48fb-9569-c6f03d3c9e2b.
 - Read-after-write confirms fetch + scheduled handlers, ChannelSendState SQLite export and inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings. Production remains v42 100%; cron */5 * * * *. No deployment, live send, or durable state mutation.
+
+
+## TIM v42 — Telegram error telemetry and reaction state fencing — 2026-12-06 17:40Z
+- Shared telegram() helper logs bounded metadata for Telegram `ok:false`, HTTP non-2xx, and non-JSON responses: method, HTTP status, error code, description truncated to 300 chars. Request payloads, message contents, tokens and secrets are not logged. Non-JSON response returns structured `ok:false` to existing callers.
+- `markReactionDelivered` now uses `UPDATE ... RETURNING`; only the matching occurrence/message in pending state can transition to delivered. Webhook returns retryable 500 if persistence reports no matching transition. Telegram `setMessageReaction` is idempotent; repeat delivery for the same pending winner message remains safe.
+- Isolated SQLite check: first transition succeeds, second transition is rejected as no pending row. This is not live Cloudflare webhook verification.
+- GitHub candidate workers/wordlake-tim-v42-candidate.js, commit ccf743f1c5f0cd470d80eb6d056706a51ad11e62, blob e3be42457d94c918af397747afc14c5b6b9d023c. Cloudflare v42 staged 20e982bf-bca6-4aa0-a80a-0a80c9e34020.
+- Read-after-write confirms fetch handler, WinnerState SQLite export, source ID -1005644412161, unchanged TIM_STATE and WINNER_STATE namespace IDs and inherited secret binding names. Production remains v31 99% / v36 1%. No rollout, webhook call, Telegram send, or live DO write.
