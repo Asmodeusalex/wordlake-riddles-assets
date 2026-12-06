@@ -390,3 +390,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Queried the telemetry events endpoint for the previous two hours filtered to `$metadata.service=wordlake-tim`; it returned 0 events. This query ran immediately after enabling persistence and does not prove a webhook has arrived or that v36 executed. A direct health-page request through the web inspection tool was inaccessible, so no artificial Telegram update was sent.
 - Read the Worker deployment list after the settings change: deployment `7bba7e2f-bf26-479a-91df-f890f6c9ff2e` remains v31 99% / v36 1%. No new Worker version or deployment was created by the script-settings operation. No webhook, Telegram bot, secret, KV, or DO data was changed.
 - Next: wait for naturally occurring traffic and query persisted logs again; correlate a post-canary timestamp and request details before increasing v36 traffic. Keep 1% canary until evidence exists.
+
+
+## Channel v43 scheduled-trigger compatibility check — 2026-12-06
+- Read-only Cloudflare API check of `wordlake-channel` confirms the existing script-level Cron Trigger is `*/5 * * * *`; production deployment remains v42 at 100%, candidate v43 remains staged only.
+- v43's scheduled handler converts each scheduled UTC timestamp with `Intl.DateTimeFormat(..., timeZone:"Europe/Kyiv")`, then only acts at Kyiv local minute 00 and hours 09, 14, or 19. The every-five-minute trigger is therefore compatible with the handler's three daily Kyiv slots, including DST changes; it does not send on the other four-minute ticks.
+- v43 claims a unique date/slot key in SQLite Durable Object state before sending. Existing slots are not re-sent; expired `sending` claims become `unknown_outcome` and are not automatically retried. A successful Telegram response is followed by `markSent`; send errors are marked unknown and rethrown.
+- Static source review only. No Cron Trigger, production deployment, channel message, or Durable Object data was changed. Runtime schedule/send validation remains outstanding. Keep v42 live until a controlled release gate is satisfied.
