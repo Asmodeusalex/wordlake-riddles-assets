@@ -288,3 +288,11 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - QA subdomain enabled only for this isolated script. No token, webhook secret, setup secret, KV, or production DO binding is present. No Telegram actions can be performed by QA.
 - HTTP runtime checks could not be completed because outbound access to the workers.dev URL was blocked by the available network layer. Do not mark `/health` or `/diagnostics` HTTP assertions as passed.
 - Production remains Channel v42 / TIM v31 at 100% traffic. Staged Channel v43 and TIM v32 remain unpromoted. User action not currently required.
+
+
+## Continuation checkpoint — latest TIM source correction
+- Committed TIM `WinnerState.status()` fix at `965fb51579b409e8afa4ce9320996e7eb8e1cb44`: restore command now selects newest winner across legacy and occurrence tables.
+- The source is committed in GitHub but not uploaded to Cloudflare: attempted version upload failed because Cloudflare requires secret text for all declared secret bindings. Do not attempt to retrieve or rewrite production secrets. Find a supported secret-preserving update path first.
+- Verified Cloudflare current state: `wordlake-channel` v43 latest staged / v42 production 100%; `wordlake-tim` v33 latest staged / v31 production 100%; Channel QA and TIM QA each have zero bindings and no schedules.
+- Production cron remains `*/5 * * * *` on Channel; candidate schedule handler only acts at Kyiv local 09:00, 14:00, 19:00.
+- No production rollout, webhook change, bot action, Mini App or game change.
