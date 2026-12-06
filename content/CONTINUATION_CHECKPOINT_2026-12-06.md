@@ -80,3 +80,14 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Прямой Cloudflare API аудит активных версий подтвердил: `wordlake-channel` v42 — 100% трафика, 23 записи BANK, только локальный массив; загрузки 1095 записей нет.
 - `wordlake-tim` v31 — 100% трафика; найдены незакрытые риски: публичный `/diagnostics`, отсутствие allow-list исходного канала, отсутствие update_id deduplication, повторный побочный эффект реакции и постоянный ключ winner по ID загадки.
 - Исправления production не выполнялись. Отчёт: `content/WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md`.
+
+## Большая сверка банка и live Workers — завершено 2026-12-06
+- Все 33 seed-pack сверены с тремя answer-index по каждому ID, RU/UA body и answer, group и type: 1095 записей, 0 несовпадений.
+- Slot manifest: 1095 ID, все присутствуют в index; group/type совпадают; 365 записей на каждый слот 09:00 / 14:00 / 19:00; использованы все 33 seed-pack.
+- Точные текущие matcher totals: RU 929 exact / 166 review_required; UA 924 exact / 171 review_required; 183 ID имеют хотя бы один флаг.
+- Прямой Cloudflare deployed-source audit: Channel v42 (100%) содержит 23 записи (8 riddle, 8 quiz, 7 word_fact), циклы повторяются каждые 8/8/7 дней; полного банка 1095 в Worker нет.
+- TIM v31 (100%): найдены публичный GET /diagnostics, отсутствие allow-list исходного channel ID и update_id deduplication, постоянные winner/active ключи по ID загадки и повторяемый side effect 🏆 при дублированном update.
+- Контентный cleanup audit выявил оставшиеся дубль-кластеры: R540/R179, R574/R002/R224, R563/R085, R597/R109, R355/R424. Исторические duplicate matrix rows по R037/R540 и R004/R574 устарели после замен; это описано отдельно.
+- Документы обновлены: FULL_SEED_INDEX_MANIFEST_PARITY_AUDIT_2026-12-06.md, WORDLAKE_CHANNEL_TIM_LIVE_SOURCE_AUDIT_2026-12-06.md, TRANSFERRED_DUPLICATE_SOURCE_VERIFICATION_2026-12-06.md, TIM_ANSWER_INDEX_SCHEMA_V2_PROPOSAL_2026-12-06.md.
+- Исправлены устаревшие цифры в CHANNEL_WORKER_MIGRATION_PLAN.md, CHANNEL_WORKER_MIGRATION_RUNBOOK_2026-12-05.md, WORDLAKE_CHANNEL_TIM_CURRENT_AUDIT_2026-12-06.md и RU totals в review queue.
+- Ни один production Worker, deployment, webhook, cron, secret, KV, Durable Object, Telegram bot state, seed pack, answer-index или manifest не менялся.
