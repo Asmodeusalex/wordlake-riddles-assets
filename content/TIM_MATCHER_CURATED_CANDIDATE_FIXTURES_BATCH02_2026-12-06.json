@@ -240,8 +240,7 @@
         "canonical_answer": "раздельно",
         "accepted_answers": [
           "раздельно",
-          "отдельно",
-          "не знаю"
+          "отдельно"
         ],
         "source_language": "ru",
         "runtime_eligible": false,
@@ -250,8 +249,7 @@
       "uk": {
         "canonical_answer": "окремо",
         "accepted_answers": [
-          "окремо",
-          "не знаю"
+          "окремо"
         ],
         "source_language": "uk",
         "runtime_eligible": false,
