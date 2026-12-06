@@ -257,3 +257,10 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
 
 - Negative boundary test: v54 `/preview?date=2027-12-06` (one day after the annual cycle) returned HTTP 422 and generated no post, so content outside the cycle is not silently reused.
+
+
+## TIM additional QA and v45/v46 — 2026-12-06 18:12Z
+- Isolated SQLite state-transition tests 6/6 pass: lease concurrency, duplicate-done idempotency, stale owner fencing, single winner, pending reaction retry, and one-time reaction delivery transition.
+- v45 fixes delayed/out-of-order older source forwards reopening a same-slot challenge. 5/5 sequence regression cases pass. Source commit `a06a512694940d0b411349bbf42e682dc5a10480`; Preview deployment #2 `088b9394-0c1f-407b-bd24-81b5c47e7097`.
+- v46 pins answer indexes + annual manifest to immutable Git commit `a06a512694940d0b411349bbf42e682dc5a10480`, avoiding mutable `main` drift. All four file blob SHAs match pinned revision. Source commit `7829abea1e6346bcdbe5293f16a55cf1e31350e4`; Preview deployment #3 `7e72850c-bbad-415f-906f-5eab10a10e47`; `/health` 200.
+- Preview deliberately has no production KV, bot/webhook secrets, source channel binding, or production DO namespace. Thus live webhook and DO method invocation remain unverified. No Telegram side effects or production rollout.
