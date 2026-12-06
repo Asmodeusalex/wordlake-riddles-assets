@@ -579,3 +579,10 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 ### Read-after-write / production guard
 - Cloudflare read-after-write confirms TIM v44 fetch handler + WinnerState SQLite export + original KV/DO namespace IDs + source channel -1005644412161 and inherited secret binding names; Channel v51 fetch/scheduled handlers + ChannelSendState SQLite export + inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings.
 - Production unchanged: TIM v31 99% / v36 1%; Channel v42 100%, cron `*/5 * * * *`. No deployment, live webhook invocation, Telegram message, test send, or live Durable Object mutation.
+
+
+## Channel v52 — ambiguous Telegram server failures — 2026-12-06 17:48 UTC
+- Further audit found v51 classified every non-2xx Telegram response as a definite rejection. A 5xx can be ambiguous: Telegram may have processed a send before the server error. v52 now classifies explicit 4xx API rejections as `telegramRejected`; 5xx, malformed/non-JSON, and unknown responses remain ambiguous and are persisted as `unknown_outcome`, never automatically retried.
+- Explicit 429 remains eligible for v51's same-slot-hour retry only when `retry_after` fits a later valid five-minute Kyiv cron tick. Other explicit 4xx remain terminal `rejected`.
+- Candidate workers/wordlake-channel-v52-candidate.js, commit 28143cedf3d833fb73cf7eaf1d11691c23a7c834, blob 31e9cd55bc9f554565d1d80424a68b144351b8ec. Cloudflare v52 staged `d98830e7-73e9-4a55-965b-cdcead0e674a`.
+- Read-after-write confirms fetch/scheduled handlers, ChannelSendState SQLite export and inherited admin/bot secret binding names. Production remains v42 100%; cron unchanged; no deployment or Telegram send.
