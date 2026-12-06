@@ -235,3 +235,11 @@
 - Staged TIM v37: ba1f966a-fdd8-492c-bc1a-7a759f5d461a; v38: 8b90eaa8-f0a2-44b6-8708-661da1dc0f9d. Neither receives traffic.
 - Source commits: e1db9ee21f6b7b7ab31e8372386731b7a23bfc3f and 7d471f945e6d3a30dd86eaaf54dc3c0a670108db.
 - Audit: content/TIM_RETRY_ALLOWLIST_AND_CHANNEL_ANNUAL_QA_2026-12-06.md (8f49fc4326c230c422e44e2a300014d959828eae).
+
+
+## Channel v44 pre-send retry fix — 2026-12-06
+- **P0/P1 reliability defect fixed in staged candidate:** failures during content/manifest/index preparation happen before Telegram send and are now safely released for retry. Errors after the send call begins remain unknown_outcome to prevent duplicates.
+- v44 staged at 0aafaef2-5425-46c0-a54e-dfe8ca7fcd87; source commit 7a15a912201db6169ce4caa5aa8d4459b40254bc.
+- Read-after-write confirms SQLite DO export, both inherited secrets, scheduled handler, production v42 100%, and unchanged */5 cron.
+- HTML parse_mode safety scan across 2,190 localized branches: zero malformed raw HTML/entity findings.
+- Production unchanged; no test send and no traffic rollout.
