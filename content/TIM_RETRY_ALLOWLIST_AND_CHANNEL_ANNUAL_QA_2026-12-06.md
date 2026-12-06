@@ -173,3 +173,10 @@ The outer moderation catch deliberately returned HTTP 200 / `moderation:"skipped
 
 ### Active occurrence lifecycle note
 The code intentionally closes an earlier occurrence when its answer is present in the reveal prefix of a later post. Do not replace this with blanket closure on every new post: that could invalidate challenges still open for answers. Slot-3/no-reveal lifecycle needs a separate product-rule decision and occurrence-to-slot mapping before any change. No live state was inspected or changed.
+
+
+## Channel v49 correction — 2026-12-06 17:33Z
+- Static review found v48 /admin/status date regex had one extra escaped backslash, preventing valid dates from matching. Corrected before production rollout.
+- v49 now uses /^\\d{4}-\\d{2}-\\d{2}$/ and validates the date by parsing UTC then requiring toISOString().slice(0,10) === input. This rejects impossible dates such as February 31 as well as malformed strings. 400 response is no-store.
+- GitHub candidate workers/wordlake-channel-v49-candidate.js, commit 980d3f938364c340479718900996b7bfee2d509f, blob e99085cfce4a30807dafb372459e06df55a43c0a.
+- Cloudflare v49 staged aab58952-468a-415a-b4fe-9ee11dbc13cf; read-after-write confirms fetch + scheduled handlers, ChannelSendState SQLite export and inherited admin/bot secret bindings. Production remains v42 100%, cron unchanged. No test-send or live status call; no deployment.
