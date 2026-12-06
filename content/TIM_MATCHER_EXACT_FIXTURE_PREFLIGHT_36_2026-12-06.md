@@ -95,3 +95,8 @@ Do not change `match_mode` for these records yet. Add separate `accepted_answers
 
 ## Boundary
 Read-only test preflight. No answer-index, seed pack, manifest, Worker, Cloudflare binding, Telegram setting, production deployment, Mini App or game file changed.
+## Aggregate result
+- Fixture cases: 72 (36 records × RU/UK).
+- Concise candidate input exactly matches the current stored answer after live `wlNorm()` normalization: **14/72**.
+- Concise candidate input does not match the current stored answer: **58/72**.
+- This demonstrates why merely changing `match_mode` from `review_required` to `exact` would be unsafe: for many records, the stored answer is a reveal sentence rather than a concise submission target.
