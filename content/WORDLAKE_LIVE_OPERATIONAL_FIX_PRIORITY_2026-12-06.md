@@ -332,3 +332,10 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Review caught malformed escaped date regex in staged v48 before rollout; corrected and strictly round-trip validated in v49. Invalid calendar dates rejected; invalid response no-store.
 - Channel v49 staged aab58952-468a-415a-b4fe-9ee11dbc13cf; source workers/wordlake-channel-v49-candidate.js.
 - Production still v42 100%, cron */5 * * * *. v49 not deployed; no test send or live status request.
+
+
+## Update 2026-12-06 17:35 UTC — Channel 429 recovery
+- v50 adds bounded retry for explicit Telegram 429 only, honoring retry_after and a one-hour retry deadline. Retries remain inside the scheduled Kyiv slot hour; a missed window becomes terminal rejected, never a next-day late post.
+- Non-429 Telegram rejection remains rejected; uncertain send remains unknown_outcome; pre-send content failure remains safely releasable.
+- Isolated SQLite migration/state test passed; not yet verified in live Cloudflare runtime.
+- Channel v50 staged 159dae06-8197-48fb-9569-c6f03d3c9e2b; production remains v42 100%, cron unchanged. Do not promote before runtime proof and approval.
