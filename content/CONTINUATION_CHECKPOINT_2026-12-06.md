@@ -594,3 +594,12 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Inspected Channel v52 route table: `/health`, read-only `/preview`, authenticated read-only `/admin/status`, and authenticated POST `/admin/test-send` exist. The test-send route is deliberately NOT invoked; it can publish a real Telegram message. No synthetic sends or admin test-send calls performed.
 - Next safe runtime step requires enabling Cloudflare preview URLs for these two scripts. This changes preview exposure settings, not production code/deployment, but makes candidate preview endpoints externally reachable. No setting changed pending explicit approval.
 - Production deployment split unchanged: TIM v31 99% / v36 1%; Channel v42 100%; cron `*/5 * * * *`. Mini App/game untouched.
+
+
+## Preview access enabled — runtime validation gate — 2026-12-06 17:55 UTC
+- User explicitly approved enabling Preview URLs for TIM and Channel. Cloudflare API schema was checked first: the documented operation is POST `/workers/scripts/{script_name}/subdomain` with `{enabled:true, previews_enabled:true}`.
+- Applied the setting to `wordlake-tim` and `wordlake-channel`; immediate GET read-after-write confirms both now report `enabled:true`, `previews_enabled:true`. This did not alter code, deployments, production traffic weights, or cron schedules.
+- Cloudflare version records still report `has_preview:false` for TIM v44 (`fd8c6018-301c-40bb-89ef-eb566aed82a5`) and Channel v52 (`d98830e7-73e9-4a55-965b-cdcead0e674a`). Both Workers implement Durable Objects; Cloudflare documents that Version URLs are not generated for Workers implementing Durable Objects. Therefore enabling the toggle does not retroactively create URLs for existing versions.
+- Cloudflare Previews API was discovered; no Preview resource/deployment has yet been created. Existing preview list is empty for both Workers. Creating a Preview deployment requires explicit resource isolation, especially independent Durable Object state and no production Telegram credentials. No endpoint invoked, no Telegram send/webhook, no DO mutation, no production rollout.
+- Next: establish a genuinely isolated Preview deployment using preview-only resources and no live Telegram credentials; validate only safe read-only endpoints. If resource isolation cannot be proven, stop rather than reuse production bindings.
+- Production unchanged: TIM v31 99% / v36 1%; Channel v42 100%; cron `*/5 * * * *`. Mini App/game untouched.
