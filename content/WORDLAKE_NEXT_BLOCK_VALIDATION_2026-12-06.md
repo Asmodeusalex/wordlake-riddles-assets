@@ -52,3 +52,8 @@ A second independent pass re-fetched all 33 seed packs in five batches and compa
 - The seven image filenames are the exact group-derived manifest mappings. The repository tree contains all seven files. No UA-only variants or image copies were introduced.
 
 This is a successful full-bank GitHub read-back consistency check. It does not replace execution of the Node builder: GitHub Actions still failed before provisioning a runner, so the `--check` process itself remains unexecuted.
+
+### Runner retry
+- The workflow was pinned from `ubuntu-latest` to `ubuntu-24.04` and retriggered (run 47650525002).
+- The second run also failed before any step, with runner_id=0, runner_name empty and steps=[]. This confirms the current limitation is runner provisioning/access, not the ubuntu-latest alias.
+- To avoid generating a red failed run on every future content commit, the workflow is now manual-dispatch only. The non-destructive Node `--check` remains ready for a run when a hosted runner is available.
