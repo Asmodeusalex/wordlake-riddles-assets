@@ -218,3 +218,10 @@
 - The update produced `TIM_FORWARD_IN` (`origin_type=channel`) and `TIM_FORWARD_MATCH` (`match_count=0`). It is not evidence of a correct source-channel allowlist match or candidate matcher behavior.
 - Seven-day query filtered by exact v36 ID returned 0 events. No observed v36 invocation yet; the 1% canary has not passed runtime validation.
 - Maintain 99/1 deployment split. Investigate deployment traffic routing and event observability before any traffic increase. No bot message, webhook mutation, secret read, KV/DO mutation, or production rollout was performed.
+
+
+## Reassessment of TIM canary sample size + Channel v43 handler review — 2026-12-06
+- Only one real webhook invocation is visible in persisted telemetry after observability activation; it was handled by v31. Given the configured 99%/1% split, this is the expected outcome for a single sample and is not evidence of a routing defect. v36 has no observed invocation yet; confidence is insufficient, not a proven failure.
+- Read-only deployment/settings recheck confirms the 99/1 deployment and persisted logs remain active.
+- v43 scheduled handler statically verified against actual `scheduledTime` and Europe/Kyiv local slots (09:00 / 14:00 / 19:00). DO slot claims prevent a second send; stale in-flight or ambiguous Telegram outcomes are deliberately marked unknown and require manual reconciliation. No live send or production change.
+- Maintain current production versions and TIM 1% canary until enough real v36 invocations can be observed or a separately authorized validation path is established.
