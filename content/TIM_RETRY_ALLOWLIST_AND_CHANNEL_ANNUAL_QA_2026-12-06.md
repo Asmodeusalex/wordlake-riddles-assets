@@ -101,3 +101,25 @@ An initial v46 upload omitted the explicit SQLite export metadata and was not ac
 - Add an operator-readable status/reconciliation route for `rejected` and `unknown_outcome` rows without exposing secrets or mutating state.
 - Design a bounded retry policy for Telegram 429 using persisted `retry_after` / not-before state; do not simply release and retry on every cron tick.
 - Runtime delivery still requires a naturally occurring scheduled slot; do not send test posts or promote v47 without explicit approval.
+
+
+## TIM v39 — update lease fencing (2026-12-06 17:22Z)
+
+### Finding F
+The Telegram update deduplication lease lasted 120 seconds, but completion was unconditional by update_id. If a handler exceeded its lease, a duplicate delivery could reacquire the update; the original stale handler could then finish later and mark the newer handler's update as done. A subsequent Telegram retry could be acknowledged even if the current owner had failed. This is a stale-owner completion race.
+
+### Fix in candidate source
+- Added an additive SQLite migration for `telegram_updates.lease_token` using `PRAGMA table_info` and `ALTER TABLE ... ADD COLUMN` only when absent. Existing rows and other tables are untouched.
+- Each successful `beginUpdate` acquisition mints a unique `crypto.randomUUID()` token and persists it with the processing lease.
+- The webhook finish path passes that token to `completeUpdate`.
+- Completion updates only the row whose update_id, lease_token and processing status all still match. A stale owner receives `lease_lost` and cannot acknowledge/complete the newer owner's lease.
+- Existing completed rows and active leases remain compatible; the migration is additive. No live DO storage was read or mutated as part of staging.
+
+GitHub source commit: `e05ed836f29f833204e40664de0d0d7b5eec5521` (blob `7fea1bf8aa8b80a95f097e4cfb0325400af772dc`).
+Cloudflare v39 staged: `7328fa5d-62a9-4b21-b509-5d697b38003d`.
+Read-after-write confirms fetch handler, `WinnerState` SQLite export, exact source channel binding `-1005644412161`, original TIM KV namespace and DO namespace, and inherited bot/setup/webhook secrets. Production remains v31 99% / v36 1%; v39 is staged only. No webhook mutation, Telegram message, production rollout or DO data write was performed.
+
+### Remaining TIM checks
+- Exercise lease fencing and additive migration in an isolated SQLite/Workers-compatible harness before rollout; no synthetic Telegram webhook updates.
+- Inspect winner reaction delivery idempotency and legacy bridge edge cases; retain fail-closed source allowlist.
+- Review moderation catch paths that deliberately return 200 after non-critical moderation failures; distinguish intentional skip from lost retryable work.
