@@ -27,6 +27,7 @@ The deployed version details and current script ETags agree for both workers.
 - The active Worker settings expose only the two secret bindings `CHANNEL_ADMIN_SECRET` and `CHANNEL_BOT_TOKEN`; no KV or Durable Object binding is present.
 - The send helper uses `env.CHANNEL_ID || "@wordlake"`. No `CHANNEL_ID` binding was present in the inspected settings, so the source fallback is the configured code path.
 - The scheduled handler contains no persistent sent-slot marker or duplicate-delivery guard. Repeated invocation for the same date/slot is therefore not protected by a durable idempotency record in this Worker.
+- The 23 entries split into 8 `riddle`, 8 `quiz`, and 7 `word_fact` records. Selection is `days_since_epoch % pool.length` separately per slot/type. Consequently the same riddle/quiz content cycles every 8 days and word-fact content every 7 days; this is not a 1,095-day annual rotation.
 
 ### Required Channel work
 1. Decide and implement the intended full-bank source (all 1,095 records) rather than the 23-record embedded sample.
