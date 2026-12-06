@@ -210,8 +210,8 @@
 - Current queue rows parsed: 183; unique: 183.
 - Disposition rows produced: 183; missing dispositions: 0.
 - Seven-batch/current overlap with transferred review sources: 35 IDs.
-- Transferred-only IDs still flagged: 10 IDs (R688, R775, R987, R784, R637, R846, R749, R742, R1040, R654).
-- Stale transferred ID not in current flagged queue: none.
+- Transferred-only IDs still flagged: 9 IDs (R688, R775, R987, R637, R846, R749, R742, R1040, R654).
+- Stale transferred ID not in current flagged queue: R784 (its index row exists, but it is no longer `review_required`).
 - New source-level audit IDs: 36.
 - The previous `TIM_ANSWER_MATCHER_GLOBAL_RECONCILIATION_2026-12-06.md` closes only the historical 138-batch list; it does not establish full coverage of the current 183-row queue. This ledger supersedes that scope claim.
 
