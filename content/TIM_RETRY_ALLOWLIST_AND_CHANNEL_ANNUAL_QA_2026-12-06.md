@@ -44,3 +44,23 @@ Read the actual GitHub manifest and all three answer-index files:
 - Production wordlake-channel remains v42 at 100%.
 - v43 remains a staged candidate; scheduled cron currently */5 * * * * and the handler filters to the three Kyiv slots.
 - No production send, schedule mutation, or rollout was performed.
+
+
+## Additional Channel v43 defect found and v44 candidate staged — 2026-12-06 17:15Z
+
+### Finding C — pre-send content-fetch failures were treated as ambiguous Telegram sends
+The scheduled handler previously marked every exception as unknown_outcome, including failures in makePost()/GitHub manifest or answer-index retrieval that occur before any Telegram API request. This permanently blocked a safe retry even though no message could have been sent.
+
+Fix in v44:
+- Track whether the Telegram send call has actually been entered.
+- If content preparation fails before send, release the slot claim by deleting only the current 'sending' row. A later cron tick can safely claim and retry.
+- If the send call was entered, preserve unknown_outcome on errors because Telegram may have accepted the post despite a transport/response failure.
+- If Telegram succeeds but markSent fails, the slot remains ambiguous rather than being resent automatically.
+- The 120-second expired sending lease still transitions to unknown_outcome; this is conservative after a possible in-flight send.
+
+GitHub commit: 7a15a912201db6169ce4caa5aa8d4459b40254bc.
+Cloudflare staged v44: 0aafaef2-5425-46c0-a54e-dfe8ca7fcd87.
+Read-after-write confirms fetch+scheduled handlers, ChannelSendState SQLite export, inherited CHANNEL_ADMIN_SECRET and CHANNEL_BOT_TOKEN, and unchanged production deployment v42 at 100%. Cron remains */5 * * * *. No production traffic or cron schedule changed.
+
+### Additional Telegram HTML safety preflight
+All 2,190 localized body/answer branches were scanned for raw ampersands, angle brackets, malformed ampersand entities, and unsupported raw HTML tags because the Worker sends with parse_mode=HTML. No raw markup characters or invalid entities/tags were found in the current indexed content (zero findings). This is a content snapshot check; future bank edits must repeat it.
