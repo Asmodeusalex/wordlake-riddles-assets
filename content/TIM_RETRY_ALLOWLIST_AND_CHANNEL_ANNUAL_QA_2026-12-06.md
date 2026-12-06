@@ -225,3 +225,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - v51 retry policy retained. v52 now classifies explicit Telegram 4xx (including 429) as definite rejection; 429 may enter retry_wait only if retry_after fits a later five-minute tick inside the original Kyiv slot hour. Other 4xx remain rejected.
 - HTTP/API 5xx and unknown response codes are ambiguous, persisted as unknown_outcome, and not retried automatically because the remote send may have succeeded.
 - Candidate commit 28143cedf3d833fb73cf7eaf1d11691c23a7c834, blob 31e9cd55bc9f554565d1d80424a68b144351b8ec; Cloudflare v52 staged d98830e7-73e9-4a55-965b-cdcead0e674a. Production Channel v42 100%, no deployment.
+
+
+## Preview/runtime validation boundary — 2026-12-06 17:55Z
+- Preview URLs setting is enabled and GET-verified for both Workers after explicit user approval. No production rollout, traffic split change, cron change, webhook invocation, or Telegram send.
+- Candidate v44/v52 still have no version URL (`has_preview:false`). Current Cloudflare documentation says Version URLs are not generated for Workers implementing Durable Objects. Use Cloudflare Workers Previews with isolated DO state/resources for actual runtime validation; never attach production state or production Telegram credentials to a test deployment.
+- Cloudflare Previews API lists no existing previews for either Worker. Runtime tests remain pending until isolation is configured and verified.
