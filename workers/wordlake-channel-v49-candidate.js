@@ -147,13 +147,27 @@ export class ChannelSendState extends DurableObject {
   super(ctx,env);
   ctx.blockConcurrencyWhile(async()=>{
    ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS scheduled_slots (slot_key TEXT PRIMARY KEY, status TEXT NOT NULL, claimed_at INTEGER NOT NULL, record_id TEXT, message_id TEXT, detail TEXT)");
+   const columns=ctx.storage.sql.exec("PRAGMA table_info(scheduled_slots)").toArray();
+   if(!columns.some(column=>column.name==="retry_after_at"))ctx.storage.sql.exec("ALTER TABLE scheduled_slots ADD COLUMN retry_after_at INTEGER NOT NULL DEFAULT 0");
+   if(!columns.some(column=>column.name==="retry_window_until"))ctx.storage.sql.exec("ALTER TABLE scheduled_slots ADD COLUMN retry_window_until INTEGER NOT NULL DEFAULT 0");
   });
  }
  async claim(slotKey){
   const key=String(slotKey||"").trim();
   if(!key)throw new Error("slot key required");
-  const existing=this.ctx.storage.sql.exec("SELECT status,claimed_at,record_id,message_id FROM scheduled_slots WHERE slot_key=?",key).toArray()[0];
+  const existing=this.ctx.storage.sql.exec("SELECT status,claimed_at,record_id,message_id,retry_after_at,retry_window_until FROM scheduled_slots WHERE slot_key=?",key).toArray()[0];
   if(existing){
+   if(existing.status==="retry_wait"){
+    const now=Date.now();
+    if(Number(existing.retry_window_until)>0&&now>Number(existing.retry_window_until)){
+     this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=COALESCE(detail,'')||'; retry window expired' WHERE slot_key=? AND status='retry_wait'",key);
+     return {claimed:false,status:"rejected",record_id:existing.record_id,message_id:existing.message_id};
+    }
+    if(Number(existing.retry_after_at)>0&&now>=Number(existing.retry_after_at)&&now<=Number(existing.retry_window_until)){
+     const changed=this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='sending',claimed_at=?,retry_after_at=0,retry_window_until=0,detail=NULL WHERE slot_key=? AND status='retry_wait' AND retry_after_at<=? AND retry_window_until>=? RETURNING slot_key",now,key,now,now).toArray();
+     if(changed.length===1)return {claimed:true,status:"sending",retry:true,record_id:existing.record_id};
+    }
+   }
    // A Worker can disappear after claiming a slot. Once the lease expires,
    // classify the result as ambiguous; never auto-send it again.
    if(existing.status==="sending"&&Date.now()-Number(existing.claimed_at)>120000){
@@ -179,11 +193,19 @@ export class ChannelSendState extends DurableObject {
   return {ok:true};
  }
  async markRejected(slotKey,detail,errorCode,retryAfter){
-  const audit="telegram_rejected code="+String(errorCode||"unknown")+" retry_after="+String(retryAfter||0)+"; "+String(detail||"");
-  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=? WHERE slot_key=? AND status='sending'",audit.slice(0,1000),String(slotKey));
+  const code=Number(errorCode)||0,delay=Number(retryAfter)||0,now=Date.now();
+  const canRetry=code===429&&delay>0&&delay<=3600;
+  const audit="telegram_rejected code="+String(code||"unknown")+" retry_after="+String(delay)+"; "+String(detail||"");
+  if(canRetry){
+   // Only retry a definite Telegram 429, after its explicit retry_after.
+   // The one-hour deadline prevents a missed slot from being sent the next day.
+   this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='retry_wait',detail=?,retry_after_at=?,retry_window_until=? WHERE slot_key=? AND status='sending'",audit.slice(0,1000),now+delay*1000,now+3600000,String(slotKey));
+   return {ok:true,status:"retry_wait",retry_after_at:now+delay*1000};
+  }
+  this.ctx.storage.sql.exec("UPDATE scheduled_slots SET status='rejected',detail=?,retry_after_at=0,retry_window_until=0 WHERE slot_key=? AND status='sending'",audit.slice(0,1000),String(slotKey));
   return {ok:true,status:"rejected"};
  }
  async status(slotKey){
-  return this.ctx.storage.sql.exec("SELECT slot_key,status,claimed_at,record_id,message_id,detail FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0]||null;
+  return this.ctx.storage.sql.exec("SELECT slot_key,status,claimed_at,record_id,message_id,detail,retry_after_at,retry_window_until FROM scheduled_slots WHERE slot_key=?",String(slotKey)).toArray()[0]||null;
  }
 }
