@@ -157,3 +157,19 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - GitHub candidate `workers/wordlake-channel-v48-candidate.js`, blob `33dcec63d7c92571da0f9082d81210c335dad408`.
 - Cloudflare v48 staged `5bebb6f5-777e-4bb5-ac9c-f9b2f18ac45a`; read-after-write confirms fetch + scheduled handlers, SQLite `ChannelSendState` export and both inherited secret bindings. Production remains v42 100%; cron `*/5 * * * *`. No deployment or live send.
 - v48 has no preview URL. Runtime authorization and status response remain unverified; do not mark as runtime-tested or promote.
+
+
+## TIM webhook moderation exception diagnostics — v41, 2026-12-06 17:30Z
+
+### Finding G — moderation failures were silent
+The outer moderation catch deliberately returned HTTP 200 / `moderation:"skipped"` so Telegram would not retry the update and repeat moderation side effects. However, the exception itself was neither logged nor persisted, so an unexpected moderation skip could be invisible.
+
+### Safe additive fix
+- Catch now emits `TIM_MODERATION_SKIPPED` with chat ID, message ID and bounded exception text.
+- Stores a 24-hour `diag/last_moderation` record in existing `TIM_STATE` KV; a diagnostic-write failure is separately logged.
+- Preserves existing fail-open HTTP 200 semantics and moderation action behavior. No change to deletion, restrictions, allow-list, or winner processing.
+- GitHub commit `5da80a30c8d895f8476b25cf269db0f0cb516572` (blob `eab6b930c12cf919b3a8106f776103fb26e3794f`). Cloudflare v41 staged `c1da0f66-5b8f-46b6-ab11-dce4e546c367`.
+- Read-after-write verified fetch handler, `WinnerState` SQLite export, original TIM KV and DO namespaces, source channel ID and inherited secrets. Production remains v31 99% / v36 1%; v41 staged only, no preview, no live webhook changes.
+
+### Active occurrence lifecycle note
+The code intentionally closes an earlier occurrence when its answer is present in the reveal prefix of a later post. Do not replace this with blanket closure on every new post: that could invalidate challenges still open for answers. Slot-3/no-reveal lifecycle needs a separate product-rule decision and occurrence-to-slot mapping before any change. No live state was inspected or changed.
