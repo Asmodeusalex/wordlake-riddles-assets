@@ -187,7 +187,17 @@ const output = {
   total_records: assigned.length,
   records: assigned
 };
-fs.writeFileSync(OUTPUT, JSON.stringify(output, null, 2) + "\n", "utf8");
+const generated = JSON.stringify(output, null, 2) + "\n";
+if (process.argv.includes("--check")) {
+  const committed = fs.readFileSync(OUTPUT, "utf8");
+  if (committed !== generated) {
+    console.error("Manifest is stale: regenerate with node tools/build-channel-slot-manifest.mjs");
+    process.exit(1);
+  }
+  console.log("Manifest check passed: committed output is deterministic and current.");
+} else {
+  fs.writeFileSync(OUTPUT, generated, "utf8");
+}
 console.log(JSON.stringify({
   output: path.relative(ROOT, OUTPUT),
   total: assigned.length,
