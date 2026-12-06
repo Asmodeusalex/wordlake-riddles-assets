@@ -344,3 +344,9 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Admin command is exactly `ID канала источника Тима`. It is included in the admin-only command allowlist, checks the sender is a group creator/administrator, then calls Telegram `getChat({chat_id:"@wordlake"})` and reports the numeric source chat ID. This is a read-only Telegram lookup; it does not post or change channel settings.
 - Source allowlist remains optional in current candidate: if `TIM_SOURCE_CHANNEL_ID` is absent, valid automatic forwards from any channel-origin can pass this guard. Therefore the numeric ID and strict binding remain a go-live prerequisite; do not treat the source check as strict until configured.
 - No Telegram command was sent from this audit and no production service was changed.
+
+
+## Additional TIM failure-path review and supplied source ID — 2026-12-06
+- User supplied source channel identifier as `1005644412161`. Not yet written to production settings: Telegram channel chat IDs commonly use the signed `-100...` form in Bot API updates, so the exact full `forward_origin.chat.id` representation must be confirmed before enabling the strict comparison. Do not silently add/remove a sign or prefix.
+- Reviewed webhook code immediately after `beginUpdate`: normal explicit returns use `finish`, and existing forward/answer catch blocks return 5xx through `finish`. However, the initial `TIM_STATE.put("diag/last_webhook",...)` occurs outside a local try/catch. If that KV write throws, the request can exit without calling `completeUpdate`, leaving the update leased as processing for up to 120 seconds. Similar uncaught Telegram transport exceptions in some command branches can also leave the lease until expiry.
+- This is a candidate hardening item; no source was modified in this pass. No production settings, webhook, bot, or data changed.
