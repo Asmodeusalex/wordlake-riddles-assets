@@ -167,3 +167,9 @@
 - Confirmed exact administrator command: `ID канала источника Тима`. The candidate verifies the sender's admin role in the discussion group, then uses Telegram `getChat` for `@wordlake` and replies with its numeric chat ID. It is read-only. It has not been invoked in production.
 - Important: current source guard only rejects a mismatched source when `TIM_SOURCE_CHANNEL_ID` exists. If unset, it does not enforce a strict channel allowlist. Numeric source ID must be retrieved and configured before declaring source validation complete.
 - No production change or Telegram API action was made during this audit.
+
+
+## Additional TIM failure-path issue — 2026-12-06
+- User provided channel ID text `1005644412161`. Hold configuration until exact signed Telegram `forward_origin.chat.id` form is confirmed; do not guess the `-100` prefix/sign.
+- Additional source audit found that the initial diagnostic KV write after acquiring the durable update lease is outside a try/catch. A KV exception can leave the update in `processing` until the 120-second lease expires. Some Telegram transport exceptions in command paths may similarly bypass `finish`. Harden these exceptional paths before release so every acquired update is either completed or made retryable.
+- This remains a candidate-only finding. Production TIM is still v31 at 100%; no config or traffic changed.
