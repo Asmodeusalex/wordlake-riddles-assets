@@ -70,3 +70,11 @@
 - Для deployment требуется создать Durable Object namespace, добавить binding `CHANNEL_SEND_STATE` на класс `ChannelSendState`, и выполнить SQLite-class migration в metadata Worker. Текущие production bindings не менялись.
 - Последние коммиты Channel candidate: `d3cf5c93446576c4c10de05321faea9114f510ac`, затем `810908a0c9221df6fc517262a3bb083e6f84e5c2`.
 - Final source correction: candidate imports `DurableObject` from `cloudflare:workers` and exports `ChannelSendState`; required binding name is exactly `CHANNEL_SEND_STATE`. This source is still a candidate only; no production deployment has occurred.
+
+## TIM occurrence and webhook reliability candidates
+- `workers/wordlake-tim-v33-candidate.js` adds additive SQLite tables `challenge_occurrences` and `occurrence_winners`; active challenge identity now includes chat + source channel + source message + bank record. Legacy `active_challenge` and `winners` tables/methods are retained.
+- `workers/wordlake-tim-v34-candidate.js` adds durable Telegram `update_id` deduplication in `telegram_updates` with a 120-second processing lease and retryable state on HTTP 5xx. Every post-parse webhook response is finalized through the lease completion helper; duplicates while processing/done are acknowledged without replaying effects.
+- `workers/wordlake-tim-v35-candidate.js` rejects automatic forwards without complete channel-origin metadata and supports strict source allow-list when `TIM_SOURCE_CHANNEL_ID` is configured. It also records source channel/message metadata in diagnostics. Since the active TIM has no such binding today, this candidate does not invent a channel ID and strict allow-list remains inactive until configured.
+- These candidates are sequential cumulative source versions: v33 occurrence scope; v34 adds update dedupe; v35 adds forward metadata checks/optional allow-list. Do not deploy an earlier candidate after a later one.
+- Candidate commits: v33 `4caaf4e4711d35d1b581fa2a5b18efa47694ae46`; v34 `2b166b989209f59c6c1ddf46543a04158aa55310`; v35 `6d7766767642115a23e85eeaa878f6660bca9a56`.
+- No TIM production deployment or Telegram webhook change was made.
