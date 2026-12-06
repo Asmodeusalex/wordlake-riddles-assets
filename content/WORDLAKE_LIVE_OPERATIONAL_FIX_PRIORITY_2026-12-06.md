@@ -122,3 +122,12 @@
 - Legacy winner rows copied from v31 are migrated as `delivered`, avoiding surprise duplicate reactions during the compatibility bridge.
 - Uploaded the corrected source as TIM Worker Version **33**, ID `ccc6e693-702f-4616-9ae2-00013f10a1a1`. Cloudflare confirms the existing three secret bindings, TIM_STATE KV namespace and WINNER_STATE Durable Object namespace were preserved. The version is staged only; production still routes 100% to v31. No webhook, secret, or production traffic was changed.
 - This is a code/version-upload result, not a live Telegram delivery test. The staged version still has no preview URL because the Worker exports a Durable Object. Do not claim the retry path passed a live runtime test until a controlled safe execution is available.
+
+
+## TIM isolated QA Worker — 2026-12-06
+- Created and deployed a separate Cloudflare Worker `wordlake-tim-qa` from the current cumulative `workers/wordlake-tim-v35-candidate.js` source. Cloudflare returned deployment ID `29412ea9fdf94971b6f22894dbfa33c6` and script tag `68dc36897da14932a7f7df402e0b422f`.
+- QA Worker has **zero bindings**: no TIM_BOT_TOKEN, no TIM_WEBHOOK_SECRET, no TIM_SETUP_KEY, no TIM_STATE KV, and no WINNER_STATE namespace binding. No webhook registration, no bot access, and no channel/group access are possible from this QA script.
+- Durable Object class `WinnerState` is declared with its own SQLite migration on the QA script. Its state is separate from production `wordlake-tim` namespace.
+- Enabled only the QA worker's workers.dev subdomain. Production `wordlake-tim` remains v31 at 100%; staged v32 remains unpromoted.
+- The attempted direct HTTP requests to QA `/health` and `/diagnostics` were blocked by the available web/network layer, not returned by the Worker. Therefore runtime endpoint behavior is **not yet confirmed**; deployment and zero-binding isolation are confirmed by Cloudflare API metadata.
+- No changes to Telegram webhook, production bindings/secrets, production Durable Object data, Channel production, Mini App or game.
