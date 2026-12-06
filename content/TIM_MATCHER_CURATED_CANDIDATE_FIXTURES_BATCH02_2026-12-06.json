@@ -1,0 +1,333 @@
+{
+  "schema_version": "0.1-candidate-fixtures",
+  "created_at": "2026-12-06",
+  "status": "TEST_CANDIDATES_ONLY_NOT_RUNTIME_DATA",
+  "batch": 2,
+  "count": 13,
+  "source": "seed-pack-018..028, current bilingual answer-index and complete disposition ledger",
+  "normalization_contract": "Candidate answers require full deployed wlNorm conformance and negative controls; no stemming, fuzzy matching, transliteration or automatic synonym expansion.",
+  "guardrails": [
+    "All candidates remain runtime_eligible=false.",
+    "No production answer-index file was changed.",
+    "No candidate is approved for deployment by inclusion here.",
+    "RU and UK accepted answer arrays are independent.",
+    "Only listed finite forms may match."
+  ],
+  "records": [
+    {
+      "id": "R593",
+      "ru": {
+        "canonical_answer": "нет",
+        "accepted_answers": [
+          "нет",
+          "со строчной",
+          "с маленькой буквы"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "ні",
+        "accepted_answers": [
+          "ні",
+          "з малої",
+          "з маленької літери"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R594",
+      "ru": {
+        "canonical_answer": "запятая",
+        "accepted_answers": [
+          "запятая",
+          "нужна запятая"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "кома",
+        "accepted_answers": [
+          "кома",
+          "потрібна кома"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R596",
+      "ru": {
+        "canonical_answer": "26",
+        "accepted_answers": [
+          "26",
+          "26 метров",
+          "двадцать шесть метров"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "26",
+        "accepted_answers": [
+          "26",
+          "26 метрів",
+          "двадцять шість метрів"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R598",
+      "ru": {
+        "canonical_answer": "18",
+        "accepted_answers": [
+          "18",
+          "18 прямоугольников",
+          "восемнадцать",
+          "восемнадцать прямоугольников"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "18",
+        "accepted_answers": [
+          "18",
+          "18 прямокутників",
+          "вісімнадцять",
+          "вісімнадцять прямокутників"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R626",
+      "ru": {
+        "canonical_answer": "тоже",
+        "accepted_answers": [
+          "тоже"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "теж",
+        "accepted_answers": [
+          "теж"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R658",
+      "ru": {
+        "canonical_answer": "звукоподражание",
+        "accepted_answers": [
+          "звукоподражание",
+          "звукоподражательное слово"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "звуконаслідування",
+        "accepted_answers": [
+          "звуконаслідування",
+          "звуконаслідувальне слово"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R661",
+      "ru": {
+        "canonical_answer": "ни разу",
+        "accepted_answers": [
+          "ни разу"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "жодного разу",
+        "accepted_answers": [
+          "жодного разу"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R662",
+      "ru": {
+        "canonical_answer": "со строчной",
+        "accepted_answers": [
+          "со строчной",
+          "с маленькой буквы"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "з малої",
+        "accepted_answers": [
+          "з малої",
+          "з маленької літери"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R696",
+      "ru": {
+        "canonical_answer": "со строчной",
+        "accepted_answers": [
+          "со строчной",
+          "с маленькой буквы"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "з малої",
+        "accepted_answers": [
+          "з малої",
+          "з маленької літери"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R697",
+      "ru": {
+        "canonical_answer": "раздельно",
+        "accepted_answers": [
+          "раздельно",
+          "отдельно",
+          "не знаю"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "окремо",
+        "accepted_answers": [
+          "окремо",
+          "не знаю"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R698",
+      "ru": {
+        "canonical_answer": "да",
+        "accepted_answers": [
+          "да",
+          "нужна запятая"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "так",
+        "accepted_answers": [
+          "так",
+          "потрібна кома"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R845",
+      "ru": {
+        "canonical_answer": "18:30",
+        "accepted_answers": [
+          "18:30"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "18:30",
+        "accepted_answers": [
+          "18:30"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    },
+    {
+      "id": "R885",
+      "ru": {
+        "canonical_answer": "само-",
+        "accepted_answers": [
+          "само-",
+          "само"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "само-",
+        "accepted_answers": [
+          "само-",
+          "само"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Closed-form candidate derived from the reviewed bilingual prompt; remains disabled pending full matcher fixtures."
+    }
+  ]
+}
