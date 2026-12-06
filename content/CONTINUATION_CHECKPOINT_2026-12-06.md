@@ -529,3 +529,11 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 - Safe additive observability fix: the outer moderation catch now emits `TIM_MODERATION_SKIPPED` with chat/message IDs and bounded error reason, and stores `diag/last_moderation` in existing TIM_STATE KV for 24h. It preserves the existing HTTP 200/fail-open behavior and does not change moderation actions.
 - GitHub source commit `5da80a30c8d895f8476b25cf269db0f0cb516572`; blob `eab6b930c12cf919b3a8106f776103fb26e3794f`. Cloudflare TIM v41 staged ID `c1da0f66-5b8f-46b6-ab11-dce4e546c367`.
 - Read-after-write confirms fetch handler, SQLite `WinnerState` export, exact source channel ID `-1005644412161`, original KV/DO namespaces and all inherited secret bindings. Production remains v31 99% / v36 1%; v41 staged only, no preview. No webhook change, live Telegram message, production rollout, or DO data mutation.
+
+
+## Channel v49 — correction to admin status date validation — 2026-12-06 17:33 UTC
+- Review of staged v48 found an escaping defect in the new /admin/status route: the date regex was emitted with an extra backslash, so valid dates would not pass validation. This was caught before deployment.
+- Fixed in workers/wordlake-channel-v49-candidate.js: correct YYYY-MM-DD regex plus strict UTC round-trip validation, rejecting impossible calendar dates; invalid-input response also uses cache-control: no-store.
+- GitHub source commit 980d3f938364c340479718900996b7bfee2d509f; source blob e99085cfce4a30807dafb372459e06df55a43c0a.
+- Cloudflare v49 staged ID aab58952-468a-415a-b4fe-9ee11dbc13cf. Read-after-write confirms fetch + scheduled handlers, SQLite ChannelSendState export and inherited CHANNEL_ADMIN_SECRET / CHANNEL_BOT_TOKEN bindings.
+- Production remains Channel v42 100%; cron unchanged */5 * * * *. v49 staged only, no preview; no Telegram sends, status endpoint calls, DO writes, or deployment promotion.
