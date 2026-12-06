@@ -143,3 +143,13 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Проверка целостности перед записью: 183 строк ledger, 183 уникальных ID в map, каждый ID найден в одном из трёх текущих answer-index; всего индекс содержит 1,095 записей.
 - Следующий этап: заполнить RU/UK canonical и конечные variants только после чтения конкретных seed-pack записей; процедурные, списочные, семантические и дублирующиеся задачи остаются закрытыми до отдельного решения.
 - Production Workers, webhook, KV/DO, Telegram state, seed packs, answer-index и manifest не изменялись. Mini App и игра не затрагивались.
+
+
+## TIM matcher candidate fixtures — batch 01 — 2026-12-06
+- Из первых 17 seed-pack прочитаны 556 записей; по выбранным кандидатам исходные RU/UK title/body/answer/explanation сверены с актуальным index и ledger.
+- Создан `TIM_MATCHER_CURATED_CANDIDATE_FIXTURES_BATCH01_2026-12-06.json`: 15 bilingual ID с отдельными RU/UK canonical answers и конечными accepted-answer arrays.
+- В batch вошли только закрытые задачи с коротким ответом: R011, R029, R032, R040, R114, R164, R183, R200, R206, R207, R220, R235, R245, R267, R268. Варианты заданы вручную и локализованы; автоматическое расширение синонимов запрещено.
+- Все 30 языковых записей остаются `runtime_eligible=false` и требуют тестов против реального normalizer. Этот файл — только fixtures/candidate data, не production index.
+- Не включены в batch спорные/дублирующиеся случаи (в частности семейная загадка, килограмм, таблетки, многошаговые и неоднозначные формулировки). Их рассмотрение отложено до duplicate disposition и отдельной редакторской проверки.
+- Следующий этап: проверить нормализацию каждого accepted answer, добавить negative cases (неразрешённые синонимы/похожие ответы), затем расширить batch по следующим source packs.
+- Production Workers, Telegram, webhook, KV/DO, index, seed packs и manifest не изменялись; Mini App и игра не затрагивались.
