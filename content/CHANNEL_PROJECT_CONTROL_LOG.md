@@ -210,3 +210,14 @@
 - **Что изменено:** только этот журнал; код, контентные данные, изображения, Workers, deployments, Telegram webhook/API, cron, secrets и storage не менялись.
 - **Проверка результата:** после commit выполнить read-back этого файла и сверить scope/image policy.
 - **Следующий шаг:** продолжить аудит только двух Workers и контентного банка канала; устранить подтверждённые ошибки в тестовом/статическом режиме, не активировать production без отдельной контрольной проверки.
+
+### LOG-0010 — Статический аудит активных Workers и телеметрии
+- **Дата:** 2026-12-06
+- **Объекты:** только wordlake-channel и wordlake-tim.
+- **Channel:** подтверждены version 42 / 100% traffic / cron */5 * * * *. Код всё ещё использует BANK из 44 legacy-записей, выбирает задания по type, не имеет persistent slot cursor/idempotency ledger, не проверяет длину sendPhoto caption и не раскрывает предыдущий ответ в слоте 19:00. Эти пункты блокируют переход на утверждённый банк 1095.
+- **TIM:** подтверждены version 31 / 100% traffic, KV TIM_STATE и Durable Object SQLite WINNER_STATE. Код содержит atomic winner claim, но не дедуплицирует update_id, не проверяет конкретный source channel ID, а GET /diagnostics возвращает служебные chat/message identifiers без аутентификации. Эти пункты требуют исправления до безопасной эксплуатации.
+- **Телеметрия:** за 2026-12-01—2026-12-07 query вернул 22 channel events (cron ticks и тестовые отправки 3/4/5), последнее событие 2026-12-05 13:45 UTC; TIM events в выбранном dataset/timeframe не найдены. Это ограничение наблюдаемости, а не доказательство, что webhook не работал.
+- **Что изменено:** создан `content/WORDLAKE_CHANNEL_TIM_CURRENT_AUDIT_2026-12-06.md`; контрольная точка обновлена, чтобы активная область содержала только Channel и TIM. Никакой runtime код не изменялся.
+- **Проверка:** source snippets сверены с активными версиями через Cloudflare API; version/deployment/schedule/bindings metadata сверены отдельно. Secrets не читались.
+- **Состояние:** статический аудит двух Workers выполнен; миграция Channel и security/idempotency исправления TIM не выполнены; live end-to-end tests не завершены.
+- **Следующий шаг:** подготовить изолированные патчи Channel и TIM, проверить их без переключения 100% production traffic; отдельно организовать безопасный live test в тестовом чате/канале.
