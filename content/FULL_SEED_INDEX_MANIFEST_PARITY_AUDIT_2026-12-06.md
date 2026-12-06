@@ -69,3 +69,13 @@ The review queue inventory's RU exact/review_required split was corrected to 929
 
 ## Boundary
 Only GitHub reads and documentation updates were performed. No seed packs, answer indexes, manifest rows, images, Cloudflare resources, Telegram state or production code were modified.
+
+## Extended manifest-to-seed verification — follow-up
+All 33 seed packs were checked again against manifest metadata in five batches.
+- Manifest `group` equals seed-pack `group` for every record.
+- Manifest `type` equals seed-pack `type` for every record.
+- Manifest `difficulty` equals seed-pack `difficulty` for every record.
+- Manifest `source_pack` equals the actual seed-pack file containing the record for every record.
+- Total metadata/source-pack mismatches: **0 across 1,095 records**.
+
+This extends the initial parity pass, which had checked manifest ID presence and group/type against answer-index rows. No manifest or seed-pack values were changed.
