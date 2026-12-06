@@ -160,3 +160,10 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Проверки: 15 записей, 30 языковых веток, canonical присутствует в конечном accepted list, каждая запись остаётся `runtime_eligible=false`, пять отрицательных контролей против синонимов/языкового crossover/замены десятичного разделителя.
 - Важное ограничение: runner проверяет только NFKC + lowercase + collapse whitespace для этих коротких ответов. Он явно не объявляет себя копией полного deployed `wlNorm`; edge-punctuation и весь normalizer conformance suite требуют отдельного parity harness.
 - Запуск в репозитории ещё не подтверждён: GitHub Actions не используется как обязательная зависимость; source script добавлен, runtime deployment не менялся.
+
+
+## TIM matcher candidate batch 01 — smoke checks — 2026-12-06
+- Проверены данные batch 01 в изолированном JS runtime по тем же candidate-level assertions: **PASS**.
+- Результат: 15 records, 30 языковых веток, 37 конечных accepted-answer entries, 5 отрицательных контролей — все проверки прошли.
+- В ходе чтения добавленного Node runner обнаружено и исправлено лишнее экранирование regex whitespace; исправление сохранено отдельным GitHub commit.
+- Граница проверки не расширяется: это smoke test candidate data с NFKC/lowercase/whitespace; не полный запуск Node runner в GitHub Actions и не parity test всего deployed `wlNorm`. Worker matcher и production остаются нетронутыми.
