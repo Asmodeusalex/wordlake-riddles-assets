@@ -133,3 +133,13 @@ WORDLAKE Mini App, основная игра, Pages, игровой Worker, ин
 - Все тесты документированы как preflight; не запускались в production, не меняли индекс и не меняли Worker.
 - Compatibility audit и schema v2 proposal дополнены уточнением о 35 пересечениях, 9 transferred-only текущих ID, 36 новых ID и exact fixture result 14/72 vs 58/72.
 - Исправлена ещё одна устаревшая цифра в matcher compatibility audit: deployed Channel v42 содержит 23 записи, не 44; документ теперь ссылается на подтверждённый live-source audit.
+
+
+## TIM answer-policy review map v0.1 — 2026-12-06
+- Создан отдельный review-only файл `TIM_ANSWER_MATCHER_REVIEW_MAP_V0_1_2026-12-06.json`: 183/183 текущих flagged ID сопоставлены с disposition ledger и фактическими RU/UK `match_mode` из трёх answer-index файлов.
+- Для каждого ID сохранены group/type/slot, editorial disposition, источник проверки и вывод редактора; RU и UK учтены независимо.
+- Все `accepted_answers` оставлены пустыми, `runtime_eligible=false` для обеих языковых веток. Это намеренный fail-closed шаг: файл не является runtime-данными и не меняет production matcher.
+- Распределение по disposition: variants_policy=22, rewrite_or_fact_check=28, exact_candidate_after_fixtures=54, manual_semantic_or_rewrite=11, exact_candidate=13, rewrite_or_variants=2, steps_policy=10, disabled_until_dedup=21, manual_review=11, rewrite_required=2, fact_check=3, rewrite_or_split=4, manual_semantic=2.
+- Проверка целостности перед записью: 183 строк ledger, 183 уникальных ID в map, каждый ID найден в одном из трёх текущих answer-index; всего индекс содержит 1,095 записей.
+- Следующий этап: заполнить RU/UK canonical и конечные variants только после чтения конкретных seed-pack записей; процедурные, списочные, семантические и дублирующиеся задачи остаются закрытыми до отдельного решения.
+- Production Workers, webhook, KV/DO, Telegram state, seed packs, answer-index и manifest не изменялись. Mini App и игра не затрагивались.
