@@ -1,0 +1,116 @@
+{
+  "schema_version": "0.1-candidate-fixtures",
+  "created_at": "2026-12-06",
+  "status": "TEST_CANDIDATES_ONLY_NOT_RUNTIME_DATA",
+  "batch": 3,
+  "count": 4,
+  "source": "seed-pack-029..033 and complete disposition ledger",
+  "guardrails": [
+    "All candidates remain runtime_eligible=false.",
+    "No production answer-index was changed.",
+    "RU and UK accepted answers are independent.",
+    "Only finite explicit forms may match."
+  ],
+  "records": [
+    {
+      "id": "R978",
+      "ru": {
+        "canonical_answer": "слитно",
+        "accepted_answers": [
+          "слитно",
+          "вместе",
+          "несмотря на пишется слитно"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "попри дощ",
+        "accepted_answers": [
+          "попри дощ",
+          "попри"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Reviewed closed-form candidate; remains disabled pending full matcher fixture suite."
+    },
+    {
+      "id": "R1018",
+      "ru": {
+        "canonical_answer": "2",
+        "accepted_answers": [
+          "2",
+          "две",
+          "две пары"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "2",
+        "accepted_answers": [
+          "2",
+          "дві",
+          "дві пари"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Reviewed closed-form candidate; remains disabled pending full matcher fixture suite."
+    },
+    {
+      "id": "R1049",
+      "ru": {
+        "canonical_answer": "родительный",
+        "accepted_answers": [
+          "родительный",
+          "родительный падеж",
+          "в родительном падеже"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "родовий",
+        "accepted_answers": [
+          "родовий",
+          "родовий відмінок",
+          "у родовому відмінку"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Reviewed closed-form candidate; remains disabled pending full matcher fixture suite."
+    },
+    {
+      "id": "R1081",
+      "ru": {
+        "canonical_answer": "класть",
+        "accepted_answers": [
+          "класть"
+        ],
+        "source_language": "ru",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "uk": {
+        "canonical_answer": "їхній будинок",
+        "accepted_answers": [
+          "їхній будинок",
+          "їх будинок"
+        ],
+        "source_language": "uk",
+        "runtime_eligible": false,
+        "requires_fixture_pass": true
+      },
+      "notes": "Reviewed closed-form candidate; remains disabled pending full matcher fixture suite."
+    }
+  ]
+}
