@@ -243,3 +243,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - TIM v44 Preview `/health`: HTTP 200; expected absent bot token, KV and DO bindings because this Preview intentionally has no production bindings.
 - Channel v52 Preview `/health`: HTTP 200; manifest cycle and record counts correct. `/preview` exposed mismatch between numeric code slot and manifest time-string slot. v53 fixes mapping `1 -> 09:00`, `2 -> 14:00`, `3 -> 19:00`; invalid slot now throws explicit validation error.
 - v53 source commit `93964d4ec02766788d3ca7a6a74e8d3317f4ae48`; isolated Preview deployment #2 `2f554638-d4e9-4ec2-9c9b-5363db2ea87e`. Preview `/health` 200. Full `/preview` retest pending due Browser Rendering rate limit. No Telegram send/webhook/admin test-send or production rollout.
+
+
+## Channel formatter and slot lifecycle runtime QA — 2026-12-06 18:03Z
+- Audited all 1095 localized answer-index records: every RU and UK body already has the CTA. Formatter's second CTA was redundant; removed in v54 (`fe7e23be5de5286516e2e57a49fe1b504737ab47`).
+- v54 Preview deployment #3: `1e6ecb37-4863-4ab3-807f-13bed5773761`. Runtime tests: 2026-12-06 and 2026-12-07 preview endpoints both HTTP 200, all three slots generated in RU/UK. 2026-12-07 test confirms previous answer reveal for 09:00/14:00 and no reveal for 19:00.
+- Boundary-day test was deferred after Cloudflare Browser Rendering returned HTTP 429 with 10-second Retry-After. No sends or production changes.
