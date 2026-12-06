@@ -224,3 +224,7 @@ This is an inventory of current answer-index rows requiring manual matcher-polic
 - Counts are recalculated from the three current committed answer-index files.
 - This file inventories the queue; it does not adjudicate the correctness of all 183 rows.
 - No seed packs, indexes, manifest, Worker, deployment, or publication were changed during queue construction.
+
+
+## Recount correction — 2026-12-06
+Freshly parsed all three current answer-index files: RU 929 exact / 166 review_required; UK 924 exact / 171 review_required. Total 1,095 unique IDs, no duplicates. See `TIM_ANSWER_INDEX_SCHEMA_V2_PROPOSAL_2026-12-06.md` for the recount and proposed schema.
