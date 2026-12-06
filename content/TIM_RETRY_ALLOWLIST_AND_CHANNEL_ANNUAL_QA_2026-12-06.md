@@ -249,3 +249,9 @@ The code intentionally closes an earlier occurrence when its answer is present i
 - Audited all 1095 localized answer-index records: every RU and UK body already has the CTA. Formatter's second CTA was redundant; removed in v54 (`fe7e23be5de5286516e2e57a49fe1b504737ab47`).
 - v54 Preview deployment #3: `1e6ecb37-4863-4ab3-807f-13bed5773761`. Runtime tests: 2026-12-06 and 2026-12-07 preview endpoints both HTTP 200, all three slots generated in RU/UK. 2026-12-07 test confirms previous answer reveal for 09:00/14:00 and no reveal for 19:00.
 - Boundary-day test was deferred after Cloudflare Browser Rendering returned HTTP 429 with 10-second Retry-After. No sends or production changes.
+
+
+## Final cycle boundary check and production invariance — 2026-12-06 18:04 UTC
+- Channel v54 `/preview?date=2027-12-05` (last day of the configured annual cycle) returned HTTP 200 and generated all three slots in RU/UK. Prior-day reveal appears for slots 09:00 and 14:00; slot 19:00 remains without a reveal, consistent with slot lifecycle rules.
+- Re-read production deployment records after all Preview work: TIM production remains v31 99% / v36 1%; Channel production remains v42 100%. Channel cron remains `*/5 * * * *`; TIM has no cron schedule. No production deployment or traffic split was changed.
+- Preview-only work has not invoked Telegram, `/telegram/webhook`, or `/admin/test-send`.
