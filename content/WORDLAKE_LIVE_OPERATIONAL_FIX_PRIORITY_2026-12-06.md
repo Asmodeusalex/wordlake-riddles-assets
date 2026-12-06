@@ -358,3 +358,9 @@ A local in-memory SQLite harness exercised additive migration, lease A expiry, l
 ## Update 2026-12-06 17:48 UTC — Channel Telegram 5xx classification
 - v52 distinguishes explicit Telegram 4xx rejection from ambiguous server/transport failure. Explicit 429 follows bounded v51 retry policy; other 4xx are terminal rejected; 5xx/unknown remains unknown_outcome and is never auto-retried to avoid duplicate posts.
 - Cloudflare v52 staged d98830e7-73e9-4a55-965b-cdcead0e674a; production Channel remains v42 100%.
+
+
+## Runtime validation update — 2026-12-06 17:55 UTC
+- User approved Preview URL enablement. Cloudflare read-after-write confirms `previews_enabled:true` on both `wordlake-tim` and `wordlake-channel`; production deployments and traffic weights unchanged.
+- Existing candidate versions v44/v52 still have `has_preview:false`. Cloudflare's current Version URLs documentation states Version URLs are not generated for Workers implementing Durable Objects. Both candidates export Durable Objects, so a separate Workers Preview deployment is required for runtime validation.
+- No Preview deployment created yet; existing preview lists are empty. Next gate is safe isolation of DO state and omission/replacement of production Telegram secrets. Do not run admin test-send or webhook routes.
