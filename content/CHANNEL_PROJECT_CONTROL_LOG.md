@@ -308,3 +308,18 @@
 - **Проверка:** отчёт и журнал будут повторно прочитаны после записи; SHA read-back фиксируется в следующем шаге.
 - **Состояние:** batch 01 классифицирован; runtime/schema остаются без изменений.
 - **Следующий шаг:** продолжить batch 02 со следующими 21 ID review queue, затем свести общую политику exact / accepted variants / open-ended / procedural / rewrite.
+
+
+### LOG-0020 — TIM answer matcher manual review batch 02 (21 records)
+- **Дата:** 2026-12-06
+- **Область:** продолжена read-only классификация очереди non-transferred review_required; batch 02 охватывает R126, R129, R131, R132, R138, R141, R143, R144, R145, R147, R155, R164, R166, R168, R172, R175, R176, R177, R179, R183, R190.
+- **Что сделано:** прочитаны seed-pack-005…007 и answer-index-001; сопоставлены RU/UK формулировки, ответы, пояснения и текущие match_mode.
+- **Что обнаружено:** четыре процедурные задачи (R141/R143/R144/R177), контекстно-зависимые или недостаточно определённые формулировки (R138/R172/R190), отдельные языковые расхождения (R126/R131), а также несколько коротких canonical candidates.
+- **Классификация:** `content/TIM_ANSWER_MATCHER_REVIEW_BATCH_02_2026-12-06.md`; single canonical, finite variants, procedural, context-sensitive, editorial alignment и fact-check required.
+- **Изменения данных:** seed packs, answer-index и match_mode не менялись; production matcher не менялся.
+- **Production:** Workers, Cloudflare, Telegram, secrets, KV, Durable Object, webhook, cron и deployment не затрагивались.
+- **GitHub Actions/платные функции:** не использовались.
+- **Коммит отчёта:** `776b6cd676e472d865765c72db86ed555d4dd759`.
+- **Проверка:** отчёт и журнал повторно читаются после коммита; результат read-back фиксируется отдельно.
+- **Состояние:** batch 02 классифицирован; переход к schema/runtime запрещён до завершения общей политики и тестовой матрицы.
+- **Следующий шаг:** batch 03 — следующие 21 ID очереди.
