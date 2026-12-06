@@ -34,6 +34,9 @@ The following 19 record IDs received factual, wording, logic, title, or RU/UK al
 ## Scope exclusions
 No channel publication, Worker runtime, webhook, Cloudflare configuration, GitHub Actions, Telegram Mini App, secrets, or production scheduling were changed. This audit changed content files, answer indexes, and QA documentation only.
 
+## Project continuity and mandatory logging
+- The mandatory project context, stage register, scope boundaries, and append-only action journal are maintained in [`CHANNEL_PROJECT_CONTROL_LOG.md`](CHANNEL_PROJECT_CONTROL_LOG.md). Every substantive check, finding, correction, decision, and blocked step must be logged there immediately, with paths, verification, commit and next action.
+
 ## Detailed QA logs
 - `CHANNEL_FOCUSED_QA_PACK028_2026-12-06.md`
 - `CHANNEL_FOCUSED_QA_PACK029_2026-12-06.md`
