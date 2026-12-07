@@ -2,8 +2,8 @@
   "schema_version": 1,
   "allocation_version": "approved-slot-quotas-v1",
   "cycle": {
-    "start_date": "2026-12-06",
-    "end_date": "2027-12-05",
+    "start_date": "2026-12-07",
+    "end_date": "2027-12-06",
     "timezone": "Europe/Kyiv"
   },
   "policy": {
