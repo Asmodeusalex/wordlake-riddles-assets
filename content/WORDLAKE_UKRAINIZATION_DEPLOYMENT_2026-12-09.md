@@ -13,6 +13,7 @@ The game UI locale remains user-selectable (RU/UK). All bot-originated public ch
 | `wordlake-channel` | 55 — `0df47916-58de-4993-97b4-5dccde4eaae6` | 56 — `52249da4-e140-42b9-94aa-59c98e85a73c` | `dc23b162-d24b-48f5-beb5-72d7f86c3290` | 100% |
 | `wordlake-tim` | 46 — `16aa1ada-2ef2-465f-a6d3-9a0cfc12f0ce` | 47 — `8cbfaefe-0f94-4df3-bc53-d5cee50d708c` | `9e24bccd-e578-4e26-8bea-682e5160967d` | 100% |
 | `wordlake-transfer` | 184 — `64f556be-a2bd-42a7-8c65-0c6a8d9533b3` | 186 — `68416b03-78d4-4e30-9358-bee430ce67ec` | `4fc2e7e9-51e0-4eb2-b124-a00cbf38cae8` | 100% |
+| `wordlake-transfer` | 186 — `68416b03-78d4-4e30-9358-bee430ce67ec` | 187 — `f2e46288-61cb-4d23-929e-1b8c56dc6991` | `31427e41-c6a1-44c4-9415-a4313b9e4ee7` | 100% |
 
 Cloudflare read-after-write confirmed all three new versions receive 100% of traffic.
 
@@ -30,12 +31,13 @@ Cloudflare read-after-write confirmed all three new versions receive 100% of tra
 - Russian command phrases that users already type were intentionally left as accepted input triggers; command behavior is unchanged.
 - Answer matching, annual bank loading, automatic-forward handling, webhook/update lease flow, winner Durable Object, and moderation decisions were not modified.
 
-### Mini App notifications — wordlake-transfer v186
+### Mini App notifications — wordlake-transfer v186/v187
 - Recovered the complete uploaded v185 module set from Cloudflare's current content endpoint (8 ES modules; all modules retained in v186).
 - The worker's build identifier remains `3.04`.
 - `notifyFormat200` now always selects the Ukrainian template/headline/greeting (`uk=true, l=1`), regardless of `players.state.locale`.
 - The normal notification dispatcher now passes `true` to the Telegram sender, including the inline play button.
 - The queued test-notification path now sends Ukrainian text and passes `true`.
+- v187 additionally forces the private Telegram `/start` and `/paysupport` response path to Ukrainian; it no longer follows the Telegram client's `language_code`. The Russian fallback strings remain unreachable behind the fixed `uk=true` branch. Input commands and payment-support storage are unchanged.
 - Notification queues, selection logic, timing windows, rate limits, attempt caps, retry handling, 429 gate, deduplication, and message accounting were not changed.
 - The game UI locale remains unchanged; player state and `players.locale` were not rewritten.
 
@@ -58,7 +60,8 @@ Cloudflare read-after-write confirmed all three new versions receive 100% of tra
 
 - Channel rollback: version 55, `0df47916-58de-4993-97b4-5dccde4eaae6`.
 - TIM rollback: version 46, `16aa1ada-2ef2-465f-a6d3-9a0cfc12f0ce`.
-- Mini App rollback: version 184, `64f556be-a2bd-42a7-8c65-0c6a8d9533b3`.
+- Mini App rollback to previous Ukrainian notification release: version 186, `68416b03-78d4-4e30-9358-bee430ce67ec`.
+- Mini App original production baseline: version 184, `64f556be-a2bd-42a7-8c65-0c6a8d9533b3`.
 
 ## Verification
 
@@ -67,7 +70,8 @@ Cloudflare read-after-write confirmed all three new versions receive 100% of tra
 - A unit test executed the actual production formatter with all 12 notification types; for both RU and UK player states, each generated headline, body, and button was Ukrainian and the outputs were identical.
 - A mocked queued test notification with `state.locale='ru'` produced the Ukrainian message `🔔 Тест сповіщень WordLake. Твій наступний рівень — 13.` and passed the Telegram language flag `true`.
 - The actual `notifyDispatch196` function was exercised with mocked D1/Telegram dependencies and an RU player state; it selected a Ukrainian headline, body, and `🎮 Продовжити гру` button, passed `true` to the sender, and completed one simulated send without retry.
-- Read-after-write confirmed v186 active at 100% and all four production bindings present.
+- Read-after-write confirmed v186 and then v187 at 100%; v187 has all four production bindings present.
+- Static audit confirmed both Telegram `sendMessage` command responses (`/start`, `/paysupport`) now use `uk=true`, with no Telegram-language selection in that branch.
 - Read-only D1 inspection confirmed notification tables exist and existing sent queue/attempt records remain intact; no rows were modified by inspection.
 - Cloudflare Cron schedule remains `*/5 * * * *`; no schedule settings were changed.
 - A real notification has not been sent solely to test wording. The next naturally scheduled eligible notification is the live end-to-end confirmation.
