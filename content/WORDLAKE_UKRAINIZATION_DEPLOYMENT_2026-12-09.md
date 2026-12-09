@@ -66,6 +66,7 @@ Cloudflare read-after-write confirmed all three new versions receive 100% of tra
 - Static module syntax check passed after the three exact notification-language edits.
 - A unit test executed the actual production formatter with all 12 notification types; for both RU and UK player states, each generated headline, body, and button was Ukrainian and the outputs were identical.
 - A mocked queued test notification with `state.locale='ru'` produced the Ukrainian message `🔔 Тест сповіщень WordLake. Твій наступний рівень — 13.` and passed the Telegram language flag `true`.
+- The actual `notifyDispatch196` function was exercised with mocked D1/Telegram dependencies and an RU player state; it selected a Ukrainian headline, body, and `🎮 Продовжити гру` button, passed `true` to the sender, and completed one simulated send without retry.
 - Read-after-write confirmed v186 active at 100% and all four production bindings present.
 - Read-only D1 inspection confirmed notification tables exist and existing sent queue/attempt records remain intact; no rows were modified by inspection.
 - Cloudflare Cron schedule remains `*/5 * * * *`; no schedule settings were changed.
