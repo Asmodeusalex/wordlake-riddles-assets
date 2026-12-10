@@ -25,3 +25,12 @@ Production Worker `wordlake-channel` версии 56 формировал пуб
 - 2 190/2 190 локализованных тел содержат ровно один CTA.
 - Повторное добавление CTA в генераторе удалено.
 - Существующие кнопки и расписание сохранены.
+
+## Production verification
+- Active Worker version: 57 (`125138a0-e814-4715-bfe5-9af9a33b5d4e`).
+- Deployment: `06ba120f-aef5-457c-b3d9-73d65ef08150`, 100% traffic.
+- Confirmed preserved bindings: `CHANNEL_ADMIN_SECRET`, `CHANNEL_BOT_TOKEN`, `CHANNEL_ID`.
+- Confirmed preserved export: `ChannelSendState` with SQLite storage.
+- Confirmed unchanged cron: `*/5 * * * *`.
+- Full annual generator simulation: 2,190 RU/UK outputs across 365 days and 3 slots; each has exactly one CTA (2,190/2,190), errors 0, missing records 0.
+- No test post was sent to the public channel.
